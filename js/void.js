@@ -8,6 +8,8 @@
 import { state, on, root, store, scrollState } from './core.js';
 
 const QUAD_V = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
+// blit: the sky is shaded into a smaller texture and stretched (linear) under the full-res swarm
+const BLIT_F = `precision mediump float;uniform sampler2D tex;uniform vec2 R;void main(){gl_FragColor=texture2D(tex,gl_FragCoord.xy/R);}`;
 const SKY_F = `
 precision mediump float;
 uniform vec2 R; uniform float T; uniform vec2 M; uniform float S; uniform float Q; uniform float SEED; uniform float G; uniform float IN; uniform float V;
@@ -74,17 +76,23 @@ void main(){
   p+=uOff;
   gl_Position=vec4(p.x/uAspect,p.y,0.,1.);
   float b=mix(aA.z,aB.z,t);
-  gl_PointSize=uSize*(.55+aR.w*.9)*uDpr;
-  vA=uAlpha*b*(.6+.4*sin(uTime*2.+aR.y*30.));
+  gl_PointSize=uSize*(.8+aR.w*.3)*(.35+.85*b)*uDpr;
+  vA=uAlpha*(.3+.9*b)*(.8+.2*sin(uTime*2.+aR.y*30.));
   vC=aR.z;
 }`;
 const P_F = `
 precision mediump float; varying float vA; varying float vC;
-void main(){vec2 c=gl_PointCoord-.5;float d=length(c);float a=smoothstep(.5,.05,d)*vA;
-  vec3 col=mix(vec3(.62,.92,.88),vec3(.80,1.,.26),vC*vC*vC);gl_FragColor=vec4(col*a,a);}`;
+void main(){vec2 c=gl_PointCoord-.5;float d=length(c);float a=smoothstep(.5,.24,d)*vA;
+  vec3 col=mix(vec3(.66,.98,.92),vec3(.82,1.,.3),vC*vC*vC);gl_FragColor=vec4(col*a,a);}`;
 
-// lean: sky only. No swarm at all (n: 0), the sky at ~0.4 resolution, 30 fps.
-const PER_TIER = { 1: { n: 0, scale: .38, size: 2.2, cap: 33, rest: 84 }, 2: { n: 4200, scale: .62, size: 1.9, cap: 0 }, 3: { n: 9000, scale: .85, size: 1.7, cap: 0 } };
+// res = canvas pixels per CSS pixel, capped by the screen's own devicePixelRatio, so the void is
+// drawn at (or near) the phone's real pixel density instead of being stretched up from a thumbnail.
+// lean: sky only (no swarm), .75 canvas pixels per CSS pixel (the stars are soft points, so this
+// reads sharp while costing ~half the fragments of 1:1), 30 fps.
+// sky = resolution of the sky shader alone (CSS px), when lower than res: the nebula and stars are
+// soft, so they are shaded small and stretched, while the particles are drawn at full density.
+const PER_TIER = { 1: { n: 0, res: .75, size: 2.2, cap: 33, rest: 84 }, 2: { n: 5200, res: 2, sky: 1, size: 2.1, cap: 0 }, 3: { n: 9000, res: 2, sky: 1.5, size: 2, cap: 0 } };
+const pxRes = r => Math.max(.5, Math.min(window.devicePixelRatio || 1, r));
 
 export function initVoid() {
   const canvas = document.getElementById('void');
@@ -99,7 +107,27 @@ export function initVoid() {
   let sky, swarm;
   let cfg = PER_TIER[Math.max(1, Math.min(3, state.tier))];
   let swarmOn = cfg.n > 0;
-  try { sky = prog(QUAD_V, SKY_F); if (swarmOn) swarm = prog(P_V, P_F); } catch (e) { console.warn('void: shader failed', e); return noop; }
+  let blit = null;
+  try { sky = prog(QUAD_V, SKY_F); if (swarmOn) swarm = prog(P_V, P_F); if (cfg.sky) blit = prog(QUAD_V, BLIT_F); } catch (e) { console.warn('void: shader failed', e); return noop; }
+  // offscreen sky target (only when the sky is shaded below canvas resolution)
+  let fbo = null, ftex = null, fw = 0, fh = 0;
+  const blu = blit ? { R: gl.getUniformLocation(blit, 'R'), tex: gl.getUniformLocation(blit, 'tex'), p: gl.getAttribLocation(blit, 'p') } : null;
+  function skyTarget(cw, chh) {
+    const ss = cfg.sky ? Math.min(scale, Math.max(.5, Math.min(window.devicePixelRatio || 1, cfg.sky))) : scale;
+    if (!blit || ss >= scale) { if (fbo) { gl.deleteFramebuffer(fbo); gl.deleteTexture(ftex); fbo = ftex = null; } return; }
+    const nw = Math.max(1, Math.round(cw * ss)), nh = Math.max(1, Math.round(chh * ss));
+    if (fbo && nw === fw && nh === fh) return;
+    fw = nw; fh = nh;
+    if (!ftex) ftex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, ftex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, fw, fh, 0, gl.RGB, gl.UNSIGNED_BYTE, null);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    if (!fbo) fbo = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, ftex, 0);
+    if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) { gl.deleteFramebuffer(fbo); gl.deleteTexture(ftex); fbo = ftex = null; blit = null; }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  }
 
   // sky geometry
   const quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad);
@@ -124,57 +152,116 @@ export function initVoid() {
   // live parameters (GSAP tweens these objects directly)
   const P = { mix: 1, chaos: 0, alpha: 0, spread: 1, offX: 0, offY: 0, size: cfg.size };
   const S = { intro: 1, glitch: 0, vel: 0, scroll: 0 };
-  let scale = cfg.scale, w = 1, h = 1, aspect = 1, mx = 0, my = 0, tmx = 0, tmy = 0, raf = 0, last = 0, running = true;
+  // tether: a shape can ride the page (a chapter word sits in the gap above its chapter and scrolls with it).
+  // The offset at morph time is baked into the target; P.offY then carries only the change since then.
+  let tether = null, tetherBase = 0;
+  let scale = pxRes(cfg.res), w = 1, h = 1, aspect = 1, mx = 0, my = 0, tmx = 0, tmy = 0, raf = 0, last = 0, running = true;
   const t0 = performance.now();
 
-  const resize = () => {
-    w = Math.max(1, Math.round(innerWidth * scale)); h = Math.max(1, Math.round(innerHeight * scale));
+  let cssH = innerHeight;
+  const resize = (force) => {
+    // size from the canvas's own CSS box (100% x 100lvh), so a mobile toolbar sliding in or out
+    // neither stretches the picture nor re-allocates the canvas
+    const r = canvas.getBoundingClientRect(); const cw = r.width || innerWidth; cssH = r.height || innerHeight;
+    const nw = Math.max(1, Math.round(cw * scale)), nh = Math.max(1, Math.round(cssH * scale));
+    if (force !== true && nw === canvas.width && nh === canvas.height) return;
+    w = nw; h = nh;
     canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); aspect = w / h;
+    skyTarget(cw, cssH);
     for (const k in cache) delete cache[k]; // shapes are in aspect space; rebuild lazily
-    if (curName) { const s = shape(curName); if (s) { B.set(s); A.set(s); upload(); } }
+    if (curName) { const s = shape(curName); if (s) { B.set(s); A.set(s); P.mix = 1; P.offX = P.offY = 0; tetherBase = tether ? tether() : 0; if (tetherBase) for (let i = 0; i < N; i++) { A[i * 3 + 1] += tetherBase; B[i * 3 + 1] += tetherBase; } upload(); } }
   };
   let vh = innerHeight; // scroll is read once per drawn frame (no scroll listener of our own)
   addEventListener('resize', () => { vh = innerHeight; }, { passive: true });
-  addEventListener('pointermove', e => { tmx = (e.clientX / innerWidth - .5) * 2; tmy = -(e.clientY / innerHeight - .5) * 2; }, { passive: true });
+  // the swarm parts around a mouse, or a finger while it is down; nothing pushes it otherwise
+  // (a resting pointer at the centre would bite a hole out of every word)
+  let push = false;
+  addEventListener('pointermove', e => { tmx = (e.clientX / innerWidth - .5) * 2; tmy = -(e.clientY / innerHeight - .5) * 2; push = e.pointerType === 'mouse' || e.buttons > 0; }, { passive: true });
+  addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') push = false; }, { passive: true });
+  addEventListener('pointercancel', () => { push = false; }, { passive: true });
+  document.addEventListener('pointerleave', () => { push = false; }, { passive: true });
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 200); }, { passive: true });
 
   // ---------- shapes ----------
   const cache = {}; let curName = null; const images = {};
   const off = document.createElement('canvas'); const octx = off.getContext('2d', { willReadFrequently: true });
+  // Halftone sampling: the source is read on a hexagonal grid whose pitch is set in CSS pixels on
+  // screen (never closer than MIN_SP), so every particle lands on its own clean spot and the image
+  // reads like a printed halftone instead of a random cloud. Particles the shape does not need
+  // drift as faint dust.
+  const MIN_SP = 2.7;
+  const CROPS = { alien: [.24, 0, .76, .94] };
   function sampleCanvas(cw, ch, widthWorld, cx, cy, brightFn) {
-    const img = octx.getImageData(0, 0, cw, ch).data; const pts = [];
-    const step = Math.max(1, Math.floor(Math.sqrt((cw * ch) / (N * 3))));
-    for (let y = 0; y < ch; y += step) for (let x = 0; x < cw; x += step) {
-      const i = (y * cw + x) * 4; const b = brightFn(img[i], img[i + 1], img[i + 2], img[i + 3]);
-      if (b > 0) pts.push(x, y, b);
+    const img = octx.getImageData(0, 0, cw, ch).data;
+    const sc = widthWorld / cw;                      // world units per source pixel
+    const pxPerWorld = cssH / 2;              // CSS pixels per world unit (x and y alike)
+    const at = (x, y) => { const i = ((y | 0) * cw + (x | 0)) * 4; return brightFn(img[i], img[i + 1], img[i + 2], img[i + 3], x | 0, y | 0); };
+    // lit area, from a coarse pass
+    let lit = 0, tot = 0; const probe = Math.max(1, Math.floor(Math.min(cw, ch) / 90));
+    for (let y = 0; y < ch; y += probe) for (let x = 0; x < cw; x += probe) { tot++; if (at(x, y) > 0) lit++; }
+    if (!lit) return null;
+    const litPx = (lit / tot) * cw * ch * (sc * pxPerWorld) ** 2;
+    let sp = Math.max(MIN_SP, Math.sqrt(litPx / (N * .866)));  // screen pitch in CSS px
+    let pts;
+    for (let pass = 0; pass < 4; pass++) {
+      pts = [];
+      const st = sp / (sc * pxPerWorld), rowH = st * .866;  // source-pixel step, hex rows
+      for (let r = 0, y = rowH / 2; y < ch; r++, y += rowH) for (let x = (r & 1 ? st : st / 2); x < cw; x += st) {
+        const b = at(x, y); if (b > 0) pts.push(x, y, b);
+      }
+      if (pts.length / 3 <= N) break;
+      sp *= Math.sqrt(pts.length / 3 / N) * 1.01;
     }
-    const out = new Float32Array(N * 3); const k = pts.length / 3; if (!k) return null;
-    const sc = widthWorld / cw;
-    for (let i = 0; i < N; i++) {
-      const j = (Math.random() * k | 0) * 3, jit = sc * step * .6;
-      out[i * 3] = cx + (pts[j] - cw / 2) * sc + (Math.random() - .5) * jit;
-      out[i * 3 + 1] = cy - (pts[j + 1] - ch / 2) * sc + (Math.random() - .5) * jit;
-      out[i * 3 + 2] = pts[j + 2];
+    const k = pts.length / 3; if (!k) return null;
+    const out = new Float32Array(N * 3); out.pitch = sp;
+    // spread the shape over particle indices at random, so a morph flies as a flock
+    const order = new Uint32Array(N); for (let i = 0; i < N; i++) order[i] = i;
+    for (let i = N - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; const t = order[i]; order[i] = order[j]; order[j] = t; }
+    for (let n = 0; n < N; n++) {
+      const i = order[n];
+      if (n < k) {
+        out[i * 3] = cx + (pts[n * 3] - cw / 2) * sc;
+        out[i * 3 + 1] = cy - (pts[n * 3 + 1] - ch / 2) * sc;
+        out[i * 3 + 2] = pts[n * 3 + 2];
+      } else {
+        out[i * 3] = (Math.random() * 2 - 1) * aspect * 1.05; out[i * 3 + 1] = Math.random() * 2.2 - 1.1; out[i * 3 + 2] = .05 + Math.random() * .1;
+      }
     }
     return out;
   }
+  // opts.h: glyph height in world units; opts.maxW: max width in world units. Centred on (0,0) unless x/y given.
   function textShape(txt, opts = {}) {
     const narrow = aspect < 1;
-    const widthWorld = (opts.w || (narrow ? .9 : .62)) * 2 * aspect;
-    const fs = 200; octx.font = `800 ${fs}px Unbounded, system-ui, sans-serif`;
-    const tw = Math.ceil(octx.measureText(txt).width) + 20;
-    off.width = tw; off.height = Math.round(fs * 1.25);
+    const fs = 220; octx.font = `800 ${fs}px Unbounded, system-ui, sans-serif`;
+    const tw = Math.ceil(octx.measureText(txt).width) + 24;
+    off.width = tw; off.height = Math.round(fs * 1.2);
+    octx.clearRect(0, 0, off.width, off.height);
     octx.font = `800 ${fs}px Unbounded, system-ui, sans-serif`; octx.textBaseline = 'middle'; octx.textAlign = 'center';
     octx.fillStyle = '#fff'; octx.fillText(txt, tw / 2, off.height / 2);
-    return sampleCanvas(off.width, off.height, Math.min(widthWorld, (opts.maxH || .5) * 2 * tw / off.height), opts.x || 0, opts.y ?? (narrow ? .06 : 0), (r, g, b, a) => a > 128 ? .55 + Math.random() * .45 : 0);
+    const maxW = opts.maxW || (narrow ? .86 : .62) * 2 * aspect;
+    const hW = opts.h ? opts.h * tw / off.height : (opts.maxH || .5) * 2 * tw / off.height;
+    // soft edge pixels give the glyph a crisp, slightly brighter rim
+    return sampleCanvas(off.width, off.height, Math.min(maxW, hW), opts.x || 0, opts.y ?? (opts.h ? 0 : narrow ? .06 : 0), (r, g, b, a) => a > 110 ? .62 + (a < 250 ? .38 : Math.random() * .25) : 0);
   }
-  function imageShape(name) {
+  function imageShape(name, opts = {}) {
     const im = images[name]; if (!im || !im.complete || !im.naturalWidth) return null;
-    const cw = 220, ch = Math.round(cw * im.naturalHeight / im.naturalWidth);
-    off.width = cw; off.height = ch; octx.clearRect(0, 0, cw, ch); octx.drawImage(im, 0, 0, cw, ch);
-    const narrow = aspect < 1; const hWorld = narrow ? .95 : 1.25;
-    // skin and shirt glow, the huge black eyes stay empty
-    return sampleCanvas(cw, ch, hWorld * cw / ch, narrow ? 0 : 0, narrow ? .12 : .02, (r, g, b, a) => { if (a < 140) return 0; const l = (r + g + b) / 765; return l < .2 ? 0 : (g > r ? .5 + l * .8 : .25 + l * .5); });
+    // crop (fractions of the source) frames the head: the avatar's head sits right of centre
+    const cr = CROPS[name] || [0, 0, 1, 1];
+    const sx = cr[0] * im.naturalWidth, sy = cr[1] * im.naturalHeight, sw = cr[2] * im.naturalWidth, sh = cr[3] * im.naturalHeight;
+    const cw = Math.round(Math.min(320, sw * 1.25)), ch = Math.round(cw * sh / sw);
+    off.width = cw; off.height = ch; octx.clearRect(0, 0, cw, ch); octx.drawImage(im, sx, sy, sw, sh, 0, 0, cw, ch);
+    const narrow = aspect < 1;
+    let hWorld = opts.h || (narrow ? .95 : 1.25);
+    hWorld = Math.min(hWorld, (opts.maxW || 1.8 * aspect) * ch / cw);
+    // the face as a halftone: skin by its light, the sticker rim and eye glints bright, the huge
+    // black eyes and the dark shirt left empty so the silhouette reads at a glance
+    return sampleCanvas(cw, ch, hWorld * cw / ch, opts.x || 0, opts.y ?? (opts.h ? 0 : narrow ? .12 : .02), (r, g, b, a) => {
+      if (a < 140) return 0; const l = (r + g + b) / 765;
+      if (l < .14) return 0;
+      if (l > .8) return 1;                           // white rim and glints
+      const k = Math.min(1, Math.max(0, (l - .14) / .45)); // skin: dot size follows the light
+      return g > r ? .2 + .8 * k * k * (3 - 2 * k) : .14 + .5 * k;
+    });
   }
   function dust() {
     const out = new Float32Array(N * 3);
@@ -203,8 +290,12 @@ export function initVoid() {
     if (cache[name]) return cache[name];
     let s = null;
     if (name === 'dust') s = dust(); else if (name === 'ring') s = ring(); else if (name === 'burst') s = burst();
-    else if (name.startsWith('img:')) s = imageShape(name.slice(4));
-    else if (name.startsWith('txt:')) s = textShape(name.slice(4));
+    else {
+      const [body, size] = name.split('@'); const o = {};
+      if (size) { const [h, mw] = size.split(',').map(Number); o.h = h; o.maxW = mw; }
+      if (body.startsWith('img:')) s = imageShape(body.slice(4), o);
+      else if (body.startsWith('txt:')) s = textShape(body.slice(4), o);
+    }
     if (s) cache[name] = s;
     return s;
   }
@@ -221,24 +312,34 @@ export function initVoid() {
       let t = Math.min(1, Math.max(0, (m - Rn[i * 4] * .45) / .55));
       t = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
       for (let k = 0; k < 3; k++) A[i * 3 + k] = A[i * 3 + k] + (B[i * 3 + k] - A[i * 3 + k]) * t;
+      A[i * 3] += P.offX; A[i * 3 + 1] += P.offY;
     }
+    P.offX = 0; P.offY = 0;
   }
   let mixTween = null;
+  // halftone shapes size their dots to their own grid pitch (CSS px), so a face or word reads as
+  // solid print; loose shapes (dust, ring) keep the tier's default size
+  const sizeFor = s => s.pitch ? Math.max(1.8, Math.min(7, s.pitch * 1.15)) : cfg.size;
   function morph(name, o = {}) {
     if (!swarmOn) return true; // lean: the sky performs alone
     const t0 = performance.now();
     const s = shape(name); if (!s) return false;
-    if (name === curName && !o.force) return true;
-    freeze(); B.set(s); curName = name; upload();
+    if (name === curName && !o.force) { if (o.tether) { tether = o.tether; } return true; }
+    freeze(); B.set(s); curName = name;
+    tether = o.tether || null; tetherBase = tether ? tether() : 0;
+    if (tetherBase) for (let i = 0; i < N; i++) B[i * 3 + 1] += tetherBase;
+    upload();
     P.mix = 0; mixTween?.kill?.();
     const g = window.gsap;
     const dur = state.tier <= 1 ? (o.dur || 1.6) * .8 : (o.dur || 1.6);
+    const size = sizeFor(s);
     if (g) {
       mixTween = g.to(P, { mix: 1, duration: dur, ease: 'none', overwrite: true });
+      g.to(P, { size, duration: dur * .7, ease: 'power2.inOut', overwrite: 'auto' });
       if (o.spread != null) g.to(P, { spread: o.spread, duration: dur * .5, yoyo: false });
       if (o.alpha != null) g.to(P, { alpha: o.alpha, duration: dur * .6, ease: 'power2.out' });
       if (o.chaos != null) g.to(P, { chaos: o.chaos, duration: dur, ease: 'power2.out' });
-    } else { P.mix = 1; if (o.alpha != null) P.alpha = o.alpha; }
+    } else { P.mix = 1; P.size = size; if (o.alpha != null) P.alpha = o.alpha; }
     kick();
     performance.measure?.('morph:' + name, { start: t0, end: performance.now() });
     return true;
@@ -260,11 +361,19 @@ export function initVoid() {
     gl.disable(gl.BLEND);
     gl.useProgram(sky);
     gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.enableVertexAttribArray(sk.p); gl.vertexAttribPointer(sk.p, 2, gl.FLOAT, false, 0, 0);
-    gl.uniform2f(sk.R, w, h); gl.uniform1f(sk.T, t); gl.uniform2f(sk.M, mx, my); S.scroll = Math.min(2, window.scrollY / vh); gl.uniform1f(sk.S, S.scroll);
+    if (fbo) { gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, fw, fh); }
+    gl.uniform2f(sk.R, fbo ? fw : w, fbo ? fh : h); gl.uniform1f(sk.T, t); gl.uniform2f(sk.M, mx, my); S.scroll = Math.min(2, window.scrollY / vh); gl.uniform1f(sk.S, S.scroll);
     gl.uniform1f(sk.Q, state.tier >= 2 ? 1 : 0); gl.uniform1f(sk.G, S.glitch > .01 ? S.glitch : 0); gl.uniform1f(sk.IN, S.intro); S.vel *= .92; gl.uniform1f(sk.V, state.tier >= 2 ? Math.min(S.vel, .8) : 0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.disableVertexAttribArray(sk.p);
+    if (fbo) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, w, h);
+      gl.useProgram(blit); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, ftex); gl.uniform1i(blu.tex, 0); gl.uniform2f(blu.R, w, h);
+      gl.enableVertexAttribArray(blu.p); gl.vertexAttribPointer(blu.p, 2, gl.FLOAT, false, 0, 0);
+      gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disableVertexAttribArray(blu.p);
+    }
     // swarm
+    if (tether) P.offY = tether() - tetherBase;
     if (swarmOn && P.alpha > .003) {
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
       gl.useProgram(swarm);
@@ -272,8 +381,8 @@ export function initVoid() {
       gl.bindBuffer(gl.ARRAY_BUFFER, bB); gl.enableVertexAttribArray(pu.aB); gl.vertexAttribPointer(pu.aB, 3, gl.FLOAT, false, 0, 0);
       gl.bindBuffer(gl.ARRAY_BUFFER, bR); gl.enableVertexAttribArray(pu.aR); gl.vertexAttribPointer(pu.aR, 4, gl.FLOAT, false, 0, 0);
       gl.uniform1f(pu.mix, P.mix); gl.uniform1f(pu.time, t); gl.uniform1f(pu.chaos, P.chaos); gl.uniform1f(pu.alpha, P.alpha);
-      gl.uniform1f(pu.size, P.size); gl.uniform1f(pu.aspect, aspect); gl.uniform1f(pu.spread, P.spread); gl.uniform1f(pu.dpr, Math.max(1, scale * (devicePixelRatio || 1)));
-      gl.uniform2f(pu.mouse, mx * aspect, my); gl.uniform2f(pu.off, P.offX, P.offY);
+      gl.uniform1f(pu.size, P.size); gl.uniform1f(pu.aspect, aspect); gl.uniform1f(pu.spread, P.spread); gl.uniform1f(pu.dpr, scale);
+      gl.uniform2f(pu.mouse, push ? mx * aspect : 99, push ? my : 99); gl.uniform2f(pu.off, P.offX, P.offY);
       gl.drawArrays(gl.POINTS, 0, drawN);
       gl.disableVertexAttribArray(pu.aA); gl.disableVertexAttribArray(pu.aB); gl.disableVertexAttribArray(pu.aR);
     }
@@ -288,20 +397,23 @@ export function initVoid() {
     if (t === 0) { stop(); return; }
     const nc = PER_TIER[Math.max(1, Math.min(3, t))]; cfg = { ...cfg, cap: nc.cap, rest: nc.rest };
     if (t <= 1 && swarmOn) { swarmOn = false; gsapKill(); }
-    scale = Math.min(scale, nc.scale); drawN = Math.min(drawN, nc.n); resize();
+    const ns = Math.min(scale, pxRes(nc.res)); const changed = ns !== scale; scale = ns; drawN = Math.min(drawN, nc.n); if (changed) resize(true);
   });
   function gsapKill() { window.gsap?.killTweensOf(P); P.alpha = 0; }
+  on('soften', () => { const ns = Math.min(scale, pxRes(1.25)); if (ns !== scale) { scale = ns; resize(true); } });
   // already lean and still slow: shed frame rate, not resolution (re-allocating the canvas is a long task)
   on('starve', () => { if (swarmOn) drawN = Math.max(600, drawN * .7 | 0); cfg.cap = 50; cfg.rest = 125; });
 
-  resize();
+  resize(true);
   root.classList.add('void-on');
   kick();
 
   return {
     ok: true, P, S, morph, shape, loadImage, kick,
+    // CSS px -> world units (y up, centre 0); the canvas is fixed at the top of the viewport
+    worldY(vy) { return 1 - 2 * vy / cssH; }, worldLen(px) { return 2 * px / cssH; }, get aspect() { return aspect; },
     glitch(v = 1) { S.glitch = v; },
     get current() { return curName; },
-    place(name) { if (!swarmOn) return; const s = shape(name); if (s) { A.set(s); B.set(s); curName = name; P.mix = 1; upload(); } },
+    place(name, o = {}) { if (!swarmOn) return; const s = shape(name); if (s) { A.set(s); B.set(s); curName = name; P.mix = 1; P.size = sizeFor(s); P.offX = P.offY = 0; tether = o.tether || null; tetherBase = tether ? tether() : 0; if (tetherBase) for (let i = 0; i < N; i++) { A[i * 3 + 1] += tetherBase; B[i * 3 + 1] += tetherBase; } upload(); } },
   };
 }

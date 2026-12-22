@@ -1,5 +1,5 @@
 // Draw a human. The alien studies it with a few honest heuristics and files it locally.
-import { el, fitCanvas, store, toast } from '../core.js';
+import { el, store, toast } from '../core.js';
 
 export function analyse(strokes, w, h) {
   const pts = strokes.flat();
@@ -28,29 +28,62 @@ export function analyse(strokes, w, h) {
   return { lines, kind };
 }
 
+// The pad must never move under the pen: no page scroll, no text selection, no callout, no
+// re-allocation while drawing. The bitmap is sized once (and again only when the pad's width
+// really changes), each move draws only its new segment, and every coalesced sample is kept.
 export default function draw(node) {
-  const cv = el('canvas', { style: 'height:340px;cursor:crosshair', role: 'img', 'aria-label': 'Drawing pad. Draw a human with your finger, pen or mouse.' });
+  const cv = el('canvas', { class: 'draw-pad', role: 'img', 'aria-label': 'Drawing pad. Draw a human with your finger, pen or mouse.' });
   const ro = el('div', { class: 'readout', 'aria-live': 'polite' });
-  const gallery = el('div', { style: 'display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid rgba(159,227,220,.16)', 'aria-label': 'Specimen gallery' });
+  const gallery = el('div', { class: 'draw-gallery', 'aria-label': 'Specimen gallery' });
   const ui = el('div', { class: 'toy-ui' },
     el('button', { class: 'tbtn hot', type: 'button', text: 'Analyse specimen', onclick: run }),
     el('button', { class: 'tbtn', type: 'button', text: 'Clear', onclick: () => { strokes = []; paint(); ro.textContent = 'Clean slate.'; } }),
     el('span', { text: 'Keyboard users: press “Analyse” for a polite verdict anyway.' }));
   node.append(cv, ui, ro, gallery);
-  let strokes = [], cur = null;
-  const at = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-  cv.addEventListener('pointerdown', e => { cur = [at(e)]; strokes.push(cur); cv.setPointerCapture(e.pointerId); });
-  cv.addEventListener('pointermove', e => { if (!cur) return; cur.push(at(e)); paint(); });
-  cv.addEventListener('pointerup', () => { cur = null; });
-  function paint() {
-    const { ctx, w, h } = fitCanvas(cv, 2);
-    ctx.fillStyle = '#f4ecd8'; ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = 'rgba(43,33,22,.35)'; ctx.font = '11px ui-monospace,monospace'; ctx.fillText('SPECIMEN SKETCH · FIELD NOTES, URANUS', 12, 18);
-    ctx.strokeStyle = '#2b2116'; ctx.lineWidth = 3; ctx.lineCap = ctx.lineJoin = 'round';
-    for (const s of strokes) { ctx.beginPath(); s.forEach((p, i) => i ? ctx.lineTo(...p) : ctx.moveTo(...p)); ctx.stroke(); }
+  let strokes = [], cur = null, pid = null, ctx = null, W = 0, H = 0, box = null;
+
+  function size() {
+    const r = cv.getBoundingClientRect(); const w = Math.round(r.width), h = Math.round(r.height);
+    if (!w || (w === W && h === H && ctx)) return false;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = w; H = h; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return true;
   }
+  const ink = () => { ctx.strokeStyle = '#2b2116'; ctx.lineWidth = 3; ctx.lineCap = ctx.lineJoin = 'round'; };
+  function paint() {
+    if (!ctx) size(); if (!ctx) return;
+    ctx.fillStyle = '#f4ecd8'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(43,33,22,.35)'; ctx.font = '11px ui-monospace,monospace'; ctx.fillText('SPECIMEN SKETCH · FIELD NOTES, URANUS', 12, 18);
+    ink();
+    for (const s of strokes) { ctx.beginPath(); s.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); if (s.length === 1) ctx.lineTo(s[0][0] + .01, s[0][1]); ctx.stroke(); }
+  }
+  // the pad's box is read once per stroke (it cannot move while the page is locked under the pen)
+  const at = e => [Math.max(0, Math.min(W, e.clientX - box.left)), Math.max(0, Math.min(H, e.clientY - box.top))];
+  const stop = e => { if (e.cancelable) e.preventDefault(); };
+  cv.addEventListener('pointerdown', e => {
+    if (e.button > 0 || cur) return;
+    stop(e); size(); box = cv.getBoundingClientRect();
+    pid = e.pointerId; try { cv.setPointerCapture(pid); } catch { /* already released */ }
+    cur = [at(e)]; strokes.push(cur);
+    ink(); ctx.beginPath(); ctx.moveTo(cur[0][0], cur[0][1]); ctx.lineTo(cur[0][0] + .01, cur[0][1]); ctx.stroke();
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!cur || e.pointerId !== pid) return;
+    stop(e);
+    const evs = e.getCoalescedEvents?.() || []; const list = evs.length ? evs : [e];
+    ink(); ctx.beginPath(); let [lx, ly] = cur[cur.length - 1]; ctx.moveTo(lx, ly);
+    for (const ev of list) { const p = at(ev); if (Math.abs(p[0] - lx) + Math.abs(p[1] - ly) < .5) continue; cur.push(p); ctx.lineTo(p[0], p[1]); lx = p[0]; ly = p[1]; }
+    ctx.stroke();
+  });
+  const end = e => { if (e.pointerId !== pid) return; cur = null; pid = null; try { cv.releasePointerCapture(e.pointerId); } catch { /* gone */ } };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end); cv.addEventListener('lostpointercapture', end);
+  // belt and braces for browsers that still start a scroll or a long-press menu from touch
+  for (const t of ['touchstart', 'touchmove']) cv.addEventListener(t, stop, { passive: false });
+  cv.addEventListener('contextmenu', stop); cv.addEventListener('selectstart', stop); cv.addEventListener('dragstart', stop);
+
   function run() {
-    const r = cv.getBoundingClientRect(), res = analyse(strokes, r.width, r.height);
+    const res = analyse(strokes, W, H);
     ro.innerHTML = res.lines.map(l => `<div>${l.replace(/[<>&]/g, '')}</div>`).join('');
     if (strokes.length) {
       try {
@@ -61,9 +94,11 @@ export default function draw(node) {
     }
   }
   function showGallery() {
-    gallery.replaceChildren(...store.get('gallery', []).map(g => el('figure', { style: 'margin:0;text-align:center;font:10px ui-monospace,monospace;color:#9aa8b3' }, el('img', { src: g.src, alt: `Earlier sketch, filed as ${g.kind}`, width: 90, height: 60, style: 'border-radius:4px;display:block' }), g.kind)));
+    gallery.replaceChildren(...store.get('gallery', []).map(g => el('figure', {}, el('img', { src: g.src, alt: `Earlier sketch, filed as ${g.kind}`, width: 90, height: 60 }), g.kind)));
   }
-  addEventListener('resize', paint, { passive: true });
-  paint(); showGallery();
+  // only a real change of the pad's size re-allocates (a phone toolbar sliding in changes height, not the pad)
+  let rt = 0;
+  new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { if (!cur && size()) paint(); }, 120); }).observe(cv);
+  size(); paint(); showGallery();
   ro.textContent = 'Draw a human. Any human. I will tell you what I see.';
 }

@@ -5,6 +5,12 @@ import { $, $$, state, root, on, emit, store, toast, onScroll, leanReveals } fro
 
 const GLYPHS = 'ΔΛΞΠΣΦΨΩЖЯΘБДЛЮϞ#%&@01';
 let gsap, ST, Split, V;
+// The debris ring rides with Uranus, which the sky shader lifts .42 screen-heights per screen scrolled
+// (= .84 world units); tethered, the particles follow it exactly instead of being nudged per scroll event.
+const ringTether = () => Math.min(2, scrollY / innerHeight) * .84;
+// A fast jump fires several scenes' enter/leave in one tick; only the chapter that owns the swarm
+// may send it back to dust (and the hero only when no chapter owns it).
+let owner = null;
 // Scrubs that relayout text every frame (font-weight sweeps, flying letters). If the frame governor
 // steps a device down to lean mid-visit, they settle at their end state and stop listening.
 const heavy = [];
@@ -37,7 +43,6 @@ export function initMotion(voidApi) {
   if (V.ok) {
     onScroll((y, dy, dt) => {
       V.S.vel = Math.max(V.S.vel, Math.abs(dy / dt) * 1000 / 4000);
-      if (V.current === 'ring') V.P.offY = Math.min(2, y / innerHeight) * .84;
       V.kick?.();
     });
   }
@@ -57,7 +62,7 @@ export function initMotion(voidApi) {
 async function intro() {
   const full = root.classList.contains('intro'), short = root.classList.contains('intro-short');
   const boot = $('#boot');
-  if (!full && !short) { heroIn(0); V.ok && state.tier >= 2 && (V.place('ring'), gsap.to(V.P, { alpha: .55, duration: 1.6 })); return; }
+  if (!full && !short) { heroIn(0); V.ok && state.tier >= 2 && (V.place('ring', { tether: ringTether }), gsap.to(V.P, { alpha: .55, duration: 1.6 })); return; }
   try { sessionStorage.setItem('mok:intro', '1'); } catch { /* private mode */ }
   const word = $('#boot-word'), pct = $('#boot-pct'), status = $('#boot-status');
   const tl = gsap.timeline({ defaults: { ease: 'expo.inOut' } });
@@ -69,17 +74,27 @@ async function intro() {
 
   const counter = { v: 0 };
   const setStatus = t => () => { status.textContent = t; };
+  // lean and no-WebGL: no particles, so the face arrives as a pre-printed halftone (one small PNG,
+  // fetched only on these paths) wiped in by a scan line; skipped if it is not here in time
+  const face = (V.ok && state.tier <= 1) || !V.ok ? await halftoneFace(boot, full ? 900 : 0) : null;
+  const F = face ? (full ? 1.25 : 0) : 0; // seconds the face holds the stage
+  if (face) {
+    word.textContent = '';
+    tl.fromTo(face, { opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { opacity: 1, clipPath: 'inset(0 0 0% 0)', duration: .8, ease: 'power2.out' }, .05)
+      .call(setStatus('receiving signal'), null, .05)
+      .to(face, { opacity: 0, scale: 1.04, duration: .35, ease: 'power2.in' }, F - .3);
+  }
   if (V.ok && state.tier <= 1) {
     // lean: the sky opens, the name is set in type (two swaps, no per-frame counter), the veil fades
     boot.classList.add('nogl', 'lean');
     V.S.intro = 0; pct.textContent = full ? '000' : '100';
     tl.to('.boot-line', { scaleX: 1, duration: .7, ease: 'expo.out' }, 0)
-      .call(() => { word.textContent = 'MOKDAVONY'; status.textContent = 'decoding true name'; }, null, 0)
-      .call(() => { word.textContent = 'DAVID'; pct.textContent = '100'; status.textContent = 'translating for humans'; }, null, full ? 1.1 : .3)
-      .to('.boot-top,.boot-bottom,.boot-skip,.boot-word', { opacity: 0, duration: .45, ease: 'power2.in' }, full ? 1.9 : .7)
-      .to('.boot-line', { opacity: 0, duration: .4 }, full ? 1.9 : .7)
-      .to(V.S, { intro: 1, duration: full ? 1.8 : 1.2, ease: 'expo.inOut' }, full ? 1.7 : .5)
-      .call(() => heroIn(0), null, full ? 2.2 : .9).call(done, null, full ? 2.5 : 1.1);
+      .call(() => { word.textContent = 'MOKDAVONY'; status.textContent = 'decoding true name'; }, null, F)
+      .call(() => { word.textContent = 'DAVID'; pct.textContent = '100'; status.textContent = 'translating for humans'; }, null, F + (full ? 1.1 : .3))
+      .to('.boot-top,.boot-bottom,.boot-skip,.boot-word', { opacity: 0, duration: .45, ease: 'power2.in' }, F + (full ? 1.9 : .7))
+      .to('.boot-line', { opacity: 0, duration: .4 }, F + (full ? 1.9 : .7))
+      .to(V.S, { intro: 1, duration: full ? 1.8 : 1.2, ease: 'expo.inOut' }, F + (full ? 1.7 : .5))
+      .call(() => heroIn(0), null, F + (full ? 2.2 : .9)).call(done, null, F + (full ? 2.5 : 1.1));
     return tl;
   }
   if (V.ok) {
@@ -97,7 +112,7 @@ async function intro() {
         .call(() => { V.morph('txt:DAVID', { dur: 1.0, spread: .7 }); V.glitch(1); }, null, 3.05).call(setStatus('translating for humans'), null, 3.05)
         .to('.boot-top,.boot-bottom,.boot-skip', { opacity: 0, duration: .5, ease: 'power2.in' }, 3.95)
         .to('.boot-line', { scaleY: 400, opacity: 0, duration: 1, ease: 'expo.in' }, 3.9)
-        .call(() => { V.morph('ring', { dur: 1.8, spread: 2.2, alpha: .55 }); }, null, 4.05)
+        .call(() => { V.morph('ring', { dur: 1.8, spread: 2.2, alpha: .55, tether: ringTether }); }, null, 4.05)
         .to(V.S, { intro: 1, duration: 2.2, ease: 'expo.inOut' }, 3.95)
         .call(() => heroIn(.0), null, 4.35)
         .call(done, null, 4.6);
@@ -105,7 +120,7 @@ async function intro() {
       tl.set('.boot-top,.boot-bottom', { opacity: 0 })
         .to(V.P, { alpha: 1, duration: .5 }, 0)
         .call(() => V.morph('txt:DAVID', { dur: .9 }), null, 0)
-        .call(() => V.morph('ring', { dur: 1.4, spread: 2, alpha: .55 }), null, .95)
+        .call(() => V.morph('ring', { dur: 1.4, spread: 2, alpha: .55, tether: ringTether }), null, .95)
         .to(V.S, { intro: 1, duration: 1.6 }, .7)
         .call(() => heroIn(0), null, 1.0).call(done, null, 1.2);
     }
@@ -114,12 +129,19 @@ async function intro() {
     boot.classList.add('nogl');
     tl.to('.boot-line', { scaleX: 1, duration: .7, ease: 'expo.out' }, 0)
       .to(counter, { v: 100, duration: full ? 1.8 : .6, ease: 'power1.inOut', onUpdate: () => { pct.textContent = String(Math.round(counter.v)).padStart(3, '0'); } }, 0)
-      .call(() => { scramble(word, 'MOKDAVONY', { dur: .6 }); }, null, .1)
-      .call(() => { scramble(word, 'DAVID', { dur: .5 }); }, null, full ? 1.1 : .4)
-      .to(boot, { clipPath: 'circle(0% at 50% 50%)', duration: 1, ease: 'expo.inOut' }, full ? 1.8 : .8)
-      .call(() => heroIn(0), null, full ? 2.0 : 1).call(done, null, full ? 2.8 : 1.8);
+      .call(() => { scramble(word, 'MOKDAVONY', { dur: .6 }); }, null, F + .1)
+      .call(() => { scramble(word, 'DAVID', { dur: .5 }); }, null, F + (full ? 1.1 : .4))
+      .to(boot, { clipPath: 'circle(0% at 50% 50%)', duration: 1, ease: 'expo.inOut' }, F + (full ? 1.8 : .8))
+      .call(() => heroIn(0), null, F + (full ? 2.0 : 1)).call(done, null, F + (full ? 2.8 : 1.8));
   }
   return tl;
+}
+
+function halftoneFace(boot, wait) {
+  if (!wait) return Promise.resolve(null);
+  const img = new Image(); img.className = 'boot-face'; img.alt = ''; img.decoding = 'async';
+  img.width = 585; img.height = 720; img.src = 'media/david-halftone.png';
+  return Promise.race([img.decode().then(() => { boot.append(img); return img; }, () => null), new Promise(r => setTimeout(() => r(null), wait))]);
 }
 
 let heroScrollOn = false;
@@ -166,8 +188,8 @@ function heroScroll() {
     .to('.hero-lede,.hero-cta,.hero-k', { y: -60, opacity: 0, ease: 'none' }, 0)
     .to('.hero-scroll', { opacity: 0, ease: 'none', duration: .2 }, 0);
   if (V.ok && state.tier >= 2) ST.create({ trigger: '.hero', start: 'top top', end: 'bottom 30%',
-    onLeave: () => V.morph('dust', { dur: 1.6, spread: 1.6, alpha: .32 }),
-    onEnterBack: () => V.morph('ring', { dur: 1.6, spread: 2, alpha: .55 }) });
+    onLeave: () => { if (!owner) V.morph('dust', { dur: 1.6, spread: 1.6, alpha: .32 }); },
+    onEnterBack: () => { owner = null; V.morph('ring', { dur: 1.6, spread: 2, alpha: .55, tether: ringTether }); } });
 }
 
 /* ---------------- headings ---------------- */
@@ -185,15 +207,53 @@ function headings() {
   $$('.ch-head .lede').forEach(l => gsap.from(l, { y: 24, opacity: 0, duration: 1.2, scrollTrigger: { trigger: l, start: 'top 90%', once: true } }));
 }
 
-/* ---------------- chapters: the swarm takes the chapter's word ---------------- */
+/* ---------------- chapters: the swarm writes the chapter's word in the empty gap above it ---------------- */
+// The word is sized to the gap (between the end of the previous section and this heading) and
+// tethered to the page, so it scrolls with the gap and can never sit on top of a heading.
+function gapFor(ch, head) {
+  const hr = head.getBoundingClientRect();
+  let prev = ch.previousElementSibling;
+  while (prev && !prev.getClientRects().length) prev = prev.previousElementSibling;
+  let top = ch.getBoundingClientRect().top;
+  if (prev) { const pr = prev.getBoundingClientRect(); top = Math.min(top, pr.bottom - (parseFloat(getComputedStyle(prev).paddingBottom) || 0)); }
+  const no = head.querySelector('.ch-no'); const bot = (no || head).getBoundingClientRect().top;
+  const pad = Math.max(10, Math.min(24, (bot - top) * .12));
+  return { top: top + pad + scrollY, bot: bot - pad + scrollY, h: bot - top - pad * 2 };
+}
 function chapters() {
   if (!V.ok || state.tier <= 1) return; // lean: no swarm
+  if (!V.shape('img:alien')) V.loadImage('alien', 'media/david-alien.webp'); // the '?' chapter draws his face
+  // Enter/leave callbacks only schedule a settle; a fast fling crosses several chapters in one
+  // tick, and the settle gives the swarm to whichever chapter is really active at the end.
+  const list = []; let queued = false;
+  const tops = new Map();
+  ST.addEventListener('refresh', () => tops.forEach((_, h) => tops.set(h, h.getBoundingClientRect().top + scrollY)));
+  const settle = () => {
+    queued = false;
+    const act = list.filter(c => c.st.isActive).pop();
+    if (act) { if (owner !== act.ch) act.show(); }
+    else if (owner) { owner = null; V.morph('dust', { dur: 1.5, spread: 1.6, alpha: .3 }); }
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(settle); } };
   $$('.chapter[data-word]').forEach(ch => {
     const w = ch.dataset.word, head = ch.querySelector('.ch-head') || ch;
-    const shape = w === '?' ? 'img:alien' : 'txt:' + w;
-    const show = () => V.morph(shape, { dur: 1.7, spread: 1.5, alpha: w === '?' ? .5 : .42, chaos: 0 });
-    const hide = () => V.morph('dust', { dur: 1.5, spread: 1.6, alpha: .3 });
-    ST.create({ trigger: head, start: 'top 75%', end: 'bottom 15%', onEnter: show, onEnterBack: show, onLeave: hide, onLeaveBack: hide });
+    const show = () => {
+      owner = ch;
+      const g = gapFor(ch, head);
+      if (g.h < 36) { V.morph('dust', { dur: 1.5, spread: 1.6, alpha: .3 }); return; } // no room: stay dust rather than crowd the type
+      const face = w === '?';
+      // text box height is ~1.8x the cap height; the face uses the whole gap
+      const hPx = Math.min(face ? g.h : g.h * .98, face ? 260 : 230), wPx = Math.min(innerWidth * .86, 1100);
+      const name = (face ? 'img:alien' : 'txt:' + w) + '@' + V.worldLen(hPx).toFixed(3) + ',' + V.worldLen(wPx).toFixed(3);
+      // anchored to the heading itself, so a toy above that wakes and grows carries the word along
+      // (its page position is cached and re-read on every ScrollTrigger refresh, which follows any
+      // layout change, so the per-frame tether never forces a layout)
+      const rel = (g.top + g.bot) / 2 - (head.getBoundingClientRect().top + scrollY);
+      tops.set(head, head.getBoundingClientRect().top + scrollY);
+      V.morph(name, { dur: 1.6, spread: 1.2, alpha: face ? .62 : .58, chaos: 0, tether: () => V.worldY(tops.get(head) + rel - scrollY) });
+    };
+    const st = ST.create({ trigger: head, start: 'top bottom', end: 'top top', onToggle: queue, refreshPriority: -1 });
+    list.push({ ch, st, show });
   });
 }
 

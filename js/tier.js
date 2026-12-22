@@ -57,7 +57,7 @@ export function setTier(t, why) {
 export function startGovernor() {
   if (state.tier === 0) return;
   if (new URLSearchParams(location.search).has('hold')) return; // ?tier=N&hold pins a tier for testing
-  let last = 0, n = 0, slow = 0, bad = 0, raf = 0, windows = 0;
+  let last = 0, n = 0, slow = 0, bad = 0, raf = 0, windows = 0, softened = false;
   const tick = now => {
     raf = requestAnimationFrame(tick);
     if (document.hidden) { last = 0; return; }
@@ -67,7 +67,11 @@ export function startGovernor() {
       windows++;
       const ratio = slow / n; n = 0; slow = 0;
       bad = ratio > 0.3 ? bad + 1 : 0;
-      if (bad >= 2 && state.tier > 1) {
+      if (bad >= 2 && state.tier === 2 && !softened) {
+        // first, keep the particles and draw the void at a lower pixel density; only if frames
+        // are still slow after that does the whole tier step down
+        softened = true; bad = 0; emit('soften');
+      } else if (bad >= 2 && state.tier > 1) {
         setTier(state.tier - 1, `stepped down after slow frames (${Math.round(ratio * 100)}% over 26 ms)`);
         store.set('tierCap', state.tier); bad = 0;
       } else if (bad >= 3 && state.tier === 1) {

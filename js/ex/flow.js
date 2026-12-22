@@ -47,9 +47,11 @@ export default function flow(ex, { gsap, ST }) {
   if (state.tier >= 2) {
     // pinned, scroll-driven cut
     tl.pause();
-    const st = ST.create({ trigger: fa, start: 'center center', end: () => '+=' + Math.round(innerHeight * (innerWidth < 700 ? 1.6 : 2.2)), pin: fa, pinSpacing: true, anticipatePin: 1, scrub: .7, animation: tl,
+    const st = ST.create({ trigger: fa, start: 'center center', end: () => '+=' + Math.round(innerHeight * (innerWidth < 700 ? 1.6 : 2.2)), pin: fa, pinSpacing: true, anticipatePin: 1, scrub: .7, animation: tl, refreshPriority: 1,
       onLeave: () => { roundVisible = true; }, onEnterBack: () => { roundVisible = true; } });
-    void st;
+    // this pin is created after every trigger below it on the page; measured first, its spacer is
+    // counted in their positions (otherwise the chapter words and reveals below fire a pin-length early)
+    void st; ST.sort();
   } else {
     // lean: let the trailer run on its own once it is on screen, then loop the round
     tl.pause();
