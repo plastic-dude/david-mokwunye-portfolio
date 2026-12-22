@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lost in space · David Mokwunye</title>
+<meta name="robots" content="noindex">
+<style>
+  html,body{margin:0;height:100%;background:#05060a;color:#e9f1ef;font:16px/1.6 ui-monospace,Menlo,Consolas,monospace}
+  body{display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;
+    background:radial-gradient(1px 1px at 20% 30%,#fff8,transparent 60%),radial-gradient(1px 1px at 70% 20%,#fff9,transparent 60%),radial-gradient(1px 1px at 40% 80%,#fff7,transparent 60%),radial-gradient(1px 1px at 85% 65%,#fff8,transparent 60%),#05060a}
+  main{max-width:560px;text-align:center}
+  h1{font:900 clamp(56px,16vw,120px)/1 system-ui,sans-serif;margin:0;letter-spacing:-.04em;color:#9fe3dc}
+  p{color:#9aa8b3}
+  a{display:inline-block;margin-top:16px;padding:14px 22px;border-radius:999px;background:#c6ff3d;color:#05060a;font-weight:700;text-decoration:none}
+  .float{display:inline-block;animation:f 4s ease-in-out infinite}
+  @keyframes f{50%{transform:translateY(-10px) rotate(6deg)}}
+  @media (prefers-reduced-motion:reduce){.float{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="float" aria-hidden="true" style="font-size:64px">🛸</div>
+  <h1>404</h1>
+  <p>This page drifted out of orbit. Even aliens get lost.</p>
+  <p id="where">Calculating a way home…</p>
+  <a id="home" href="./">Return to orbit</a>
+</main>
+<script>
+// Find the site's home without assuming where it is hosted: walk up the path until the site's manifest answers.
+(async () => {
+  const home = document.getElementById('home'), where = document.getElementById('where');
+  const parts = location.pathname.split('/').filter(Boolean);
+  for (let i = parts.length; i >= 0; i--) {
+    const base = '/' + parts.slice(0, i).join('/') + (i ? '/' : '');
+    try {
+      const r = await fetch(base + 'site.webmanifest', { cache: 'no-store' });
+      if (r.ok && (await r.json()).short_name === 'MOKDAVONY') { home.href = base; where.textContent = 'Home located.'; return; }
+    } catch (e) { /* keep walking */ }
+  }
+  home.href = '/'; where.textContent = 'Coordinates unclear. Trying the root.';
+})();
+</script>
+</body>
+</html>

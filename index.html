@@ -1,39 +1,417 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="no-js">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>David Mokwunye | Full-Stack Developer & Creator</title>
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>David Mokwunye · Field notes from Uranus</title>
+<meta name="description" content="David Mokwunye (David the Alien, MOKDAVONY): AI agents, film and animation engines from code, browser games and honest tools for humans. Built in Uturu, Nigeria.">
+<meta name="theme-color" content="#05060a">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="David Mokwunye · Field notes from Uranus">
+<meta property="og:description" content="An alien builds agents, film engines, games and tools for humans. Come be observed.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.className=document.documentElement.className.replace('no-js','js');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"David Mokwunye","alternateName":["David the Alien","MOKDAVONY","plastic-dude"],"affiliation":{"@type":"CollegeOrUniversity","name":"Abia State University, Uturu"},"sameAs":["https://github.com/plastic-dude"]}</script>
+<!--
+        .-""""-.
+       /  .--.  \      Greetings, human reading the source.
+      |  ( 0  0)|      You have been observed.
+       \  '--'  /      Try: window.mokdavony.help()
+        '-.__.-'
+-->
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen">
-  <header class="border-b border-slate-800 py-6 px-8 max-w-5xl mx-auto flex justify-between items-center">
-    <h1 class="text-xl font-bold tracking-tight text-emerald-400">David Mokwunye</h1>
-    <nav class="space-x-6 text-sm text-slate-400">
-      <a href="#projects" class="hover:text-emerald-400 transition">Projects</a>
-      <a href="#skills" class="hover:text-emerald-400 transition">Skills</a>
-      <a href="mailto:mokwunye0emmanuel@gmail.com" class="hover:text-emerald-400 transition">Contact</a>
-    </nav>
-  </header>
-  <main class="max-w-5xl mx-auto px-8 py-16 space-y-16">
-    <section class="space-y-6">
-      <span class="inline-block px-3 py-1 bg-emerald-950 text-emerald-400 text-xs font-semibold rounded-full border border-emerald-800">Available for Opportunities</span>
-      <h2 class="text-5xl font-extrabold tracking-tight text-white leading-tight">Full-Stack Developer & Systems Builder.</h2>
-      <p class="text-lg text-slate-400 max-w-2xl">Building high-performance web apps, developer tools, and automated workflows from Lagos, Nigeria.</p>
-    </section>
-    <section id="projects" class="space-y-6">
-      <h3 class="text-2xl font-bold text-white">Featured Projects</h3>
-      <div class="grid md:grid-cols-2 gap-6">
-        <div class="p-6 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
-          <h4 class="text-lg font-semibold text-emerald-400">Stitch & Scale</h4>
-          <p class="text-sm text-slate-400">Automated pattern grading & multi-size PDF layout generator for fashion designers.</p>
-        </div>
-        <div class="p-6 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
-          <h4 class="text-lg font-semibold text-emerald-400">Flow Arena Core</h4>
-          <p class="text-sm text-slate-400">High-throughput event coordination and arena orchestration platform.</p>
-        </div>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="sky-fallback" aria-hidden="true"><div class="fb-planet"></div></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="bar" role="banner">
+  <a class="mark" href="#top" id="logo" aria-label="David Mokwunye, back to top">
+    <svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true"><circle cx="20" cy="20" r="9" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="20" cy="20" rx="4" ry="17" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(8 20 20)"/></svg>
+    <span class="mark-name" data-true="MOKDAVONY">DAVID</span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#exhibits">Exhibits</a>
+    <a href="#factory">Film</a>
+    <a href="#tools">Tools</a>
+    <a href="#hive">Agents</a>
+    <a href="#galaxy">Galaxy</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="bar-actions">
+    <button class="icon-btn" id="lp-toggle" type="button" aria-pressed="false" title="Low-power mode">
+      <span aria-hidden="true">◐</span><span class="sr">Low-power mode</span>
+    </button>
+    <button class="icon-btn" id="term-open" type="button" title="Open terminal (backtick key)">
+      <span aria-hidden="true">&gt;_</span><span class="sr">Open terminal</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- TX-00 HERO -->
+<section id="top" class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="kicker"><span class="led live"></span> TX-00 · uplink from Uranus · landing site: Uturu, Abia State</p>
+    <h1 id="hero-title"><span class="glyph" data-glyph>David Mokwunye</span></h1>
+    <p class="hero-sub">Builds AI agents, film and animation engines from code, browser games and honest tools for humans. Student at Abia State University. Claims to live on Uranus.</p>
+    <p class="hero-quote" id="hero-quote">“I still wonder what humans look like.”</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#exhibits">See the exhibits</a>
+      <button class="btn" type="button" id="rush-btn">I'm in a rush</button>
+      <a class="btn ghost" href="https://github.com/plastic-dude" rel="noopener">github.com/plastic-dude</a>
+    </div>
+    <p class="hint" id="hint">Tip: press <kbd>`</kbd> for the terminal. There are <span id="secret-total">9</span> secrets.</p>
+  </div>
+
+  <aside class="specimen" id="specimen" aria-labelledby="spec-title">
+    <div class="spec-head">
+      <h2 id="spec-title">Specimen <span id="spec-no">#----</span></h2>
+      <span class="spec-state" id="spec-state">observing</span>
+    </div>
+    <dl class="readings" id="readings">
+      <div><dt>Local time</dt><dd id="r-time">—</dd></div>
+      <div><dt>Uturu time</dt><dd id="r-lagos">—</dd></div>
+      <div><dt>Vessel</dt><dd id="r-vessel">—</dd></div>
+      <div><dt>Cores</dt><dd id="r-cores">—</dd></div>
+      <div><dt>Battery</dt><dd id="r-batt">—</dd></div>
+      <div><dt>Signal</dt><dd id="r-net">—</dd></div>
+      <div><dt>Motion</dt><dd id="r-motion">—</dd></div>
+      <div><dt>Visits</dt><dd id="r-visits">—</dd></div>
+    </dl>
+    <p class="spec-note" id="spec-note">Readings are taken in your browser and never leave it.</p>
+    <fieldset class="report">
+      <legend>How is the specimen today?</legend>
+      <div class="chips">
+        <button type="button" data-report="rushed">In a rush</button>
+        <button type="button" data-report="curious">Curious</button>
+        <button type="button" data-report="looking">Just looking</button>
       </div>
-    </section>
-  </main>
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+    </fieldset>
+  </aside>
+</section>
+
+<!-- TL;DR -->
+<section id="tldr" class="tldr" hidden aria-labelledby="tldr-title">
+  <div class="tldr-card">
+    <p class="kicker">Summary for specimens in a hurry</p>
+    <h2 id="tldr-title">David in 30 seconds</h2>
+    <ul>
+      <li><strong>Film & animation from code:</strong> AutoWood Studio (script to Blender/Remotion render to QA, built for AI agents), Shotcraft (deterministic camera and lens engine), Coin Kit and Old Brain (Shorts production engines).</li>
+      <li><strong>Games:</strong> Flow Arena, an elemental 1v1 fighter in three.js, mobile PWA, deterministic frame data. <a href="https://flow-arena-beta.vercel.app" rel="noopener">Play it</a>.</li>
+      <li><strong>Products:</strong> Stitch & Scale / EMLUX (knitwear pattern grading), Terrafide (EUDR deforestation-free supply chains), ScopeSnap (supplier emissions reports), SearchPulse, Ledger OS.</li>
+      <li><strong>For his campus:</strong> Goliath (personal student OS with a memory modelled on the brain), Campus Market, Ocha laundry.</li>
+      <li><strong>Agents:</strong> runs fleets of AI agents with written protocols, lanes and quality gates; AiAware MCP server.</li>
+      <li><strong>Style:</strong> determinism, verification, local-first, built for low-end phones. Based in Uturu, Nigeria.</li>
+    </ul>
+    <div class="hero-cta">
+      <a class="btn primary" href="https://github.com/plastic-dude" rel="noopener">Open a channel on GitHub</a>
+      <button class="btn" type="button" id="tldr-close">Show me everything</button>
+    </div>
+  </div>
+</section>
+
+<!-- TX-01 THEMES -->
+<section id="about" class="chapter" aria-labelledby="about-title">
+  <header class="chapter-head">
+    <p class="tx">TX-01</p>
+    <h2 id="about-title" class="glyph" data-glyph>What the alien builds</h2>
+    <p class="lede">Since July 2026: 69 repositories. Six obsessions, each a probe into how humans work.</p>
+  </header>
+  <ul class="themes">
+    <li><span class="t-ico" aria-hidden="true">▶</span><h3>Film from code</h3><p>Pipelines where a script becomes a rendered, mixed, QA'd short without a GPU.</p></li>
+    <li><span class="t-ico" aria-hidden="true">✦</span><h3>Games</h3><p>A three.js fighter where every frame of every move is a whole number at 60 fps.</p></li>
+    <li><span class="t-ico" aria-hidden="true">⌗</span><h3>Grading & craft</h3><p>Knitwear pattern grading on Craft Yarn Council standards, XS to 5XL.</p></li>
+    <li><span class="t-ico" aria-hidden="true">◍</span><h3>Climate & compliance</h3><p>Verified origin for deforestation-free cocoa; supplier emissions reports.</p></li>
+    <li><span class="t-ico" aria-hidden="true">⌂</span><h3>Campus</h3><p>WhatsApp-first products for students at ABSU, Uturu: a market street, laundry, a student OS.</p></li>
+    <li><span class="t-ico" aria-hidden="true">⟁</span><h3>Agents</h3><p>Fleets of AI agents with lanes, handoffs, memory and rules like “claims are not verification.”</p></li>
+  </ul>
+</section>
+
+<!-- TX-02 EXHIBITS: GAMES -->
+<section id="exhibits" class="chapter" aria-labelledby="ex-title">
+  <header class="chapter-head">
+    <p class="tx">TX-02</p>
+    <h2 id="ex-title" class="glyph" data-glyph>Exhibit A: Flow Arena</h2>
+    <p class="lede">Every exhibit below is a small working model of the real thing. Run it.</p>
+  </header>
+
+  <article class="exhibit" id="ex-flow" aria-labelledby="flow-title">
+    <div class="plaque">
+      <p class="status"><span class="led live"></span> Live · private code</p>
+      <h3 id="flow-title">Flow Arena</h3>
+      <p class="oneliner">An elemental 1v1 arena fighter for the browser. Water against Earth, in Sunset Dojo.</p>
+      <p>three.js and nothing else: no framework, no runtime dependencies. Mobile-first in landscape, installs as an app and plays offline. Fighters are validated, frozen data files with integer frame data at 60 fps, a shared 22-clip animation contract and a determinism trace that a refactor is never allowed to change.</p>
+      <p>Roster: Pluta and Charon (Water), Ceres (Earth); Merulo (Fire) and Neptoise (Air) are next.</p>
+      <p class="proves"><strong>Shows:</strong> game architecture, simulation determinism, mobile performance, testing a game in headless Chromium.</p>
+      <ul class="stack"><li>three.js</li><li>JavaScript</li><li>PWA</li><li>Playwright</li></ul>
+      <p class="links"><a class="btn primary sm" href="https://flow-arena-beta.vercel.app" rel="noopener">Play the real game</a></p>
+    </div>
+    <div class="toy" data-toy="flow" aria-label="Mini duel: Water against an Earth bot">
+      <p class="toy-fallback">Mini duel: you are Water, the bot is Earth. Needs JavaScript.</p>
+    </div>
+  </article>
+</section>
+
+<!-- TX-03 FILM FACTORY -->
+<section id="factory" class="chapter film" aria-labelledby="film-title">
+  <header class="chapter-head">
+    <p class="tx">TX-03</p>
+    <h2 id="film-title" class="glyph" data-glyph>The film factory</h2>
+    <p class="lede">Short films and Shorts made from code, on ordinary CPUs, judged by machines that refuse “AI slop”.</p>
+  </header>
+
+  <article class="exhibit" id="ex-shotcraft" aria-labelledby="sc-title">
+    <div class="plaque">
+      <p class="status"><span class="led early"></span> Early · private code</p>
+      <h3 id="sc-title">Shotcraft</h3>
+      <p class="oneliner">A deterministic camera, lens and character-motion engine for programmatic animation.</p>
+      <p>Lenses from 14 to 200 mm, ratios from 9:16 to 2.39:1, angles from worm's-eye to dutch, moves from push to dolly zoom and rack focus. Shot size is solved to a camera distance for any lens and ratio, and a frame critic fails what a good camera operator would never ship. Characters are beans. Each Short hides “gold dust”: surprises nobody asked for, each with a reason.</p>
+      <p>Renders in parallel on GitHub Actions; identical frames on a runner and locally.</p>
+      <p class="proves"><strong>Shows:</strong> 3D math, cinematography as code, deterministic rendering, CI as a render farm.</p>
+      <ul class="stack"><li>TypeScript</li><li>WebGL</li><li>GitHub Actions</li><li>ffmpeg</li></ul>
+    </div>
+    <div class="toy" data-toy="shotcraft" aria-label="Virtual camera: choose a lens, ratio and angle, try a dolly zoom">
+      <p class="toy-fallback">Virtual camera rig with a bean actor. Needs JavaScript.</p>
+    </div>
+  </article>
+
+  <article class="exhibit" id="ex-autowood" aria-labelledby="aw-title">
+    <div class="plaque">
+      <p class="status"><span class="led live"></span> Built · private code · <a href="https://plastic-dude.github.io/autowood-pages/" rel="noopener">public status pages</a></p>
+      <h3 id="aw-title">AutoWood Studio</h3>
+      <p class="oneliner">A code-driven film studio that AI coding agents can run: script to storyboard to Blender and Remotion render to edit and QA.</p>
+      <p>Fountain scripts with shot notes compile to a shot list; Kokoro voice is the clock; faster-whisper gives word timing; previz animatic gates approval; Blender Cycles renders stills and Remotion moves the camera; sound is mixed to −14 LUFS; QA checks cut timing, re-transcribes the voice and hunts black and frozen frames. A last critic pass asks “you did not make this” and re-renders the three worst moments. Eight looks from one scene. No GPU, no root.</p>
+      <p class="proves"><strong>Shows:</strong> pipeline design, agent-operable tooling, audio/video engineering, quality gates.</p>
+      <ul class="stack"><li>Python</li><li>Blender</li><li>Remotion</li><li>ffmpeg</li><li>faster-whisper</li></ul>
+    </div>
+    <div class="toy" data-toy="autowood" aria-label="Fountain script to shot list compiler and render budget">
+      <p class="toy-fallback">Live Fountain to shot list compiler. Needs JavaScript.</p>
+    </div>
+  </article>
+
+  <article class="exhibit" id="ex-oldbrain" aria-labelledby="ob-title">
+    <div class="plaque">
+      <p class="status"><span class="led early"></span> Early · <a href="https://github.com/plastic-dude/old-brain" rel="noopener">public repo</a></p>
+      <h3 id="ob-title">Old Brain</h3>
+      <p class="oneliner">“Same brain. 40,000 years apart.” A Shorts engine: one scenario in the Stone Age and in modern life, side by side.</p>
+      <p>Cave-painted, faceless, voiced by its creator (no AI voiceover). It lifts painted figures off limestone by pigment colour, validates a chalk outline, drives parametric faces and multiplane camera moves, and gates every MP4 on hook timing, safe zones and cut rhythm. Its sibling <strong>Coin Kit</strong> makes Shorts where a gold coin narrates true stories of what people did for money, rendered losslessly in chunks on CI with per-frame hashes.</p>
+      <p class="proves"><strong>Shows:</strong> image processing, a spec that code obeys, render farms on free CI.</p>
+      <ul class="stack"><li>Python</li><li>numpy/scipy</li><li>MoviePy</li><li>three.js + Remotion (Coin Kit)</li></ul>
+    </div>
+    <div class="toy" data-toy="oldbrain" aria-label="Era swap slider: the same scene 40,000 years apart">
+      <p class="toy-fallback">Era-swap slider. Needs JavaScript.</p>
+    </div>
+  </article>
+</section>
+
+<!-- TX-04 TOOLS FOR HUMANS -->
+<section id="tools" class="chapter" aria-labelledby="tools-title">
+  <header class="chapter-head">
+    <p class="tx">TX-04</p>
+    <h2 id="tools-title" class="glyph" data-glyph>Tools for humans</h2>
+    <p class="lede">Products where being honest and exact is the feature.</p>
+  </header>
+
+  <article class="exhibit" id="ex-terrafide" aria-labelledby="tf-title">
+    <div class="plaque">
+      <p class="status"><span class="led early"></span> Building · private code</p>
+      <h3 id="tf-title">Terrafide</h3>
+      <p class="oneliner">Verified origin for EU deforestation-free supply chains. Walked. Screened. Linked. Guaranteed.</p>
+      <p>Turns smallholder cocoa into EU-ready lots: walked farm boundaries, a satellite deforestation screen against the EU 2020 forest baseline, a legality folder per farmer, lot-to-farm linking with mass-balance checks and a pre-filled EUDR due-diligence statement. Every walked plot gets a Farm Passport with a SHA-256 hash and public verification. Site in English, Dutch, German and French.</p>
+      <p class="proves"><strong>Shows:</strong> geospatial work, regulation turned into product, verifiable records.</p>
+      <ul class="stack"><li>Next.js</li><li>PostGIS</li><li>MapLibre</li><li>Earth Engine</li><li>FastAPI</li></ul>
+    </div>
+    <div class="toy" data-toy="terrafide" aria-label="Walk a farm boundary, screen it, get a passport hash">
+      <p class="toy-fallback">Farm boundary walk and screen. Needs JavaScript.</p>
+    </div>
+  </article>
+
+  <article class="exhibit" id="ex-stitch" aria-labelledby="ss-title">
+    <div class="plaque">
+      <p class="status"><span class="led live"></span> Live · private code</p>
+      <h3 id="ss-title">Stitch &amp; Scale, by EMLUX</h3>
+      <p class="oneliner">Pattern grading for independent knitwear and crochet designers. One size in, every size out.</p>
+      <p>Enter your gauge and base size once; get stitch and row counts from XS to 5XL using Craft Yarn Council body standards, rounded to your stitch repeat, with shaping instructions and print-ready PDFs. Local-first, with versioned backups, share cards, a fail-closed licensing mode and a read-only MCP grading server. More than 20 repositories, worked on by a team of AI agents under a written protocol.</p>
+      <p class="proves"><strong>Shows:</strong> domain modelling, product craft, privacy by design.</p>
+      <ul class="stack"><li>React</li><li>TypeScript</li><li>Zustand</li><li>Astro</li><li>Vercel</li></ul>
+      <p class="links"><a class="btn primary sm" href="https://stitch-and-scale-pro-api-server.vercel.app" rel="noopener">Open Stitch &amp; Scale</a> <a class="btn sm" href="https://emlux.netlify.app" rel="noopener">EMLUX v1</a></p>
+    </div>
+    <div class="toy" data-toy="grading" aria-label="Grading engine: gauge and base size to counts for every size">
+      <p class="toy-fallback">The real additive grading formula, live. Needs JavaScript.</p>
+    </div>
+  </article>
+
+  <article class="exhibit" id="ex-goliath" aria-labelledby="gl-title">
+    <div class="plaque">
+      <p class="status"><span class="led live"></span> Personal · private, single owner</p>
+      <h3 id="gl-title">GOLIATH III</h3>
+      <p class="oneliner">David's personal operating system: timetable, plans, money, food, sleep, notes, his businesses' orders, and an agent with a memory that works like a brain.</p>
+      <p>The Day Dial is a 24-hour instrument with classes, plans, free periods and last night's sleep. One Capture bar takes everything (“paid 3500 for transport and 1200 for jollof” becomes two entries). Memory moves from a sensory buffer to a working memory of seven chunks, consolidates during a nightly “sleep”, and fades by salience but is never deleted. Offline-first, around 99 KB of gzipped JS to start.</p>
+      <p class="proves"><strong>Shows:</strong> agent memory design, offline sync, ruthless front-end budgets.</p>
+      <ul class="stack"><li>React 19</li><li>Vite</li><li>Supabase + pgvector</li><li>Upstash Redis</li><li>Passkeys</li></ul>
+    </div>
+    <div class="toy" data-toy="goliath" aria-label="Day Dial on Uturu time and a Capture bar">
+      <p class="toy-fallback">Day Dial and Capture bar. Needs JavaScript.</p>
+    </div>
+  </article>
+
+  <article class="exhibit" id="ex-campus" aria-labelledby="cm-title">
+    <div class="plaque">
+      <p class="status"><span class="led live"></span> Live · ABSU, Uturu</p>
+      <h3 id="cm-title">Campus Market &amp; Ocha</h3>
+      <p class="oneliner">“A street, not a feed.” Numbered stalls for student sellers, and laundry for students, both WhatsApp-first.</p>
+      <p><strong>Campus Market</strong> rents numbered stalls (Stall 4, Gate Row) on a finite street. Shutters stay up for 12 hours, buyers tick items and send a stamped order slip to the seller on WhatsApp; the landlord keeps a rent roll. <strong>Ocha</strong> launched with “The Ocha Line”: pack a virtual bag of up to 12 wears, watch it spin, hang your wear on a live washing line, and get a code that becomes your real bag tag.</p>
+      <p class="proves"><strong>Shows:</strong> products for a real local market, naira pricing, anti-leakage design.</p>
+      <ul class="stack"><li>Turso/libSQL</li><li>Vite + React</li><li>Upstash</li><li>Paystack</li></ul>
+      <p class="links"><a class="btn primary sm" href="https://campus-market-amber.vercel.app" rel="noopener">Walk the street</a> <a class="btn sm" href="https://ocha-eta.vercel.app" rel="noopener">Join the Ocha Line</a></p>
+    </div>
+    <div class="toy" data-toy="campus" aria-label="Market street with stalls and an Ocha drum">
+      <p class="toy-fallback">Market street and laundry drum. Needs JavaScript.</p>
+    </div>
+  </article>
+</section>
+
+<!-- TX-05 AGENTS -->
+<section id="hive" class="chapter" aria-labelledby="hive-title">
+  <header class="chapter-head">
+    <p class="tx">TX-05</p>
+    <h2 id="hive-title" class="glyph" data-glyph>The hive</h2>
+    <p class="lede">David doesn't just use AI agents. He runs them: lanes, boot sequences, handoffs, shared memory and quality law.</p>
+  </header>
+  <div class="hive-grid">
+    <div class="toy tall" data-toy="hive" aria-label="Agents passing work between lanes">
+      <p class="toy-fallback">Agents passing work between lanes. Needs JavaScript.</p>
+    </div>
+    <div class="hive-notes">
+      <article class="mini">
+        <h3>EMLUX Protocol</h3>
+        <p>A boot and shutdown sequence for Claude, Kimi, Replit and Manus sessions, with 14 non-negotiable quality rules and a manifest of every repo's state. Sister repos give each agent a lane: docs integrity, asset provenance, quality gates, and <em>braincells</em>, a knowledge graph where every note carries its confidence, source and last-verified date.</p>
+      </article>
+      <article class="mini">
+        <h3>AiAware <span class="pill">public · parked</span></h3>
+        <p>An MCP server that lets AI coding tools feel the machine: CPU, memory, battery, disk, network, plus what you say (“my network feels slow”), verified against the real readings with a confidence score. 11 tools. This page runs the same idea on you. <a href="https://github.com/plastic-dude/AiAware" rel="noopener">Repo</a></p>
+      </article>
+      <article class="mini">
+        <h3>The Tree of Knowledge <span class="pill">public</span></h3>
+        <p>An immortal skills library for agents whose sandboxes forget: 33,847 skills across 12 branches, with checkpoint and recover scripts. <a href="https://github.com/plastic-dude/DAVID-skills-immortal" rel="noopener">Repo</a></p>
+      </article>
+      <blockquote class="law">
+        <p>“Claims are not verification. Don't write ‘fixed’ without reproducing it.”</p>
+        <footer>one of the rules his agents work under</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- TX-06 GALAXY -->
+<section id="galaxy" class="chapter" aria-labelledby="gal-title">
+  <header class="chapter-head">
+    <p class="tx">TX-06</p>
+    <h2 id="gal-title" class="glyph" data-glyph>Repo galaxy</h2>
+    <p class="lede">Each star is a repository, sized by its real code volume. Private code stays sealed; live products and public repos open.</p>
+  </header>
+  <div class="toy galaxy-toy" data-toy="galaxy" aria-label="Interactive map of repositories">
+    <p class="toy-fallback">Interactive repository map. Needs JavaScript; the list below has everything.</p>
+  </div>
+  <div class="also">
+    <h3>Also from the mothership</h3>
+    <ul class="also-grid">
+      <li><h4>SearchPulse</h4><p>Keyword and question research from 14 platforms plus live trends from 7 key-less sources, streamed as it lands. Its own benchmark: 1,493 unique phrases from 598 live requests in 12 s.</p><span class="pill">private</span></li>
+      <li><h4>ScopeSnap</h4><p>GHG Protocol-aligned supplier emissions reports for SB 253 and CSRD requests.</p><a href="https://scopesnap-vert.vercel.app" rel="noopener">Live</a></li>
+      <li><h4>Ledger OS</h4><p>An explainable credit ledger: every balance recomputed from the items under it, with discrepancy detection and WhatsApp share cards.</p><a href="https://ledger-os-alpha.vercel.app" rel="noopener">Live</a></li>
+      <li><h4>Festive Greetings</h4><p>Playful interactive cards with the recipient's name baked in, sent on WhatsApp, paid in dollars, naira or stablecoins. Signed links, no database.</p><a href="https://festive-greetings.vercel.app" rel="noopener">Live</a></li>
+      <li><h4>The Archive</h4><p>An ebook storefront as a living bookshelf: CSS 3D books on an oak shelf, no WebGL, every tap target 48 px.</p><a href="https://the-archive-morning-walk.vercel.app" rel="noopener">Live</a></li>
+      <li><h4>Area 51</h4><p>Local business lead intelligence: public-records ingestion, site audits and digital-gap scoring.</p><a href="https://area-51-tau.vercel.app" rel="noopener">Live</a></li>
+      <li><h4>Homeschooling Essentials</h4><p>A calm static site for U.S. homeschooling families: free curriculum and support, shipping only.</p><a href="https://homeschool-essentials.vercel.app" rel="noopener">Live</a></li>
+      <li><h4>Dealer-seal</h4><p>A personal desk for remote agreements: typed e-signatures, SHA-256 seals and a hash-chained, append-only audit trail.</p><span class="pill">private</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- TX-07 PRINCIPLES -->
+<section id="law" class="chapter" aria-labelledby="law-title">
+  <header class="chapter-head">
+    <p class="tx">TX-07</p>
+    <h2 id="law-title" class="glyph" data-glyph>Alien law</h2>
+    <p class="lede">Rules lifted from his own READMEs.</p>
+  </header>
+  <ol class="laws">
+    <li><strong>A refactor never changes the determinism trace.</strong><span>Flow Arena</span></li>
+    <li><strong>Audio is the clock.</strong><span>AutoWood Studio</span></li>
+    <li><strong>No fabricated realism.</strong> No stock faces on fake testimonials, no fake screenshots.<span>EMLUX asset pipeline</span></li>
+    <li><strong>A pattern is only shown when each side has at least four days.</strong><span>Goliath Life Pulse</span></li>
+    <li><strong>Nothing is ever deleted.</strong> Memories fade; they are not destroyed.<span>Goliath brain</span></li>
+    <li><strong>Your job is not only to execute the script; it is to surprise.</strong><span>Shotcraft</span></li>
+  </ol>
+</section>
+
+<!-- TX-08 DRAW A HUMAN -->
+<section id="human" class="chapter" aria-labelledby="draw-title">
+  <header class="chapter-head">
+    <p class="tx">TX-08</p>
+    <h2 id="draw-title" class="glyph" data-glyph>Help me understand</h2>
+    <p class="lede">I still wonder what humans look like. Draw one. I will study it.</p>
+  </header>
+  <div class="toy" data-toy="draw" aria-label="Drawing pad: draw a human for analysis">
+    <p class="toy-fallback">Drawing pad. Needs JavaScript.</p>
+  </div>
+</section>
+
+<!-- TX-09 CONTACT -->
+<section id="contact" class="chapter contact" aria-labelledby="contact-title">
+  <p class="tx">TX-09</p>
+  <h2 id="contact-title" class="glyph" data-glyph>Open a channel</h2>
+  <p class="lede">The only verified frequency is GitHub. Transmissions are read in Uturu.</p>
+  <p><a class="btn primary big" href="https://github.com/plastic-dude" rel="noopener">github.com/plastic-dude</a></p>
+  <p class="transmission" id="transmission" title="An encoded transmission">01001001 00100000 01110011 01110100 01101001 01101100 01101100 …</p>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p>© David Mokwunye · Built by hand with no framework, no tracking and no third-party requests. Facts come from his repositories, read December 2026.</p>
+  <p class="secrets-line">Secrets found: <span id="secret-count">0</span>/<span class="secret-total">9</span> · <button type="button" class="linkish" id="print-btn">Print the dossier</button></p>
+</footer>
+
+<!-- overlays -->
+<div class="eye" id="eye" aria-hidden="true"><div class="eye-ball"><div class="eye-pupil"></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="term" id="term" role="dialog" aria-modal="true" aria-labelledby="term-title" hidden>
+  <div class="term-win">
+    <div class="term-bar"><span id="term-title">mokdavony@uranus: ~</span><button type="button" class="term-x" id="term-close" aria-label="Close terminal">×</button></div>
+    <div class="term-out" id="term-out" aria-live="polite"></div>
+    <form class="term-in" id="term-form" autocomplete="off">
+      <label for="term-input" class="prompt">specimen@earth:~$</label>
+      <input id="term-input" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="send">
+    </form>
+  </div>
+</div>
+
+<div class="human-mode" id="human-mode" hidden>
+  <div class="hm-inner">
+    <p class="hm-small">Welcome to my portfolio!</p>
+    <h2>Hi, I'm David 👋</h2>
+    <p>I'm a passionate, detail-oriented developer who loves creating innovative solutions and turning ideas into reality. I'm a team player with strong communication skills and a growth mindset.</p>
+    <div class="hm-cards"><div>Skills</div><div>Projects</div><div>Contact Me</div></div>
+    <p class="hm-small">Synergy · Innovation · Passion · Excellence</p>
+    <button type="button" class="hm-exit" id="hm-exit">This is unbearable. Return to orbit.</button>
+  </div>
+</div>
+
+<div class="print-only">
+  <h1>David Mokwunye</h1>
+  <p>AI agents · film and animation engines from code · browser games · tools for humans. Student, Abia State University, Uturu, Nigeria. github.com/plastic-dude</p>
+</div>
+
+<script type="module" src="js/main.js"></script>
 </body>
 </html>

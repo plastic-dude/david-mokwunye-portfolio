@@ -1,0 +1,3 @@
+# Robots welcome. Humans are under observation.
+User-agent: *
+Allow: /

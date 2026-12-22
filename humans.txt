@@ -1,0 +1,11 @@
+/* TEAM */
+Builder: David Mokwunye (David the Alien, MOKDAVONY)
+GitHub: plastic-dude
+From: Uturu, Abia State, Nigeria. Reportedly also Uranus.
+
+/* HUMANS */
+Status: unconfirmed. Still wondering what they look like.
+
+/* SITE */
+Standards: HTML, CSS, vanilla JavaScript modules, one WebGL fragment shader
+Dependencies: none. Third-party requests: none.
