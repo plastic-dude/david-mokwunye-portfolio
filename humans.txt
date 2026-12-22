@@ -1,11 +1,16 @@
 /* TEAM */
 Builder: David Mokwunye (David the Alien, MOKDAVONY)
-GitHub: plastic-dude
+GitHub: https://github.com/plastic-dude
 From: Uturu, Abia State, Nigeria. Reportedly also Uranus.
 
 /* HUMANS */
 Status: unconfirmed. Still wondering what they look like.
 
+/* THANKS */
+GSAP 3.13 by GreenSock (core, ScrollTrigger, SplitText), bundled under the GSAP Standard License: https://gsap.com/standard-license
+Typefaces under the SIL Open Font License 1.1, self-hosted: Unbounded, JetBrains Mono, Space Mono, Inter, Instrument Sans, Instrument Serif, Fraunces, Cormorant Garamond, DM Serif Display, Atkinson Hyperlegible, Nunito, Anybody, Barlow Condensed, Big Shoulders Display, Caveat, Shrikhand
+
 /* SITE */
-Standards: HTML, CSS, vanilla JavaScript modules, one WebGL fragment shader
-Dependencies: none. Third-party requests: none.
+Standards: HTML, CSS, vanilla JavaScript modules, one WebGL fragment shader, GPU particles
+Components: GSAP 3.13 (vendored). No build step. No third-party requests.
+Fonts: self-hosted WOFF2

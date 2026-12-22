@@ -84,22 +84,29 @@ export function humanMode(onOff) {
 
 export function abduct() {
   secret('konami');
-  if (state.reducedMotion) { toast('Abduction skipped: you asked for less motion. Consider yourself abducted.'); return; }
+  const g = window.gsap;
+  if (state.reducedMotion || !g) { toast('Abduction skipped: you asked for less motion. Consider yourself abducted.'); return; }
   const ufo = el('div', { class: 'ufo', 'aria-hidden': 'true' });
-  ufo.innerHTML = '<svg viewBox="0 0 120 60" width="120" height="60"><ellipse cx="60" cy="38" rx="56" ry="14" fill="#1b2230" stroke="#9fe3dc"/><path d="M34 34 Q60 0 86 34Z" fill="#9fe3dc" opacity=".8"/><circle cx="30" cy="40" r="3" fill="#c6ff3d"/><circle cx="60" cy="44" r="3" fill="#c6ff3d"/><circle cx="90" cy="40" r="3" fill="#c6ff3d"/></svg>';
+  ufo.innerHTML = '<svg viewBox="0 0 120 60" width="140" height="70"><ellipse cx="60" cy="38" rx="56" ry="14" fill="#1b2230" stroke="#9fe3dc"/><path d="M34 34 Q60 0 86 34Z" fill="#9fe3dc" opacity=".8"/><circle cx="30" cy="40" r="3" fill="#c6ff3d"/><circle cx="60" cy="44" r="3" fill="#c6ff3d"/><circle cx="90" cy="40" r="3" fill="#c6ff3d"/></svg>';
   const beam = el('div', { class: 'beam', 'aria-hidden': 'true' });
   document.body.append(beam, ufo);
-  requestAnimationFrame(() => { ufo.classList.add('on'); setTimeout(() => beam.classList.add('on'), 400); });
   vibrate([60, 40, 60, 40, 200]);
-  const vh = innerHeight;
-  const victims = $$('h1, h2, .btn, .plaque, .specimen, .themes li, .mini, .toy, .laws li, .also-grid li').filter(n => { const r = n.getBoundingClientRect(); return r.bottom > 0 && r.top < vh; });
-  victims.forEach((v, i) => { v.style.setProperty('--rot', `${(i % 2 ? -1 : 1) * (6 + (i * 13) % 20)}deg`); setTimeout(() => v.classList.add('abducted'), 700 + i * 90); });
+  window.__void?.glitch?.(1);
+  const vh = innerHeight, cx = innerWidth / 2;
+  const victims = $$('h1 .ht-line, h2, .btn, .ex-bar, .ex-stage, .ex-note, .scan-card, .mini, .laws li, .also-card, .ch-no, .lede').filter(n => { const r = n.getBoundingClientRect(); return r.bottom > 0 && r.top < vh && r.height < vh * 1.2; }).slice(0, 14);
   toast('Hold still. This will not hurt much.');
-  setTimeout(() => {
-    victims.forEach((v, i) => setTimeout(() => { v.classList.add('returning'); v.classList.remove('abducted'); }, i * 60));
-    beam.classList.remove('on'); ufo.classList.remove('on');
-    setTimeout(() => { beam.remove(); ufo.remove(); victims.forEach(v => v.classList.remove('returning')); toast('Specimen returned. Slightly rearranged.'); }, 1600);
-  }, 3600 + victims.length * 90);
+  const tl = g.timeline({ onComplete() { beam.remove(); ufo.remove(); g.set(victims, { clearProps: 'transform,opacity' }); toast('Specimen returned. Slightly rearranged.'); } });
+  tl.fromTo(ufo, { y: -120, rotate: -8 }, { y: 70, rotate: 0, duration: 1.1, ease: 'back.out(1.6)' })
+    .to(ufo, { y: 60, rotate: 3, duration: .6, yoyo: true, repeat: 5, ease: 'sine.inOut' }, '>')
+    .fromTo(beam, { opacity: 0, scaleX: .05 }, { opacity: 1, scaleX: 1, duration: .5, ease: 'expo.out', transformOrigin: '50% 0' }, 1)
+    .to(victims, {
+      x: i => { const r = victims[i].getBoundingClientRect(); return (cx - (r.left + r.width / 2)) * .8; },
+      y: i => { const r = victims[i].getBoundingClientRect(); return -(r.top + r.height / 2) + 110; },
+      rotate: () => g.utils.random(-40, 40), scale: .2, opacity: .6, duration: 1.4, ease: 'power3.in', stagger: .09 }, 1.3)
+    .to(beam, { opacity: .3, duration: .4 }, '>-0.2')
+    .to(victims, { x: 0, y: 0, rotate: 0, scale: 1, opacity: 1, duration: 1.2, ease: 'bounce.out', stagger: { each: .06, from: 'random' } }, '>+0.4')
+    .to(ufo, { y: -160, x: 300, duration: .9, ease: 'expo.in' }, '<+0.2')
+    .to(beam, { opacity: 0, scaleX: 0, duration: .4 }, '<');
 }
 
 export function beanParade() {

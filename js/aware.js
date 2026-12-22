@@ -1,5 +1,5 @@
 // AiAware, running on the visitor: the page reads its own vessel and adapts. Nothing is sent anywhere.
-import { $, $$, state, store, setLowPower, lagosNow, root, secret, toast, on } from './core.js';
+import { $, $$, state, store, setLowPower, lagosNow, root, secret, toast, on, onScroll } from './core.js';
 
 export const vessel = { battery: null, charging: null, specimen: 0, visits: 0, report: null, scrollSpeed: 0 };
 
@@ -29,9 +29,13 @@ export function initAware() {
   const visits = store.get('visits', 0) + 1; store.set('visits', visits); vessel.visits = visits;
   const lastSeen = store.get('lastSeen', 0); store.set('lastSeen', Date.now());
   $('#spec-no').textContent = '#' + String(vessel.specimen).padStart(4, '0');
+  const hs = $('#hero-spec'); if (hs) hs.textContent = 'specimen #' + String(vessel.specimen).padStart(4, '0');
+  const gpu = $('#r-gpu'); if (gpu) gpu.textContent = (state.gpu || 'hidden').replace(/^ANGLE \((.*)\)$/, '$1').replace(/, (OpenGL|Vulkan|Direct3D).*$/i, '').slice(0, 48);
+  const tierLine = () => { const t = $('#r-tier'); if (t) t.textContent = `${state.tier}/3 · ${['still', 'lean', 'standard', 'full'][state.tier]} (${state.tierReason})`; };
+  tierLine(); on('tier', tierLine);
   $('#r-vessel').textContent = vesselName();
   const cores = navigator.hardwareConcurrency, mem = navigator.deviceMemory;
-  $('#r-cores').textContent = cores ? `${cores}${mem ? ` · ${mem} GB` : ''}${state.lowEnd ? ' · lean' : ''}` : 'hidden';
+  $('#r-cores').textContent = cores ? `${cores}${mem ? ` · ${mem} GB` : ''}` : 'hidden';
   const c = navigator.connection;
   $('#r-net').textContent = c ? `${c.effectiveType || '?'}${c.saveData ? ' · save-data' : ''}${navigator.onLine ? '' : ' · offline'}` : (navigator.onLine ? 'online' : 'offline');
   $('#r-motion').textContent = state.reducedMotion ? 'reduced, respected' : 'full';
@@ -64,20 +68,21 @@ export function initAware() {
     }).catch(() => { $('#r-batt').textContent = 'hidden'; });
   } else $('#r-batt').textContent = 'hidden by your browser';
 
-  if (state.saveData) { setLowPower(true, 'save-data'); note('Save-Data is on. Running lean: no WebGL sky.'); }
+  if (state.saveData) { setLowPower(true, 'save-data'); note('Save-Data is on. Running still: no WebGL, no autoplaying video.'); }
   else if (state.reducedMotion) note('You asked for less motion. The sky is still and nothing moves unless you move it.');
-  else if (state.lowEnd) note('Lean vessel detected. Rendering the sky at lower resolution and 30 fps.');
+  else if (state.tier === 1) note('Lean vessel detected. Fewer particles, the sky at a third of the resolution, background at 30 fps. Scrolling stays at full speed.');
+  else if (state.tier === 0) note('Running still: no WebGL scenes, every artefact fully readable.');
+  on('tier', t => { if (t === 1) note('Your frames came in slow, so I stepped down to the lean tier. You should feel it get smoother.'); });
 
   addEventListener('online', () => toast('Signal restored.'));
   addEventListener('offline', () => toast('Signal lost. Everything here still works offline.'));
 
   // self-report + verification against behaviour (the AiAware verification layer)
   let lastY = scrollY, lastT = performance.now(), speeds = [];
-  addEventListener('scroll', () => {
-    const now = performance.now(), dy = Math.abs(scrollY - lastY), dt = now - lastT;
-    if (dt > 60) { speeds.push(dy / dt); if (speeds.length > 30) speeds.shift(); lastY = scrollY; lastT = now; }
-    vessel.scrollSpeed = speeds.reduce((a, b) => a + b, 0) / (speeds.length || 1);
-  }, { passive: true });
+  onScroll(y => {
+    const now = performance.now(), dy = Math.abs(y - lastY), dt = now - lastT;
+    if (dt > 60) { speeds.push(dy / dt); if (speeds.length > 30) speeds.shift(); lastY = y; lastT = now; vessel.scrollSpeed = speeds.reduce((a, b) => a + b, 0) / speeds.length; }
+  });
 
   $$('[data-report]').forEach(btn => btn.addEventListener('click', () => {
     $$('[data-report]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
@@ -112,7 +117,7 @@ export function rush(onOff) {
   root.classList.toggle('rush', onOff);
   const t = $('#tldr'); t.hidden = !onOff;
   if (onOff) { scrollTo({ top: 0 }); t.querySelector('h2')?.focus?.(); toast('Rush mode: everything on one screen.'); }
-  else { location.hash = '#exhibits'; }
+  else { location.hash = '#film'; }
 }
 
 function initEye() {
@@ -135,6 +140,7 @@ function initEye() {
     }
     arm();
   };
-  ['pointermove', 'keydown', 'scroll', 'touchstart'].forEach(ev => addEventListener(ev, move, { passive: true }));
+  ['pointermove', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, move, { passive: true }));
+  let armT = 0; onScroll(() => { const n = performance.now(); if (n - armT > 1000) { armT = n; arm(); } });
   arm();
 }

@@ -2,7 +2,7 @@
 import { $, state, secret, setLowPower, store, lagosNow, sha256, toast, root } from './core.js';
 import { REPOS, THEMES, LANGS } from './data.js';
 import { vessel, rush } from './aware.js';
-import { grade, CYC_BUST_CM, SIZES } from './toys/grading-engine.js';
+import { grade, CYC_BUST_CM, SIZES } from './ex/grading-engine.js';
 
 const box = $('#term'), out = $('#term-out'), form = $('#term-form'), input = $('#term-input');
 let history = store.get('termHistory', []), hi = history.length, booted = false, lastFocus = null;
@@ -25,7 +25,7 @@ const FORTUNES = [
   'AI becomes aware of what it cannot see.  — AiAware',
 ];
 
-const EXHIBITS = { flow: 'ex-flow', shotcraft: 'ex-shotcraft', autowood: 'ex-autowood', oldbrain: 'ex-oldbrain', terrafide: 'ex-terrafide', stitch: 'ex-stitch', emlux: 'ex-stitch', goliath: 'ex-goliath', campus: 'ex-campus', ocha: 'ex-campus', hive: 'hive', galaxy: 'galaxy', human: 'human', contact: 'contact' };
+const EXHIBITS = { autowood: 'ex-autowood', oldbrain: 'ex-oldbrain', coin: 'ex-oldbrain', shotcraft: 'ex-shotcraft', flow: 'ex-flow', stitch: 'ex-stitch', emlux: 'ex-stitch', terrafide: 'ex-terrafide', goliath: 'ex-goliath', campus: 'ex-campus', ocha: 'ex-ocha', festive: 'ex-festive', archive: 'ex-archive', also: 'also', hive: 'hive', galaxy: 'galaxy', law: 'law', human: 'human', contact: 'contact' };
 
 const CMDS = {
   help: { d: 'list commands', f() {
@@ -62,7 +62,7 @@ const CMDS = {
   } },
   specimen: { d: 'what I know about your vessel', f() {
     const n = navigator, c = n.connection || {};
-    line([`cores: ${n.hardwareConcurrency ?? 'hidden'}`, `memory: ${n.deviceMemory ? n.deviceMemory + ' GB' : 'hidden'}`, `battery: ${vessel.battery != null ? vessel.battery + '%' + (vessel.charging ? ' charging' : '') : 'hidden'}`, `network: ${c.effectiveType || 'unknown'}${c.saveData ? ' save-data' : ''}`, `screen: ${screen.width}x${screen.height} @${devicePixelRatio}x`, `motion: ${state.reducedMotion ? 'reduced' : 'full'}`, `language: ${n.language}`, `timezone: ${Intl.DateTimeFormat().resolvedOptions().timeZone}`, `low-end: ${state.lowEnd}`, `self-report: ${vessel.report || 'none'}`].join('\n'));
+    line([`cores: ${n.hardwareConcurrency ?? 'hidden'}`, `memory: ${n.deviceMemory ? n.deviceMemory + ' GB' : 'hidden'}`, `battery: ${vessel.battery != null ? vessel.battery + '%' + (vessel.charging ? ' charging' : '') : 'hidden'}`, `network: ${c.effectiveType || 'unknown'}${c.saveData ? ' save-data' : ''}`, `screen: ${screen.width}x${screen.height} @${devicePixelRatio}x`, `motion: ${state.reducedMotion ? 'reduced' : 'full'}`, `language: ${n.language}`, `timezone: ${Intl.DateTimeFormat().resolvedOptions().timeZone}`, `render tier: ${state.tier}/3 (${state.tierReason})`, `gpu: ${state.gpu}`, `self-report: ${vessel.report || 'none'}`].join('\n'));
     print('All of this stays in your browser. AiAware does the same thing for AI coding tools.', 'm');
   } },
   battery: { d: 'AiAware battery reading', f() { line(vessel.battery != null ? `${vessel.battery}%${vessel.charging ? ', charging' : ''}${vessel.battery <= 20 ? '. I would rest if I were you.' : ''}` : 'your browser hides the battery from me. wise.'); } },
@@ -88,7 +88,7 @@ const CMDS = {
   clear: { d: 'clear screen', f() { out.innerHTML = ''; } },
   exit: { d: 'close terminal', f() { close(); } },
   sudo: { hidden: true, f() { secret('sudo'); line('sudo: permission denied. You are human. Humans do not get root on Uranus.', 'e'); } },
-  'rm': { hidden: true, f(a) { if (a.join(' ').includes('-rf')) { line('deleting planet...', 'e'); window.__sky?.glitch(1); root.style.filter = 'hue-rotate(90deg) contrast(1.4)'; setTimeout(() => { root.style.filter = ''; line('just kidding. Nothing is ever deleted. (Goliath rule.)'); }, 1400); } else line('rm: refusing. nothing is ever deleted.', 'e'); } },
+  'rm': { hidden: true, f(a) { if (a.join(' ').includes('-rf')) { line('deleting planet...', 'e'); window.__void?.glitch(1); root.style.filter = 'hue-rotate(90deg) contrast(1.4)'; setTimeout(() => { root.style.filter = ''; line('just kidding. Nothing is ever deleted. (Goliath rule.)'); }, 1400); } else line('rm: refusing. nothing is ever deleted.', 'e'); } },
   ufo: { hidden: true, f() { CMDS.abduct.f(); } },
   god: { hidden: true, f() { line('GOD-LEVEL standard: 100% precision. verified claims. zero hallucinations. build + lint must pass.'); } },
   mothership: { hidden: true, f() { close(); location.hash = '#mothership'; } },

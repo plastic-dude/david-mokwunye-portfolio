@@ -1,71 +1,145 @@
-// Boot. Order: awareness (cheap, sets power state) -> sky -> lazy toys -> secrets.
-import { $, $$, state, store, setLowPower, root, secret, updateSecretCount, toast, SECRETS, emit } from './core.js';
+// Boot order: tier (decides everything) → awareness → void (WebGL) → motion → intro → lazy artefacts → secrets.
+import { $, $$, state, store, setLowPower, root, secret, updateSecretCount, toast, SECRETS, emit, on, onScroll, idle } from './core.js';
+import { decideTier, startGovernor } from './tier.js';
 import { initAware } from './aware.js';
-import { initSky } from './sky.js';
+import { initVoid } from './void.js';
+import { initMotion } from './motion.js';
 import { initSecrets } from './secrets.js';
 
+window.__booted = true;
 if (state.reducedMotion) root.classList.add('reduced');
+decideTier();
 updateSecretCount();
-$$('.secret-total, #secret-total').forEach(n => { n.textContent = Object.keys(SECRETS).length; });
+$$('.secret-total').forEach(n => { n.textContent = Object.keys(SECRETS).length; });
 
-initAware();
-const sky = initSky();
-window.__sky = sky;
-
-// low-power toggle (manual choice is remembered and wins over the battery rule)
 const lpManual = store.get('lpManual', null);
 if (lpManual === true) setLowPower(true, 'manual');
+initAware();
+
+const gsapReady = () => new Promise(res => { if (window.gsap) return res(); addEventListener('DOMContentLoaded', () => res(), { once: true }); });
+
+(async () => {
+  await gsapReady();
+  const V = initVoid();
+  window.__void = V;
+  const M = initMotion(V);
+  M.intro();
+  startGovernor();
+  wake();
+  initSecrets({ openTerminal, sky: { glitch: v => V.glitch(v) } });
+  emit('booted');
+})();
+
 $('#lp-toggle')?.addEventListener('click', () => {
   const next = !state.lowPower; store.set('lpManual', next); setLowPower(next, 'manual');
-  toast(next ? 'Low-power mode: sky off, toys at 30 fps.' : 'Full power. Stars back on.');
+  toast(next ? 'Low-power mode: the void is off, toys run at 30 fps.' : 'Full power. Stars back on.');
+  if (!next && !window.__void?.ok) location.reload();
 });
 
-// Glyph decode on headings: alien glyphs resolve into English as they enter the screen.
-const GLYPHS = 'ΔΛΞΠΣΦΨΩЖЯΘБДЛЮϞ#%&@';
-function decode(elm) {
-  if (elm.dataset.done) return; elm.dataset.done = '1';
-  if (state.reducedMotion) return;
-  const text = elm.textContent; const n = text.length; let f = 0; const total = 26;
-  elm.setAttribute('aria-label', text);
-  const step = () => {
-    f++;
-    const k = Math.floor((f / total) * n);
-    let out = '';
-    for (let i = 0; i < n; i++) out += i < k || text[i] === ' ' ? text[i] : GLYPHS[(i * 7 + f) % GLYPHS.length];
-    elm.textContent = out;
-    if (f < total) setTimeout(step, 30); else { elm.textContent = text; elm.removeAttribute('aria-label'); }
-  };
-  step();
-}
-const gio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { decode(e.target); gio.unobserve(e.target); } }), { threshold: 0.6 });
-$$('[data-glyph]').forEach(h => gio.observe(h));
-
-// Lazy toys: each exhibit's module loads only when it approaches the screen.
+// Artefacts wake as they approach: fonts first (class), then their module.
+const modules = { autowood: 'autowood', oldbrain: 'oldbrain', shotcraft: 'shotcraft', flow: 'flow', stitch: 'stitch', terrafide: 'terrafide', goliath: 'goliath', campus: 'campus', ocha: 'ocha', festive: 'festive', archive: 'archive' };
+const toys = { hive: 'hive', galaxy: 'galaxy', draw: 'draw' };
 const loaded = new WeakSet();
-async function loadToy(node) {
+async function load(node, file) {
   if (loaded.has(node)) return; loaded.add(node);
-  const name = node.dataset.toy;
   try {
-    const mod = await import(`./toys/${name}.js`);
-    await mod.default(node);
+    const mod = await import(`./ex/${file}.js`);
+    // wire each artefact on a quiet moment, one per idle period, so setup never lands on a scroll frame
+    await idle();
+    const t0 = performance.now();
+    await mod.default(node, { gsap: window.gsap, ST: window.ScrollTrigger, V: window.__void, tier: state.tier, idle });
+    performance.measure?.('artefact:' + file, { start: t0, end: performance.now() });
     node.dataset.ready = '1';
+    softRefresh();
   } catch (err) {
-    console.error('toy failed:', name, err);
-    node.append(Object.assign(document.createElement('p'), { className: 'toy-err', textContent: 'This exhibit failed to wake up. The plaque beside it still tells the story.' }));
+    console.error('artefact failed:', file, err);
+    node.append(Object.assign(document.createElement('p'), { className: 'toy-err', textContent: 'This artefact failed to wake up. The field note beside it still tells the story.' }));
   }
 }
-const tio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { tio.unobserve(e.target); loadToy(e.target); } }), { rootMargin: '400px 0px' });
-$$('.toy[data-toy]').forEach(t => tio.observe(t));
+// Refresh ScrollTrigger only when the reader is not mid-scroll (a refresh briefly resets scroll
+// positions and is expensive on lean phones), and coalesce bursts of module loads into one.
+let lastScroll = 0, refreshT = 0;
+onScroll(() => { lastScroll = performance.now(); });
+function softRefresh() {
+  clearTimeout(refreshT);
+  refreshT = setTimeout(function go() {
+    if (performance.now() - lastScroll < 400) { refreshT = setTimeout(go, 300); return; }
+    window.ScrollTrigger?.refresh();
+  }, 350);
+}
+// Lean: off-screen artefacts skip layout and paint entirely (content-visibility). Each one keeps
+// its measured height as a placeholder, so the scrollbar does not jump. Reads first, then writes.
+function containArtefacts() {
+  if (state.tier !== 1 || !CSS.supports?.('content-visibility', 'auto')) return;
+  idle().then(() => {
+    const els = $$('.ex, .hive-stage, .galaxy-stage, .draw-stage, .also');
+    const hs = els.map(e => e.offsetHeight);
+    els.forEach((e, i) => { if (hs[i] > 200) { e.style.containIntrinsicSize = `auto ${hs[i]}px`; e.classList.add('cv'); } });
+  });
+}
+// Each artefact's skin uses its own typefaces. Fetch them well before it wakes, so the switch from the
+// body face happens once, with the files already decoded, instead of a fallback layout and a swap.
+let fontMap = null;
+function artefactFonts(ex) {
+  if (!fontMap) {
+    fontMap = new Map();
+    for (const sh of document.styleSheets) {
+      let rules; try { rules = sh.cssRules; } catch { continue; }
+      for (const r of rules) {
+        const ff = r.style?.fontFamily; if (!ff || !r.selectorText || ff.includes('var(')) continue;
+        let hits; try { hits = document.querySelectorAll(r.selectorText.replace(/:not\(\.awake\)/g, '')); } catch { continue; }
+        const fams = ff.split(',').map(f => f.trim().replace(/^['"]|['"]$/g, ''));
+        hits.forEach(h => { const host = h.closest('.ex'); if (!host) return; const set = fontMap.get(host) || new Set(); fams.forEach(f => set.add(f)); fontMap.set(host, set); });
+      }
+    }
+  }
+  const want = fontMap.get(ex); if (!want || !document.fonts) return Promise.resolve();
+  const jobs = []; document.fonts.forEach(f => { if (f.status === 'unloaded' && want.has(f.family.replace(/['"]/g, ''))) jobs.push(f.load().catch(() => {})); });
+  return Promise.all(jobs);
+}
+function wake() {
+  containArtefacts();
+  const fontsReady = new WeakMap();
+  const pre = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; pre.unobserve(e.target);
+    fontsReady.set(e.target, idle().then(() => artefactFonts(e.target)));
+  }), { rootMargin: state.tier <= 1 ? '1600px 0px' : '2000px 0px' });
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; io.unobserve(e.target);
+    const n = e.target;
+    if (n.classList.contains('ex')) {
+      // swap the skin in on a quiet moment, and settle its layout there rather than on a scroll frame
+      Promise.race([fontsReady.get(n) || Promise.resolve(), new Promise(r => setTimeout(r, 1500))]).then(idle).then(() => {
+        n.classList.add('awake'); void n.offsetHeight;
+        const f = modules[n.dataset.ex]; if (f) load(n, f);
+      });
+    }
+    else if (n.dataset.mod && toys[n.dataset.mod]) load(n, toys[n.dataset.mod]);
+  }), { rootMargin: state.tier <= 1 ? '600px 0px' : '900px 0px' });
+  $$('.ex').forEach(n => io.observe(n));
+  // artefact typefaces start loading once the page's own headings are split (SplitText wants settled fonts)
+  let preOn = false; const startPre = () => { if (preOn) return; preOn = true; $$('.ex').forEach(n => pre.observe(n)); };
+  on('split', startPre); setTimeout(startPre, 4000);
+  $$('[data-mod="hive"],[data-mod="galaxy"],[data-mod="draw"]').forEach(n => io.observe(n));
+  // lazy videos: the file is attached as it nears the screen, and it plays only while at least
+  // half of it is visible (never on Save-Data / tier 0)
+  const near = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; near.unobserve(e.target);
+    const v = e.target; if (!v.src && v.dataset.src) { v.preload = 'metadata'; v.src = v.dataset.src; }
+  }), { rootMargin: '300px 0px' });
+  const vio = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting && e.intersectionRatio >= .5) {
+      if (!v.src && v.dataset.src) v.src = v.dataset.src;
+      if (state.tier > 0 && !state.lowPower) v.play?.().catch(() => {});
+    } else if (!v.paused) v.pause?.();
+  }), { threshold: [0, .5] });
+  $$('video.lazy-video').forEach(v => {
+    if (state.tier === 0) { v.controls = true; v.preload = 'none'; v.src = v.dataset.src; }
+    else { near.observe(v); vio.observe(v); }
+  });
+}
 
-// Section highlight in nav
-const links = new Map($$('.nav a').map(a => [a.getAttribute('href').slice(1), a]));
-const sio = new IntersectionObserver(es => es.forEach(e => {
-  const a = links.get(e.target.id); if (!a) return;
-  if (e.isIntersecting) { links.forEach(x => x.classList.remove('on')); a.classList.add('on'); }
-}), { rootMargin: '-45% 0px -50% 0px' });
-links.forEach((_, id) => { const s = document.getElementById(id); if (s) sio.observe(s); });
-
-// Hash navigation is relative to the current document, so it works on any sub-path.
 function openFromHash() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (!h) return;
@@ -73,11 +147,11 @@ function openFromHash() {
   if (h === 'tldr') { import('./aware.js').then(m => m.rush(true)); return; }
   if (h === 'mothership') { root.classList.toggle('blueprint'); toast('Blueprint mode. Visit #mothership again to leave.'); return; }
   const t = document.getElementById(h);
-  const toy = t?.querySelector?.('.toy[data-toy]'); if (toy) loadToy(toy);
+  if (t?.classList.contains('ex')) { t.classList.add('awake'); const f = modules[t.dataset.ex]; if (f) load(t, f); }
 }
 addEventListener('hashchange', openFromHash);
+openFromHash();
 
-// Terminal (lazy)
 let term = null;
 export async function openTerminal(cmd) {
   if (!term) term = await import('./terminal.js');
@@ -85,28 +159,24 @@ export async function openTerminal(cmd) {
 }
 window.__openTerminal = openTerminal;
 $('#term-open')?.addEventListener('click', () => openTerminal());
-
 $('#print-btn')?.addEventListener('click', () => print());
 
-initSecrets({ openTerminal, sky });
-
-// Uranus is clickable (it lives in the canvas, so hit-test the empty sky)
+// Uranus lives in the canvas: hit-test clicks on empty sky against its drawn position.
 let pokes = 0;
 document.addEventListener('click', e => {
-  if (e.target.closest('a,button,input,select,textarea,label,.toy,.plaque,.specimen,.mini,.term,.tldr-card,.themes,.also-grid,.laws')) return;
+  if (e.target.closest('a,button,input,select,textarea,label,.ex,.scan-card,.mini,.term,.tldr-card,.also,.laws,.hive-stage,.galaxy-stage,.draw-stage')) return;
+  const V = window.__void; if (!V?.ok) return;
   const W = innerWidth, H = innerHeight, asp = W / H;
-  const sc = Math.min(1.5, scrollY / Math.max(1, H));
-  const cx = asp > 1.1 ? asp * .5 - .36 : .12, cy = (asp > 1.1 ? .12 : .30) + sc * .35, rad = asp > 1.1 ? .24 : .2;
+  const sc = Math.min(2, scrollY / Math.max(1, H));
+  const cx = asp > 1.1 ? asp * .5 - .42 : .14, cy = (asp > 1.1 ? .16 : .24) + sc * .42, rad = asp > 1.1 ? .25 : .21;
   const px = W / 2 + cx * H, py = H / 2 - cy * H;
-  if (Math.hypot(e.clientX - px, e.clientY - py) < rad * H * 1.1) {
-    pokes++;
+  if (Math.hypot(e.clientX - px, e.clientY - py) < rad * H * 1.15) {
+    pokes++; V.glitch(.5);
     const lines = ['That is Uranus. It rolls on its side.', 'Axial tilt: about 98 degrees.', 'It is −224 °C up here. Bring a sweater (Stitch & Scale can grade one).', 'Still poking.', 'Five pokes.', 'Six.', 'No Uranus jokes. I live here.'];
     toast(lines[Math.min(pokes - 1, lines.length - 1)]);
     if (pokes === 7) secret('uranus');
   }
 });
 
-openFromHash();
-emit('booted');
-console.log('%c👽 MOKDAVONY', 'font:700 22px monospace;color:#c6ff3d;background:#05060a;padding:6px 10px');
+console.log('%c👽 MOKDAVONY', 'font:700 22px monospace;color:#c6ff3d;background:#04050a;padding:6px 10px');
 console.log('%cHuman detected in the console. You are clearly the curious kind.\nTry: mokdavony.help()', 'font:12px monospace;color:#9fe3dc');

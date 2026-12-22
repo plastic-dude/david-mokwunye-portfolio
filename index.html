@@ -4,16 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>David Mokwunye · Field notes from Uranus</title>
-<meta name="description" content="David Mokwunye (David the Alien, MOKDAVONY): AI agents, film and animation engines from code, browser games and honest tools for humans. Built in Uturu, Nigeria.">
-<meta name="theme-color" content="#05060a">
+<meta name="description" content="David Mokwunye (David the Alien, MOKDAVONY): a film studio run by code, an elemental fighting game, tools for knitters, cocoa farmers and students, and fleets of AI agents. Built in Uturu, Nigeria.">
+<meta name="theme-color" content="#04050a">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="David Mokwunye · Field notes from Uranus">
-<meta property="og:description" content="An alien builds agents, film engines, games and tools for humans. Come be observed.">
+<meta property="og:description" content="An alien came to study humans, so he built things they use. Come be observed.">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/unbounded-normal-200_900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/site.css">
-<script>document.documentElement.className=document.documentElement.className.replace('no-js','js');</script>
+<link rel="stylesheet" href="css/exhibits.css">
+<script>
+/* Decide before first paint: tier hint + intro. Everything here is local. */
+(function(){var d=document.documentElement;d.className=d.className.replace('no-js','js');
+try{var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;var seen=sessionStorage.getItem('mok:intro');
+if(rm)d.classList.add('reduced');if(!rm&&!location.hash)d.classList.add(seen?'intro-short':'intro');}catch(e){}
+setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-short');},6000);})();
+</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"David Mokwunye","alternateName":["David the Alien","MOKDAVONY","plastic-dude"],"affiliation":{"@type":"CollegeOrUniversity","name":"Abia State University, Uturu"},"sameAs":["https://github.com/plastic-dude"]}</script>
 <!--
         .-""""-.
@@ -26,362 +36,758 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<canvas id="sky" aria-hidden="true"></canvas>
-<div class="sky-fallback" aria-hidden="true"><div class="fb-planet"></div></div>
+<canvas id="void" aria-hidden="true"></canvas>
+<div class="void-fallback" aria-hidden="true"><div class="fb-planet"><i></i></div></div>
 <div class="grain" aria-hidden="true"></div>
+
+<!-- OPENING SEQUENCE -->
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot-top"><span>INCOMING TRANSMISSION</span><span class="boot-route">URANUS <b>▸</b> EARTH</span></div>
+  <div class="boot-word" id="boot-word">MOKDAVONY</div>
+  <div class="boot-bottom"><span id="boot-status">aligning dish</span><span class="boot-pct" id="boot-pct">000</span></div>
+  <div class="boot-line"></div>
+  <button class="boot-skip" id="boot-skip" type="button">skip ▸</button>
+</div>
 
 <header class="bar" role="banner">
   <a class="mark" href="#top" id="logo" aria-label="David Mokwunye, back to top">
-    <svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true"><circle cx="20" cy="20" r="9" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="20" cy="20" rx="4" ry="17" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(8 20 20)"/></svg>
+    <svg viewBox="0 0 40 40" width="26" height="26" aria-hidden="true"><circle cx="20" cy="20" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="20" cy="20" rx="3.6" ry="17" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(8 20 20)"/></svg>
     <span class="mark-name" data-true="MOKDAVONY">DAVID</span>
   </a>
-  <nav class="nav" aria-label="Sections">
-    <a href="#exhibits">Exhibits</a>
-    <a href="#factory">Film</a>
-    <a href="#tools">Tools</a>
-    <a href="#hive">Agents</a>
-    <a href="#galaxy">Galaxy</a>
-    <a href="#contact">Contact</a>
+  <nav class="nav" aria-label="Chapters">
+    <a href="#film"><i>01</i>Film</a>
+    <a href="#arena"><i>02</i>Arena</a>
+    <a href="#exact"><i>03</i>Tools</a>
+    <a href="#uturu"><i>04</i>Uturu</a>
+    <a href="#hive"><i>05</i>Agents</a>
+    <a href="#contact"><i>09</i>Contact</a>
   </nav>
   <div class="bar-actions">
-    <button class="icon-btn" id="lp-toggle" type="button" aria-pressed="false" title="Low-power mode">
-      <span aria-hidden="true">◐</span><span class="sr">Low-power mode</span>
-    </button>
-    <button class="icon-btn" id="term-open" type="button" title="Open terminal (backtick key)">
-      <span aria-hidden="true">&gt;_</span><span class="sr">Open terminal</span>
-    </button>
+    <button class="icon-btn" id="lp-toggle" type="button" aria-pressed="false" title="Low-power mode"><span aria-hidden="true">◐</span><span class="sr">Low-power mode</span></button>
+    <button class="icon-btn" id="term-open" type="button" title="Open terminal (backtick key)"><span aria-hidden="true">&gt;_</span><span class="sr">Open terminal</span></button>
   </div>
 </header>
 
+<div class="rail" aria-hidden="true"><div class="rail-fill" id="rail-fill"></div><span class="rail-tx" id="rail-tx">TX-00</span></div>
+
 <main id="main">
 
-<!-- TX-00 HERO -->
-<section id="top" class="hero" aria-labelledby="hero-title">
-  <div class="hero-copy">
-    <p class="kicker"><span class="led live"></span> TX-00 · uplink from Uranus · landing site: Uturu, Abia State</p>
-    <h1 id="hero-title"><span class="glyph" data-glyph>David Mokwunye</span></h1>
-    <p class="hero-sub">Builds AI agents, film and animation engines from code, browser games and honest tools for humans. Student at Abia State University. Claims to live on Uranus.</p>
-    <p class="hero-quote" id="hero-quote">“I still wonder what humans look like.”</p>
+<!-- HERO -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-inner">
+    <p class="kicker hero-k"><span class="dot"></span> Transmission 001 · Uranus ▸ Earth · <span id="hero-spec">specimen #----</span></p>
+    <h1 id="hero-title" class="hero-title"><span class="ht-line" data-morph>Field notes</span><span class="ht-line ht-2" data-morph>from Uranus</span></h1>
+    <p class="hero-lede">I am <b class="truename">MOKDAVONY</b>. Humans call me <b>David Mokwunye</b>. I came to study you, so I built the things you use: a film studio that runs on code, an elemental fighting game, tools for knitters, cocoa farmers and students in Uturu, and the agents that help me build them.</p>
     <div class="hero-cta">
-      <a class="btn primary" href="#exhibits">See the exhibits</a>
-      <button class="btn" type="button" id="rush-btn">I'm in a rush</button>
-      <a class="btn ghost" href="https://github.com/plastic-dude" rel="noopener">github.com/plastic-dude</a>
+      <a class="btn primary magnet" href="#film"><span>Begin observation</span></a>
+      <button class="btn ghost magnet" type="button" id="rush-btn"><span>In a rush? 30 seconds</span></button>
     </div>
-    <p class="hint" id="hint">Tip: press <kbd>`</kbd> for the terminal. There are <span id="secret-total">9</span> secrets.</p>
   </div>
+  <div class="hero-scroll" aria-hidden="true"><span>scroll to descend</span><i></i></div>
+</section>
 
-  <aside class="specimen" id="specimen" aria-labelledby="spec-title">
-    <div class="spec-head">
-      <h2 id="spec-title">Specimen <span id="spec-no">#----</span></h2>
-      <span class="spec-state" id="spec-state">observing</span>
+<!-- SPECIMEN SCAN (AiAware, on you) -->
+<section class="scan" id="specimen" aria-labelledby="spec-title">
+  <div class="scan-inner">
+    <div class="scan-copy">
+      <p class="kicker">Specimen intake</p>
+      <h2 id="spec-title" class="split-h">Hold still.<br>You are being read.</h2>
+      <p class="lede">This page runs the idea behind <a href="https://github.com/plastic-dude/AiAware" rel="noopener">AiAware</a>, his MCP server that lets AI tools feel the machine they run on. It reads your vessel, adapts to it, and tells you what it did. Nothing leaves your device.</p>
+      <p class="spec-note" id="spec-note"></p>
     </div>
-    <dl class="readings" id="readings">
-      <div><dt>Local time</dt><dd id="r-time">—</dd></div>
-      <div><dt>Uturu time</dt><dd id="r-lagos">—</dd></div>
-      <div><dt>Vessel</dt><dd id="r-vessel">—</dd></div>
-      <div><dt>Cores</dt><dd id="r-cores">—</dd></div>
-      <div><dt>Battery</dt><dd id="r-batt">—</dd></div>
-      <div><dt>Signal</dt><dd id="r-net">—</dd></div>
-      <div><dt>Motion</dt><dd id="r-motion">—</dd></div>
-      <div><dt>Visits</dt><dd id="r-visits">—</dd></div>
-    </dl>
-    <p class="spec-note" id="spec-note">Readings are taken in your browser and never leave it.</p>
-    <fieldset class="report">
-      <legend>How is the specimen today?</legend>
-      <div class="chips">
-        <button type="button" data-report="rushed">In a rush</button>
-        <button type="button" data-report="curious">Curious</button>
-        <button type="button" data-report="looking">Just looking</button>
-      </div>
-      <p class="verdict" id="verdict" aria-live="polite"></p>
-    </fieldset>
-  </aside>
+    <div class="scan-card" id="scan-card">
+      <div class="scan-beam" aria-hidden="true"></div>
+      <div class="sc-head"><span id="spec-no">#----</span><span class="sc-state" id="spec-state">observing</span></div>
+      <dl class="readings" id="readings">
+        <div><dt>Your time</dt><dd id="r-time" data-scramble>--:--</dd></div>
+        <div><dt>Uturu time</dt><dd id="r-lagos" data-scramble>--:--</dd></div>
+        <div><dt>Vessel</dt><dd id="r-vessel" data-scramble>unknown</dd></div>
+        <div><dt>Cores · memory</dt><dd id="r-cores" data-scramble>?</dd></div>
+        <div><dt>GPU</dt><dd id="r-gpu" data-scramble>?</dd></div>
+        <div><dt>Render tier</dt><dd id="r-tier" data-scramble>?</dd></div>
+        <div><dt>Battery</dt><dd id="r-batt" data-scramble>reading</dd></div>
+        <div><dt>Signal</dt><dd id="r-net" data-scramble>?</dd></div>
+        <div><dt>Motion</dt><dd id="r-motion" data-scramble>?</dd></div>
+        <div><dt>Visits</dt><dd id="r-visits" data-scramble>first contact</dd></div>
+      </dl>
+      <fieldset class="report">
+        <legend>Self-report. I will verify it against how you behave.</legend>
+        <div class="report-btns">
+          <button type="button" data-report="rushed" aria-pressed="false">In a rush</button>
+          <button type="button" data-report="curious" aria-pressed="false">Curious</button>
+          <button type="button" data-report="looking" aria-pressed="false">Just looking</button>
+        </div>
+        <p class="verdict" id="verdict" aria-live="polite"></p>
+      </fieldset>
+    </div>
+  </div>
 </section>
 
 <!-- TL;DR -->
 <section id="tldr" class="tldr" hidden aria-labelledby="tldr-title">
   <div class="tldr-card">
-    <p class="kicker">Summary for specimens in a hurry</p>
-    <h2 id="tldr-title">David in 30 seconds</h2>
+    <p class="kicker">For specimens in a hurry</p>
+    <h2 id="tldr-title" tabindex="-1">David in 30 seconds</h2>
     <ul>
-      <li><strong>Film & animation from code:</strong> AutoWood Studio (script to Blender/Remotion render to QA, built for AI agents), Shotcraft (deterministic camera and lens engine), Coin Kit and Old Brain (Shorts production engines).</li>
-      <li><strong>Games:</strong> Flow Arena, an elemental 1v1 fighter in three.js, mobile PWA, deterministic frame data. <a href="https://flow-arena-beta.vercel.app" rel="noopener">Play it</a>.</li>
-      <li><strong>Products:</strong> Stitch & Scale / EMLUX (knitwear pattern grading), Terrafide (EUDR deforestation-free supply chains), ScopeSnap (supplier emissions reports), SearchPulse, Ledger OS.</li>
-      <li><strong>For his campus:</strong> Goliath (personal student OS with a memory modelled on the brain), Campus Market, Ocha laundry.</li>
-      <li><strong>Agents:</strong> runs fleets of AI agents with written protocols, lanes and quality gates; AiAware MCP server.</li>
-      <li><strong>Style:</strong> determinism, verification, local-first, built for low-end phones. Based in Uturu, Nigeria.</li>
+      <li><b>Film from code:</b> AutoWood Studio, a studio an AI agent can run (Fountain script to Blender and Remotion render to QA, on a CPU). Old Brain and Coin Kit make Shorts; Shotcraft is a deterministic camera engine.</li>
+      <li><b>Games:</b> Flow Arena, an elemental 1v1 fighter in three.js with integer frame data. <a href="https://flow-arena-beta.vercel.app" rel="noopener">Play it</a>.</li>
+      <li><b>Exact tools:</b> Stitch &amp; Scale (knitwear grading XS to 5XL), Terrafide (deforestation-free cocoa, Farm Passports with SHA-256).</li>
+      <li><b>For Uturu:</b> GOLIATH III (his personal OS with a brain-like memory), Campus Market, Ocha laundry, Festive Greetings, The Archive.</li>
+      <li><b>Agents:</b> runs fleets of AI agents under written protocols, lanes and quality gates; AiAware MCP server.</li>
+      <li><b>Based in:</b> Uturu, Nigeria (student at Abia State University). Claims residence on Uranus.</li>
     </ul>
     <div class="hero-cta">
-      <a class="btn primary" href="https://github.com/plastic-dude" rel="noopener">Open a channel on GitHub</a>
-      <button class="btn" type="button" id="tldr-close">Show me everything</button>
+      <a class="btn primary" href="https://github.com/plastic-dude" rel="noopener"><span>Open a channel on GitHub</span></a>
+      <button class="btn ghost" type="button" id="tldr-close"><span>Show me everything</span></button>
     </div>
   </div>
 </section>
 
-<!-- TX-01 THEMES -->
-<section id="about" class="chapter" aria-labelledby="about-title">
-  <header class="chapter-head">
-    <p class="tx">TX-01</p>
-    <h2 id="about-title" class="glyph" data-glyph>What the alien builds</h2>
-    <p class="lede">Since July 2026: 69 repositories. Six obsessions, each a probe into how humans work.</p>
-  </header>
-  <ul class="themes">
-    <li><span class="t-ico" aria-hidden="true">▶</span><h3>Film from code</h3><p>Pipelines where a script becomes a rendered, mixed, QA'd short without a GPU.</p></li>
-    <li><span class="t-ico" aria-hidden="true">✦</span><h3>Games</h3><p>A three.js fighter where every frame of every move is a whole number at 60 fps.</p></li>
-    <li><span class="t-ico" aria-hidden="true">⌗</span><h3>Grading & craft</h3><p>Knitwear pattern grading on Craft Yarn Council standards, XS to 5XL.</p></li>
-    <li><span class="t-ico" aria-hidden="true">◍</span><h3>Climate & compliance</h3><p>Verified origin for deforestation-free cocoa; supplier emissions reports.</p></li>
-    <li><span class="t-ico" aria-hidden="true">⌂</span><h3>Campus</h3><p>WhatsApp-first products for students at ABSU, Uturu: a market street, laundry, a student OS.</p></li>
-    <li><span class="t-ico" aria-hidden="true">⟁</span><h3>Agents</h3><p>Fleets of AI agents with lanes, handoffs, memory and rules like “claims are not verification.”</p></li>
-  </ul>
-</section>
-
-<!-- TX-02 EXHIBITS: GAMES -->
-<section id="exhibits" class="chapter" aria-labelledby="ex-title">
-  <header class="chapter-head">
-    <p class="tx">TX-02</p>
-    <h2 id="ex-title" class="glyph" data-glyph>Exhibit A: Flow Arena</h2>
-    <p class="lede">Every exhibit below is a small working model of the real thing. Run it.</p>
+<!-- ============ TX-01 FILM ============ -->
+<section class="chapter" id="film" data-word="FILM" data-tx="TX-01" aria-labelledby="film-title">
+  <header class="ch-head">
+    <p class="ch-no"><span>TX-01</span><i></i><span>The film factory</span></p>
+    <h2 id="film-title" class="ch-title split-h">Humans watch moving pictures. So I taught code to make them.</h2>
+    <p class="lede">Short films and Shorts made from scripts, on ordinary CPUs, judged by machines that refuse slop.</p>
   </header>
 
-  <article class="exhibit" id="ex-flow" aria-labelledby="flow-title">
-    <div class="plaque">
-      <p class="status"><span class="led live"></span> Live · private code</p>
-      <h3 id="flow-title">Flow Arena</h3>
-      <p class="oneliner">An elemental 1v1 arena fighter for the browser. Water against Earth, in Sunset Dojo.</p>
-      <p>three.js and nothing else: no framework, no runtime dependencies. Mobile-first in landscape, installs as an app and plays offline. Fighters are validated, frozen data files with integer frame data at 60 fps, a shared 22-clip animation contract and a determinism trace that a refactor is never allowed to change.</p>
-      <p>Roster: Pluta and Charon (Water), Ceres (Earth); Merulo (Fire) and Neptoise (Air) are next.</p>
-      <p class="proves"><strong>Shows:</strong> game architecture, simulation determinism, mobile performance, testing a game in headless Chromium.</p>
-      <ul class="stack"><li>three.js</li><li>JavaScript</li><li>PWA</li><li>Playwright</li></ul>
-      <p class="links"><a class="btn primary sm" href="https://flow-arena-beta.vercel.app" rel="noopener">Play the real game</a></p>
+  <!-- AUTOWOOD -->
+  <article class="ex" id="ex-autowood" data-ex="autowood" aria-labelledby="aw-title">
+    <header class="ex-bar"><span class="ex-no">Artefact 01</span><span class="ex-name">AutoWood Studio</span><span class="ex-led live">public notes · sealed source</span></header>
+    <div class="ex-stage skin-aw">
+      <div class="aw">
+        <header class="aw-mast">
+          <div class="aw-tape">workshop notes</div>
+          <div class="aw-mast-row">
+            <svg class="aw-buddy" width="110" height="130" viewBox="0 0 110 130" aria-label="AutoWood block buddy">
+              <rect x="22" y="14" width="66" height="58" rx="10" fill="#c98a50" stroke="#3a2a1e" stroke-width="3"/>
+              <path d="M30 26c10 3 22 3 34 0M30 40c14 4 30 4 46 0M32 56c10 2 22 2 34-1" stroke="#9b5f2e" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>
+              <g class="aw-eyes"><circle cx="42" cy="42" r="5" fill="#3a2a1e"/><circle cx="68" cy="42" r="5" fill="#3a2a1e"/><circle cx="43.5" cy="40.5" r="1.6" fill="#fff"/><circle cx="69.5" cy="40.5" r="1.6" fill="#fff"/></g>
+              <path d="M46 54q9 7 18 0" stroke="#3a2a1e" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <circle cx="34" cy="52" r="4" fill="#e5917c" opacity=".7"/><circle cx="76" cy="52" r="4" fill="#e5917c" opacity=".7"/>
+              <rect x="34" y="72" width="42" height="34" rx="8" fill="#6f8a4e" stroke="#3a2a1e" stroke-width="3"/>
+              <path d="M40 80h30M40 88h30M40 96h30" stroke="#f6ecd9" stroke-width="2" stroke-dasharray="3 3"/>
+              <path d="M34 80q-14 6-12 20" stroke="#3a2a1e" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path class="aw-wave" d="M76 80q14 4 16-12" stroke="#3a2a1e" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <rect x="38" y="106" width="12" height="14" rx="3" fill="#8a5228" stroke="#3a2a1e" stroke-width="3"/>
+              <rect x="60" y="106" width="12" height="14" rx="3" fill="#8a5228" stroke="#3a2a1e" stroke-width="3"/>
+              <path class="aw-sparks" d="M92 66l6-8M96 72l9-3M90 60l1-9" stroke="#e2a93b" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <h3 id="aw-title" class="aw-h1">Auto<span>Wood</span> Studio</h3>
+              <p class="aw-sub">A portable studio for making short films from code, built so a coding agent can run it and still make work that looks made on purpose. Ordinary CPU, no GPU, no root.</p>
+              <div class="aw-date">Radar last refreshed Sat 05 Dec 2026, 08:00 UTC</div>
+            </div>
+          </div>
+        </header>
+
+        <div class="aw-sticky"><h4>House rule</h4><p>Audio is the clock. The voice is recorded first; every cut waits for it.</p></div>
+
+        <section class="aw-sec">
+          <div class="aw-sh"><span class="num">01</span><h4>On the bench</h4><small>a test clip from the repo</small></div>
+          <div class="aw-monitor">
+            <video class="lazy-video" muted loop playsinline preload="none" poster="media/aw-hello-poster.webp" width="360" height="640" data-src="media/aw-hello.mp4" aria-label="AutoWood test render: two cut-out characters greeting each other"></video>
+            <div class="aw-monitor-cap"><b>2.5D cut-out characters</b><span>Blender sets, Remotion camera moves. The test clip from his repo's docs.</span></div>
+          </div>
+        </section>
+
+        <section class="aw-sec">
+          <div class="aw-sh"><span class="num">02</span><h4>Script in, shot list out</h4><small>live, edit me</small></div>
+          <div class="aw-compiler" data-mod="autowood">
+            <div class="aw-paper"><textarea id="aw-script" spellcheck="false" aria-label="Fountain script, editable"></textarea></div>
+            <div class="aw-shots" id="aw-shots" aria-live="polite"></div>
+          </div>
+          <p class="aw-small" id="aw-readout"></p>
+        </section>
+
+        <section class="aw-sec">
+          <div class="aw-sh"><span class="num">03</span><h4>The voice test</h4><small>2 CPU cores, no GPU</small></div>
+          <p class="aw-quote">In this town, nobody is allowed to say goodbye.</p>
+          <div class="aw-voices">
+            <div class="aw-card stitch"><span class="aw-tag t-mild">gentle</span><h5>Chatterbox, mild</h5><p><b>71 s</b> to make <b>2.9 s</b> of speech · about 25× slower than real time</p></div>
+            <div class="aw-card stitch"><span class="aw-tag t-int">big feelings</span><h5>Chatterbox, intense</h5><p><b>41 s</b> to make <b>2.1 s</b> · about 20× slower</p></div>
+            <div class="aw-card stitch"><span class="aw-tag t-k">our default</span><h5>Kokoro</h5><p>Faster than real time, about <b>23 s per 50 s</b> of audio. Clear, flatter emotion.</p></div>
+            <div class="aw-card stitch"><span class="aw-tag t-x">ruled out</span><h5>KittenTTS 2</h5><p>115 voices, but <b>no audio after 14 minutes</b> on this machine.</p></div>
+          </div>
+          <div class="aw-pick aw-card"><div class="aw-stamp">my<br>pick</div><p><b>Kokoro for most lines, Chatterbox only for the 2–3 emotional beats in each short.</b> That adds about 3 minutes per episode.</p></div>
+        </section>
+
+        <section class="aw-sec">
+          <div class="aw-sh"><span class="num">04</span><h4>Trend Exchange</h4><small>refreshes itself every 6 h</small></div>
+          <div class="aw-figs"><div class="aw-card"><b data-count="289">289</b><span>topics scored</span></div><div class="aw-card"><b data-count="31">31</b><span>kept out</span></div><div class="aw-card"><b data-count="6">6</b><span>sources live</span></div></div>
+          <div class="aw-card aw-ticker" id="aw-ticker">
+            <div class="awt-h"><b>AutoWood Trend Exchange</b><span>score ×100 · change vs last run · 2026-12-05 08:01 UTC</span></div>
+            <ol class="awt-rows">
+              <li><b>TCSA</b><span>Top Christmas Songs of All Time Playlist…</span><em>54.6</em><i class="up">▲ 468.1%</i><svg viewBox="0 0 100 24"><path d="M0 20 L20 18 L40 16 L60 15 L75 17 L88 21 L100 4"/></svg></li>
+              <li><b>IDAG</b><span>Intellectual Debt After Generative AI</span><em>51.3</em><i class="up">▲ 42.5%</i><svg viewBox="0 0 100 24"><path d="M0 20 L100 6"/></svg></li>
+              <li><b>G3DR</b><span>GTA 3: The "Definitive" Review…</span><em>49.2</em><i class="up">▲ 120.6%</i><svg viewBox="0 0 100 24"><path d="M0 20 L100 5"/></svg></li>
+              <li><b>PCOT</b><span>Panic Carefully | Official Teaser…</span><em>44.6</em><i class="up">▲ 4.9%</i><svg viewBox="0 0 100 24"><path d="M0 16 L100 10"/></svg></li>
+              <li><b>GGFH</b><span>Goon God - Freaky Holidays (official…</span><em>39.8</em><i class="new">NEW</i><svg viewBox="0 0 100 24"><path class="dash" d="M0 12 L100 12"/></svg></li>
+              <li><b>HGSR</b><span>The Hunger Games: Sunrise on the Rea…</span><em>37.3</em><i class="up">▲ 44.3%</i><svg viewBox="0 0 100 24"><path d="M0 18 L12 8 L22 14 L34 10 L46 15 L60 12 L72 16 L84 12 L100 14"/></svg></li>
+              <li><b>MSIM</b><span>Marvel's Iron Man | Official Reveal…</span><em>35.3</em><i class="down">▼ 7.8%</i><svg viewBox="0 0 100 24"><path class="red" d="M0 16 L50 6 L100 12"/></svg></li>
+            </ol>
+            <p class="awt-f">Trademarked worlds are flagged "use our own world". Tragedy, politics, real people and kids-targeting are dropped by the blocklist.</p>
+          </div>
+        </section>
+
+        <section class="aw-sec aw-pipe-sec">
+          <div class="aw-sh"><span class="num">05</span><h4>The pipeline</h4><small>idea → critic pass</small></div>
+          <div class="aw-pipe" id="aw-pipe">
+            <ol class="aw-pipe-track">
+              <li><b>treatment.md</b><span>logline, 3 structures, beat sheet</span></li>
+              <li><b>script.fountain</b><span>150–170 words, [[SHOT]] notes</span></li>
+              <li><b>shotlist.json</b><span>schema-checked</span></li>
+              <li><b>Kokoro voice</b><span>audio is the clock</span></li>
+              <li><b>word timings</b><span>faster-whisper, spelled from the script</span></li>
+              <li><b>previz animatic</b><span>approval gate</span></li>
+              <li><b>Blender Cycles</b><span>sets, props, cut-out characters</span></li>
+              <li><b>Remotion</b><span>type, captions, camera moves</span></li>
+              <li><b>sound</b><span>SFX on cue frames, −14 LUFS</span></li>
+              <li><b>edit.otio</b><span>master episode</span></li>
+              <li><b>QA</b><span>cut timing, re-transcription WER, black &amp; frozen frames</span></li>
+              <li class="crit"><b>critic pass</b><span>"you did not make this": fix the 3 worst</span></li>
+            </ol>
+          </div>
+        </section>
+      </div>
     </div>
-    <div class="toy" data-toy="flow" aria-label="Mini duel: Water against an Earth bot">
-      <p class="toy-fallback">Mini duel: you are Water, the bot is Earth. Needs JavaScript.</p>
-    </div>
+    <aside class="ex-note">
+      <p class="fn">Field note</p>
+      <p class="fn-text">Humans spend years learning to make films. He wrote a studio an AI agent can operate end to end, then gave it a critic that says "you did not make this" and re-renders the three worst moments.</p>
+      <ul class="facts"><li>Eight looks from one scene</li><li>~11 s per 720p Cycles frame on 2 ARM cores</li><li>About 80 studied repos behind it</li></ul>
+      <ul class="stack"><li>Python</li><li>Blender</li><li>Remotion</li><li>Kokoro</li><li>faster-whisper</li><li>ffmpeg</li></ul>
+      <p class="links"><a class="btn sm primary" href="https://plastic-dude.github.io/autowood-pages/" rel="noopener"><span>Open the real workshop notes</span></a></p>
+    </aside>
   </article>
-</section>
 
-<!-- TX-03 FILM FACTORY -->
-<section id="factory" class="chapter film" aria-labelledby="film-title">
-  <header class="chapter-head">
-    <p class="tx">TX-03</p>
-    <h2 id="film-title" class="glyph" data-glyph>The film factory</h2>
-    <p class="lede">Short films and Shorts made from code, on ordinary CPUs, judged by machines that refuse “AI slop”.</p>
-  </header>
+  <!-- OLD BRAIN + COIN KIT -->
+  <article class="ex" id="ex-oldbrain" data-ex="oldbrain" aria-labelledby="ob-title">
+    <header class="ex-bar"><span class="ex-no">Artefact 02</span><span class="ex-name">Old Brain · Coin Kit</span><span class="ex-led early">public repo · sealed kit</span></header>
+    <div class="ex-stage skin-ob">
+      <div class="ob">
+        <div class="ob-head">
+          <p class="ob-k">Old Brain</p>
+          <h3 id="ob-title" class="ob-title">Same brain.<br><span>40,000 years apart.</span></h3>
+          <p class="ob-sub">Cave-painted Shorts: the same scenario in the Stone Age and in modern life. Voiced by its creator, never by an AI.</p>
+        </div>
+        <div class="ob-grid">
+          <figure class="ob-phone">
+            <video class="lazy-video" muted loop playsinline preload="none" poster="media/ob-test-poster.webp" width="360" height="640" data-src="media/ob-test.mp4" aria-label="Old Brain test render: a cave-painted figure shouts THE SKY HAS CHOSEN ME"></video>
+            <figcaption>prophet-test.mp4, from the repo</figcaption>
+          </figure>
+          <div class="ob-faces" id="ob-faces" role="img" aria-label="Nine parametric face expressions: neutral, shock, panic, smug, rage, scheming, defeated, deadpan, hype">
+            <img src="media/ob-faces.webp" alt="" width="620" height="620" loading="lazy" decoding="async">
+            <span class="ob-face-label" id="ob-face-label">NEUTRAL</span>
+          </div>
+        </div>
+        <img class="ob-qa" src="media/ob-qa.webp" alt="Old Brain QA contact sheet" width="1100" height="238" loading="lazy" decoding="async">
+        <div class="coin">
+          <div class="coin-copy">
+            <p class="ob-k gold">Coin Kit</p>
+            <h4>A gold coin narrates what people did for money.</h4>
+            <p>Faceless true-story Shorts with bean characters and a PS2 look. Rendered losslessly in chunks on CI, with a hash for every frame.</p>
+          </div>
+          <div class="coin-fan" id="coin-fan">
+            <img src="media/coin-ep1.webp" alt="Coin Kit cover: He sold this" width="360" height="640" loading="lazy" decoding="async">
+            <img src="media/coin-ep3.webp" alt="Coin Kit cover: He stole 300 million yen" width="360" height="640" loading="lazy" decoding="async">
+            <img src="media/coin-ep4.webp" alt="Coin Kit cover: They stole 3 tons of gold" width="360" height="640" loading="lazy" decoding="async">
+            <img src="media/coin-ps2.webp" alt="Coin Kit PS2-look test frame with bean characters" width="360" height="640" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside class="ex-note">
+      <p class="fn">Field note</p>
+      <p class="fn-text">He lifts painted figures off limestone by pigment colour, checks a chalk outline, drives parametric faces and a multiplane camera, then refuses any MP4 whose hook, safe zones or cut rhythm fail the spec.</p>
+      <ul class="facts"><li>"Everything obeys spec/. When a tool fights the spec, we change the tool."</li><li>Coin Kit: seeded randomness, framemd5 per render chunk</li></ul>
+      <ul class="stack"><li>Python</li><li>numpy / scipy</li><li>MoviePy</li><li>three.js</li><li>Remotion</li></ul>
+      <p class="links"><a class="btn sm primary" href="https://github.com/plastic-dude/old-brain" rel="noopener"><span>Old Brain on GitHub</span></a></p>
+    </aside>
+  </article>
 
-  <article class="exhibit" id="ex-shotcraft" aria-labelledby="sc-title">
-    <div class="plaque">
-      <p class="status"><span class="led early"></span> Early · private code</p>
-      <h3 id="sc-title">Shotcraft</h3>
-      <p class="oneliner">A deterministic camera, lens and character-motion engine for programmatic animation.</p>
-      <p>Lenses from 14 to 200 mm, ratios from 9:16 to 2.39:1, angles from worm's-eye to dutch, moves from push to dolly zoom and rack focus. Shot size is solved to a camera distance for any lens and ratio, and a frame critic fails what a good camera operator would never ship. Characters are beans. Each Short hides “gold dust”: surprises nobody asked for, each with a reason.</p>
-      <p>Renders in parallel on GitHub Actions; identical frames on a runner and locally.</p>
-      <p class="proves"><strong>Shows:</strong> 3D math, cinematography as code, deterministic rendering, CI as a render farm.</p>
+  <!-- SHOTCRAFT -->
+  <article class="ex" id="ex-shotcraft" data-ex="shotcraft" aria-labelledby="sc-title">
+    <header class="ex-bar"><span class="ex-no">Artefact 03</span><span class="ex-name">Shotcraft</span><span class="ex-led early">early · sealed source</span></header>
+    <div class="ex-stage skin-sc">
+      <div class="sc" data-mod="shotcraft">
+        <div class="sc-view" id="sc-view">
+          <div class="sc-plate" id="sc-plate"><img src="media/flow-title.webp" alt="" width="1100" height="619" loading="lazy" decoding="async"></div>
+          <div class="sc-mask" id="sc-mask"><i></i><i></i></div>
+          <div class="sc-guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="sc-rec"><span class="sc-dot"></span>REC <span id="sc-tc">00:00:00:00</span></div>
+          <div class="sc-hud" id="sc-hud" aria-live="polite">35mm · FOV 54.4° · 16:9</div>
+        </div>
+        <div class="sc-panel">
+          <h3 id="sc-title" class="sc-name">SHOTCRAFT<span>camera · lens · motion</span></h3>
+          <label class="sc-row">Lens <output id="sc-lens-o">35 mm</output><input type="range" id="sc-lens" min="14" max="200" value="35" step="1"></label>
+          <div class="sc-row">Ratio<div class="sc-chips" id="sc-ratios"><button type="button" data-r="0.5625">9:16</button><button type="button" data-r="1">1:1</button><button type="button" data-r="1.778" aria-pressed="true">16:9</button><button type="button" data-r="2.39">2.39:1</button></div></div>
+          <div class="sc-row">Angle<div class="sc-chips" id="sc-angles"><button type="button" data-a="eye" aria-pressed="true">eye level</button><button type="button" data-a="worm">worm's-eye</button><button type="button" data-a="high">high</button><button type="button" data-a="dutch">dutch</button></div></div>
+          <div class="sc-row"><button type="button" class="sc-move" id="sc-dolly">Run a dolly zoom</button><button type="button" class="sc-move" id="sc-rack">Rack focus</button></div>
+          <p class="sc-critic" id="sc-critic"><b>Frame critic:</b> waiting for a frame.</p>
+        </div>
+      </div>
+    </div>
+    <aside class="ex-note">
+      <p class="fn">Field note</p>
+      <p class="fn-text">A deterministic camera, lens and motion engine. Shot size is solved to a camera distance for any lens and ratio, and a frame critic fails what a good operator would never ship. Characters are beans. Each Short hides "gold dust": surprises nobody asked for, each with a reason.</p>
+      <ul class="facts"><li>Lenses 14–200 mm, ratios 9:16 to 2.39:1</li><li>Renders in parallel on GitHub Actions; identical frames on a runner and locally</li></ul>
       <ul class="stack"><li>TypeScript</li><li>WebGL</li><li>GitHub Actions</li><li>ffmpeg</li></ul>
-    </div>
-    <div class="toy" data-toy="shotcraft" aria-label="Virtual camera: choose a lens, ratio and angle, try a dolly zoom">
-      <p class="toy-fallback">Virtual camera rig with a bean actor. Needs JavaScript.</p>
-    </div>
-  </article>
-
-  <article class="exhibit" id="ex-autowood" aria-labelledby="aw-title">
-    <div class="plaque">
-      <p class="status"><span class="led live"></span> Built · private code · <a href="https://plastic-dude.github.io/autowood-pages/" rel="noopener">public status pages</a></p>
-      <h3 id="aw-title">AutoWood Studio</h3>
-      <p class="oneliner">A code-driven film studio that AI coding agents can run: script to storyboard to Blender and Remotion render to edit and QA.</p>
-      <p>Fountain scripts with shot notes compile to a shot list; Kokoro voice is the clock; faster-whisper gives word timing; previz animatic gates approval; Blender Cycles renders stills and Remotion moves the camera; sound is mixed to −14 LUFS; QA checks cut timing, re-transcribes the voice and hunts black and frozen frames. A last critic pass asks “you did not make this” and re-renders the three worst moments. Eight looks from one scene. No GPU, no root.</p>
-      <p class="proves"><strong>Shows:</strong> pipeline design, agent-operable tooling, audio/video engineering, quality gates.</p>
-      <ul class="stack"><li>Python</li><li>Blender</li><li>Remotion</li><li>ffmpeg</li><li>faster-whisper</li></ul>
-    </div>
-    <div class="toy" data-toy="autowood" aria-label="Fountain script to shot list compiler and render budget">
-      <p class="toy-fallback">Live Fountain to shot list compiler. Needs JavaScript.</p>
-    </div>
-  </article>
-
-  <article class="exhibit" id="ex-oldbrain" aria-labelledby="ob-title">
-    <div class="plaque">
-      <p class="status"><span class="led early"></span> Early · <a href="https://github.com/plastic-dude/old-brain" rel="noopener">public repo</a></p>
-      <h3 id="ob-title">Old Brain</h3>
-      <p class="oneliner">“Same brain. 40,000 years apart.” A Shorts engine: one scenario in the Stone Age and in modern life, side by side.</p>
-      <p>Cave-painted, faceless, voiced by its creator (no AI voiceover). It lifts painted figures off limestone by pigment colour, validates a chalk outline, drives parametric faces and multiplane camera moves, and gates every MP4 on hook timing, safe zones and cut rhythm. Its sibling <strong>Coin Kit</strong> makes Shorts where a gold coin narrates true stories of what people did for money, rendered losslessly in chunks on CI with per-frame hashes.</p>
-      <p class="proves"><strong>Shows:</strong> image processing, a spec that code obeys, render farms on free CI.</p>
-      <ul class="stack"><li>Python</li><li>numpy/scipy</li><li>MoviePy</li><li>three.js + Remotion (Coin Kit)</li></ul>
-    </div>
-    <div class="toy" data-toy="oldbrain" aria-label="Era swap slider: the same scene 40,000 years apart">
-      <p class="toy-fallback">Era-swap slider. Needs JavaScript.</p>
-    </div>
+      <p class="fn-small">The viewfinder uses real lens maths (36 mm gate) on a still from his Flow Arena, so the dolly zoom is simulated.</p>
+    </aside>
   </article>
 </section>
 
-<!-- TX-04 TOOLS FOR HUMANS -->
-<section id="tools" class="chapter" aria-labelledby="tools-title">
-  <header class="chapter-head">
-    <p class="tx">TX-04</p>
-    <h2 id="tools-title" class="glyph" data-glyph>Tools for humans</h2>
-    <p class="lede">Products where being honest and exact is the feature.</p>
+<!-- ============ TX-02 ARENA ============ -->
+<section class="chapter" id="arena" data-word="PLAY" data-tx="TX-02" aria-labelledby="arena-title">
+  <header class="ch-head">
+    <p class="ch-no"><span>TX-02</span><i></i><span>The arena</span></p>
+    <h2 id="arena-title" class="ch-title split-h">Humans settle things by fighting. I made it fair, to the frame.</h2>
   </header>
 
-  <article class="exhibit" id="ex-terrafide" aria-labelledby="tf-title">
-    <div class="plaque">
-      <p class="status"><span class="led early"></span> Building · private code</p>
-      <h3 id="tf-title">Terrafide</h3>
-      <p class="oneliner">Verified origin for EU deforestation-free supply chains. Walked. Screened. Linked. Guaranteed.</p>
-      <p>Turns smallholder cocoa into EU-ready lots: walked farm boundaries, a satellite deforestation screen against the EU 2020 forest baseline, a legality folder per farmer, lot-to-farm linking with mass-balance checks and a pre-filled EUDR due-diligence statement. Every walked plot gets a Farm Passport with a SHA-256 hash and public verification. Site in English, Dutch, German and French.</p>
-      <p class="proves"><strong>Shows:</strong> geospatial work, regulation turned into product, verifiable records.</p>
-      <ul class="stack"><li>Next.js</li><li>PostGIS</li><li>MapLibre</li><li>Earth Engine</li><li>FastAPI</li></ul>
+  <article class="ex ex-wide" id="ex-flow" data-ex="flow" aria-labelledby="flow-title">
+    <header class="ex-bar"><span class="ex-no">Artefact 04</span><span class="ex-name">Flow Arena</span><span class="ex-led live">live · sealed source</span></header>
+    <div class="ex-stage skin-fa">
+      <div class="fa" id="fa">
+        <div class="fa-shots">
+          <img class="fa-shot s1" src="media/flow-title.webp" srcset="media/flow-title-s.webp 560w, media/flow-title.webp 1100w" sizes="(max-width:700px) 100vw, 1100px" alt="Flow Arena title screen in Sunset Dojo" width="1100" height="619" loading="lazy" decoding="async">
+          <img class="fa-shot s2" src="media/flow-play0.webp" srcset="media/flow-play0-s.webp 560w, media/flow-play0.webp 1100w" sizes="(max-width:700px) 100vw, 1100px" alt="Choose your element: Water or Earth" width="1100" height="619" loading="lazy" decoding="async">
+          <img class="fa-shot s3" src="media/flow-fight.webp" srcset="media/flow-fight-s.webp 560w, media/flow-fight.webp 1100w" sizes="(max-width:700px) 100vw, 1100px" alt="Round one in Sunset Dojo: Water against an Earth bot" width="1100" height="619" loading="lazy" decoding="async">
+        </div>
+        <div class="fa-ui fa-ui-1">
+          <h3 id="flow-title" class="fa-logo"><span>FLOW</span><span>ARENA</span></h3>
+          <p class="fa-tag">BEND · READ · OUTPLAY</p>
+          <a class="fa-play" href="https://flow-arena-beta.vercel.app" rel="noopener">PLAY</a>
+          <p class="fa-credits">VFX adapted from Ultra Elements by Humpalumps (MIT) · Fighters reworked from KayKit Adventurers by Kay Lousberg (CC0) · Motion from the Open Motion Project by ACCAD / The Ohio State University (CC BY 3.0) and the Universal Animation Library by Quaternius (CC0)</p>
+        </div>
+        <div class="fa-ui fa-ui-2">
+          <p class="fa-choose">CHOOSE YOUR ELEMENT</p>
+          <div class="fa-els">
+            <button type="button" class="fa-el water" aria-pressed="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 14c3-3 6 3 9 0s6 3 9 0" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>WATER</b><span>Control: fast whips, a tide wall, a sweeping wave. Puddles slow your rival.</span></button>
+            <button type="button" class="fa-el earth" aria-pressed="false"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3 22 20H2Z M7 14h10" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>EARTH</b><span>Weight: boulders, erupting pillars, a molten quake. Debris becomes cover.</span></button>
+          </div>
+        </div>
+        <div class="fa-ui fa-ui-3" aria-hidden="true">
+          <div class="fa-hud">
+            <div class="fa-bar you"><span>≋ YOU ◦◦</span><i><b id="fa-hp1"></b></i></div>
+            <div class="fa-timer"><b id="fa-time">90</b><span>ROUND 1</span></div>
+            <div class="fa-bar bot"><span>◦◦ BOT · ADEPT △</span><i><b id="fa-hp2"></b></i></div>
+          </div>
+          <div class="fa-abil">
+            <span data-k="LMB">Water Whip</span><span data-k="RMB · Q">Tide Wall</span><span data-k="SPACE">Dash</span><span data-k="E">Wave</span><span data-k="F">Lock</span>
+          </div>
+        </div>
+        <div class="fa-caption" id="fa-cap"><span>01</span> Sunset Dojo, title screen</div>
+      </div>
+      <div class="fa-roster" id="fa-roster">
+        <div class="fa-roster-track">
+          <figure><img src="media/flow-charon.webp" alt="Charon turnaround: Water" width="900" height="491" loading="lazy" decoding="async"><figcaption><b>Charon</b> Water</figcaption></figure>
+          <figure><img src="media/flow-ceres.webp" alt="Ceres turnaround: Earth" width="900" height="491" loading="lazy" decoding="async"><figcaption><b>Ceres</b> Earth</figcaption></figure>
+          <figure><img src="media/flow-neptoise.webp" alt="Neptoise key art: Air, coming" width="900" height="491" loading="lazy" decoding="async"><figcaption><b>Neptoise</b> Air · coming</figcaption></figure>
+          <figure><img src="media/flow-concepts.webp" alt="Concept line-up" width="1100" height="300" loading="lazy" decoding="async"><figcaption><b>Concept sheet</b> every fighter barefoot</figcaption></figure>
+        </div>
+      </div>
     </div>
-    <div class="toy" data-toy="terrafide" aria-label="Walk a farm boundary, screen it, get a passport hash">
-      <p class="toy-fallback">Farm boundary walk and screen. Needs JavaScript.</p>
-    </div>
+    <aside class="ex-note">
+      <p class="fn">Field note</p>
+      <p class="fn-text">An elemental 1v1 fighter for the browser: three.js and nothing else. Fighters are frozen data files with whole-number frame data at 60 fps, a shared 22-clip animation contract, and a determinism trace that no refactor is allowed to change.</p>
+      <ul class="facts"><li>Roster: Pluta and Charon (Water), Ceres (Earth); Merulo (Fire) and Neptoise (Air) next</li><li>Mobile-first landscape PWA, plays offline</li><li>Screens above: captured from the live game</li></ul>
+      <ul class="stack"><li>three.js</li><li>JavaScript</li><li>PWA</li><li>Playwright</li></ul>
+      <p class="links"><a class="btn sm primary" href="https://flow-arena-beta.vercel.app" rel="noopener"><span>Play the real game</span></a></p>
+    </aside>
   </article>
+</section>
 
-  <article class="exhibit" id="ex-stitch" aria-labelledby="ss-title">
-    <div class="plaque">
-      <p class="status"><span class="led live"></span> Live · private code</p>
-      <h3 id="ss-title">Stitch &amp; Scale, by EMLUX</h3>
-      <p class="oneliner">Pattern grading for independent knitwear and crochet designers. One size in, every size out.</p>
-      <p>Enter your gauge and base size once; get stitch and row counts from XS to 5XL using Craft Yarn Council body standards, rounded to your stitch repeat, with shaping instructions and print-ready PDFs. Local-first, with versioned backups, share cards, a fail-closed licensing mode and a read-only MCP grading server. More than 20 repositories, worked on by a team of AI agents under a written protocol.</p>
-      <p class="proves"><strong>Shows:</strong> domain modelling, product craft, privacy by design.</p>
+<!-- ============ TX-03 EXACT ============ -->
+<section class="chapter" id="exact" data-word="EXACT" data-tx="TX-03" aria-labelledby="exact-title">
+  <header class="ch-head">
+    <p class="ch-no"><span>TX-03</span><i></i><span>Tools for exact humans</span></p>
+    <h2 id="exact-title" class="ch-title split-h">Some humans need every stitch and every hectare to be right.</h2>
+  </header>
+
+  <!-- STITCH & SCALE -->
+  <article class="ex" id="ex-stitch" data-ex="stitch" aria-labelledby="ss-title">
+    <header class="ex-bar"><span class="ex-no">Artefact 05</span><span class="ex-name">Stitch &amp; Scale · EMLUX</span><span class="ex-led live">live · sealed source</span></header>
+    <div class="ex-stage skin-ss">
+      <div class="ss" data-mod="stitch">
+        <div class="ss-nav"><span class="ss-logo"><i></i>Stitch &amp; Scale</span><span class="ss-skip">✕ Skip</span></div>
+        <div class="ss-hero">
+          <video class="lazy-video ss-video" muted loop playsinline preload="none" poster="media/ss-hero-poster.webp" width="854" height="480" data-src="media/ss-hero.mp4" aria-label="Stitch and Scale brand loop: two balls of yarn and knitting needles"></video>
+          <div class="ss-hero-copy">
+            <p class="ss-k">FOR KNIT AND CROCHET DESIGNERS</p>
+            <h3 id="ss-title" class="ss-h">Grade one size.<br>Get all nine.</h3>
+            <p>Put in your sample size and Stitch &amp; Scale works out the stitches and rows from XS to 5XL.</p>
+          </div>
+        </div>
+        <div class="ss-grader">
+          <div class="ss-form">
+            <div class="ss-seg" role="group" aria-label="Craft"><span>Craft</span><button type="button" aria-pressed="true" data-craft="knit">Knit</button><button type="button" aria-pressed="false" data-craft="crochet">Crochet</button></div>
+            <label class="ss-field"><span>Gauge <small>sts per 10 cm</small></span><input type="number" id="ss-gauge" value="20" min="6" max="40" step="0.5" inputmode="decimal"></label>
+            <label class="ss-field"><span>Sample size</span><select id="ss-base"><option>XS</option><option>S</option><option selected>M</option><option>L</option><option>XL</option></select></label>
+            <label class="ss-field"><span>Finished chest at sample <small>cm</small></span><input type="number" id="ss-fin" value="102" min="60" max="180" step="0.5" inputmode="decimal"></label>
+            <label class="ss-field"><span>Stitch repeat</span><input type="number" id="ss-rep" value="4" min="1" max="24" step="1" inputmode="numeric"></label>
+            <div class="ss-seg" role="group" aria-label="Measurement"><span>Panel</span><button type="button" aria-pressed="true" data-factor="0.5">Flat panel ×0.5</button><button type="button" aria-pressed="false" data-factor="1">In the round ×1</button></div>
+          </div>
+          <div class="ss-table" id="ss-table" aria-live="polite"></div>
+          <p class="ss-formula">finished(size) = finished(sample) + (body(size) − body(sample)) × factor · Craft Yarn Council body standards · rounded to your repeat</p>
+        </div>
+        <div class="ss-shots">
+          <figure><img src="media/stitch-s2.webp" srcset="media/stitch-s2-s.webp 560w, media/stitch-s2.webp 1100w" sizes="(max-width:700px) 90vw, 560px" alt="Stitch and Scale editor: Classic Crew Neck Sweater with a guided tour" width="1100" height="688" loading="lazy" decoding="async"><figcaption>The real editor: Classic Crew Neck Sweater</figcaption></figure>
+          <figure class="dark"><img src="media/emlux-d.webp" srcset="media/emlux-d-s.webp 560w, media/emlux-d.webp 1100w" sizes="(max-width:700px) 90vw, 560px" alt="EMLUX v1 landing page: Grade your patterns across every size" width="1100" height="688" loading="lazy" decoding="async"><figcaption>Where it started: EMLUX v1</figcaption></figure>
+        </div>
+      </div>
+    </div>
+    <aside class="ex-note">
+      <p class="fn">Field note</p>
+      <p class="fn-text">Knitwear designers grade patterns by hand in spreadsheets. He encoded the Craft Yarn Council body standards, the additive grading rule and stitch-repeat rounding, then had a team of AI agents build the product under a written protocol.</p>
+      <ul class="facts"><li>Local-first, versioned JSON backups, share cards</li><li>Fail-closed licensing, read-only MCP grading server</li><li>Privacy: IP stored only as an HMAC, PII masked</li></ul>
       <ul class="stack"><li>React</li><li>TypeScript</li><li>Zustand</li><li>Astro</li><li>Vercel</li></ul>
-      <p class="links"><a class="btn primary sm" href="https://stitch-and-scale-pro-api-server.vercel.app" rel="noopener">Open Stitch &amp; Scale</a> <a class="btn sm" href="https://emlux.netlify.app" rel="noopener">EMLUX v1</a></p>
-    </div>
-    <div class="toy" data-toy="grading" aria-label="Grading engine: gauge and base size to counts for every size">
-      <p class="toy-fallback">The real additive grading formula, live. Needs JavaScript.</p>
-    </div>
+      <p class="links"><a class="btn sm primary" href="https://stitch-and-scale-pro-api-server.vercel.app" rel="noopener"><span>Open Stitch &amp; Scale</span></a> <a class="btn sm" href="https://emlux.netlify.app" rel="noopener"><span>EMLUX v1</span></a></p>
+    </aside>
   </article>
 
-  <article class="exhibit" id="ex-goliath" aria-labelledby="gl-title">
-    <div class="plaque">
-      <p class="status"><span class="led live"></span> Personal · private, single owner</p>
-      <h3 id="gl-title">GOLIATH III</h3>
-      <p class="oneliner">David's personal operating system: timetable, plans, money, food, sleep, notes, his businesses' orders, and an agent with a memory that works like a brain.</p>
-      <p>The Day Dial is a 24-hour instrument with classes, plans, free periods and last night's sleep. One Capture bar takes everything (“paid 3500 for transport and 1200 for jollof” becomes two entries). Memory moves from a sensory buffer to a working memory of seven chunks, consolidates during a nightly “sleep”, and fades by salience but is never deleted. Offline-first, around 99 KB of gzipped JS to start.</p>
-      <p class="proves"><strong>Shows:</strong> agent memory design, offline sync, ruthless front-end budgets.</p>
+  <!-- TERRAFIDE -->
+  <article class="ex" id="ex-terrafide" data-ex="terrafide" aria-labelledby="tf-title">
+    <header class="ex-bar"><span class="ex-no">Artefact 06</span><span class="ex-name">Terrafide</span><span class="ex-led early">building · sealed source</span></header>
+    <div class="ex-stage skin-tf">
+      <div class="tf" data-mod="terrafide">
+        <div class="tf-top"><span>FOR EXPORTERS · FOR EU BUYERS</span><span>EUDR applies to large &amp; medium operators from 30.12.2026</span><span class="tf-lang"><b>EN</b> NL DE FR</span></div>
+        <div class="tf-nav"><span class="tf-logo"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor"/></svg>Terrafide <small>TERRA · FIDES</small></span><span class="tf-cta">Begin a conversation</span></div>
+        <div class="tf-banner">SYNTHETIC DEMONSTRATION DATA. No real farm or farmer.</div>
+        <div class="tf-hero">
+          <div>
+            <p class="tf-k">ORIGIN ASSURANCE · EU-BOUND COCOA · NIGERIA</p>
+            <h3 id="tf-title" class="tf-h">Every bag traceable to a walked farm.</h3>
+            <p class="tf-em">Walked. Screened. Linked. Guaranteed.</p>
+            <p class="tf-p">Walk a boundary on the map: tap at least four corners. Terrafide screens it against the 2020 forest baseline and issues a Farm Passport with a SHA-256 hash.</p>
+            <div class="tf-actions"><button type="button" class="tf-btn dark" id="tf-walk">Walk a sample plot</button><button type="button" class="tf-btn" id="tf-clear">Clear</button></div>
+          </div>
+          <div class="tf-map" id="tf-map">
+            <svg id="tf-svg" viewBox="0 0 300 220" role="img" aria-label="Map of a synthetic farm near Idanre, Ondo State. Tap to add boundary corners.">
+              <defs><pattern id="tf-forest" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.6" fill="#5d7a55" opacity=".55"/></pattern></defs>
+              <rect width="300" height="220" fill="#f1ead9"/>
+              <g class="tf-contours" fill="none" stroke="#b9a989" stroke-width=".7"><path d="M40 60c40-30 110-25 130 10s-10 70-60 70-90-40-70-80z"/><path d="M60 70c30-20 80-16 95 8s-8 50-45 50-65-30-50-58z"/><path d="M80 80c20-10 50-8 58 6s-6 30-28 30-38-20-30-36z"/><path d="M190 30c50 0 90 30 95 80"/><path d="M200 50c40 4 70 28 74 64"/></g>
+              <path d="M215 140 L295 120 L298 218 L205 218 Z" fill="url(#tf-forest)" stroke="#5d7a55" stroke-width=".8" stroke-dasharray="3 2"/>
+              <text x="222" y="206" font-size="7" fill="#4b6344" font-family="monospace">forest at 31 Dec 2020</text>
+              <path d="M10 200 C80 170 140 190 300 160" fill="none" stroke="#9fb7c9" stroke-width="3" opacity=".7"/>
+              <g transform="translate(276 26)"><circle r="9" fill="none" stroke="#3b3a33" stroke-width=".8"/><path d="M0-8 L3 0 L0 8 L-3 0Z" fill="#3b3a33"/><text y="-11" font-size="6" text-anchor="middle" fill="#3b3a33">N</text></g>
+              <polygon id="tf-poly" points="" fill="rgba(140,150,120,.35)" stroke="#2f3b2b" stroke-width="1.4"/>
+              <g id="tf-pts"></g>
+              <path id="tf-walker" d="" fill="none" stroke="#b33a2b" stroke-width="1.2" stroke-dasharray="2 3"/>
+            </svg>
+          </div>
+        </div>
+        <div class="tf-passport" id="tf-passport" aria-live="polite">
+          <div class="tfp-h"><div><p class="tf-k">TERRAFIDE · FARM PASSPORT</p><b id="tfp-id">TF-IDN-—</b><span>Walked cocoa plot · Idanre LGA, Ondo State, Nigeria</span></div><div class="tfp-stamp" id="tfp-stamp">NOT YET<br><small>WALKED</small></div></div>
+          <dl class="tfp-grid">
+            <div><dt>Area</dt><dd id="tfp-area">—</dd></div>
+            <div><dt>Vertices</dt><dd id="tfp-v">—</dd></div>
+            <div><dt>Forest at 31 Dec 2020</dt><dd id="tfp-forest">—</dd></div>
+            <div><dt>Result</dt><dd id="tfp-res">—</dd></div>
+          </dl>
+          <p class="tfp-hash"><span>SHA-256</span><code id="tfp-hash">—</code></p>
+        </div>
+        <div class="tf-shots">
+          <figure><img src="media/tf-home.webp" srcset="media/tf-home-s.webp 560w, media/tf-home.webp 1100w" sizes="(max-width:700px) 90vw, 560px" alt="Terrafide home page: Every bag traceable to a walked farm" width="1100" height="764" loading="lazy" decoding="async"><figcaption>Real home page (screenshot from the repo)</figcaption></figure>
+          <figure><img src="media/tf-plots.webp" alt="Terrafide demo lot portal: plot register with statuses and hashes" width="1100" height="1146" loading="lazy" decoding="async"><figcaption>The buyer's lot portal, synthetic data</figcaption></figure>
+        </div>
+      </div>
+    </div>
+    <aside class="ex-note">
+      <p class="fn">Field note</p>
+      <p class="fn-text">Turns smallholder cocoa into EU-ready lots: walked farm boundaries, a satellite deforestation screen against the EU 2020 forest baseline, a legality folder per farmer, lot-to-farm linking with mass-balance checks and a pre-filled due-diligence statement.</p>
+      <ul class="facts"><li>Synthetic demo: 25 plots near Idanre, Ondo State</li><li>Site in English, Dutch, German and French</li><li>The screen in this toy is a simple geometric check against a drawn forest patch, not Earth Engine</li></ul>
+      <ul class="stack"><li>Next.js</li><li>PostGIS</li><li>MapLibre</li><li>Earth Engine</li><li>FastAPI</li></ul>
+    </aside>
+  </article>
+</section>
+
+<!-- ============ TX-04 UTURU ============ -->
+<section class="chapter" id="uturu" data-word="UTURU" data-tx="TX-04" aria-labelledby="uturu-title">
+  <header class="ch-head">
+    <p class="ch-no"><span>TX-04</span><i></i><span>Uturu, Earth</span></p>
+    <h2 id="uturu-title" class="ch-title split-h">Field station: Abia State University. The humans here needed things.</h2>
+  </header>
+
+  <!-- GOLIATH -->
+  <article class="ex" id="ex-goliath" data-ex="goliath" aria-labelledby="gl-title">
+    <header class="ex-bar"><span class="ex-no">Artefact 07</span><span class="ex-name">GOLIATH III</span><span class="ex-led live">live · owner only</span></header>
+    <div class="ex-stage skin-gl">
+      <div class="gl" data-mod="goliath">
+        <div class="gl-phone" id="gl-phone">
+          <div class="gl-lock" id="gl-lock">
+            <svg class="gl-eyes" viewBox="0 0 200 60" aria-hidden="true"><defs><radialGradient id="gl-eg" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#3a3a3a"/><stop offset=".5" stop-color="#0b0b0b"/><stop offset="1" stop-color="#000"/></radialGradient></defs>
+              <g class="gl-eye l"><path d="M6 22 Q40 4 88 18 Q80 52 42 50 Q10 46 6 22Z" fill="url(#gl-eg)"/><circle class="gl-glint" cx="40" cy="26" r="3" fill="#fff" opacity=".85"/></g>
+              <g class="gl-eye r"><path d="M194 22 Q160 4 112 18 Q120 52 158 50 Q190 46 194 22Z" fill="url(#gl-eg)"/><circle class="gl-glint" cx="150" cy="26" r="3" fill="#fff" opacity=".85"/></g>
+            </svg>
+            <p class="gl-still">Still here.</p>
+            <p class="gl-locked">GOLIATH III · LOCKED</p>
+            <div class="gl-pass"><span>PASSCODE</span><i>••••••</i></div>
+            <button type="button" class="gl-open" id="gl-open">Open</button>
+          </div>
+          <div class="gl-app" id="gl-app">
+            <div class="gl-top"><span class="gl-brand">▮▮▮ GOLIATH III ●</span><span class="gl-bell">⌕ <i>2</i></span></div>
+            <p class="gl-date" id="gl-date">TUE 22 DEC · WK 52 · 10:32AM WAT</p>
+            <h3 id="gl-title" class="gl-head">Test watch: CSC 301 is in 4 days.</h3>
+            <p class="gl-sub">First lecture: CSC 301, 10am at LT 2. 1 order to handle in the hub.</p>
+            <svg class="gl-dial" id="gl-dial" viewBox="-150 -150 300 300" role="img" aria-label="Day Dial: a 24-hour instrument showing classes, plans and the current time in Uturu"></svg>
+            <div class="gl-capture" id="gl-capture"><span id="gl-cap-text"></span><i class="gl-caret"></i><b>🎙</b></div>
+            <div class="gl-reads"><div><span>RUNWAY</span><b>28d</b><small>₦44k</small></div><div><span>SLEEP</span><b>7h 5m</b><small>last night</small></div><div><span>FOCUS</span><b>1h 40m</b><small>this week</small></div></div>
+            <div class="gl-sheet" id="gl-sheet" aria-live="polite">
+              <div class="gl-sheet-h"><b>Confirm</b><span>✕</span></div>
+              <p class="gl-sheet-sub">Check before it's saved. Read on this phone.</p>
+              <div id="gl-entries"></div>
+              <div class="gl-save"><button type="button" id="gl-save">Save 2 · −₦4,700</button><span>Back</span></div>
+            </div>
+            <nav class="gl-tabs" aria-hidden="true"><span class="on">TODAY</span><span>PLAN</span><i>▮▮▮</i><span>MONEY</span><span>MORE</span></nav>
+          </div>
+        </div>
+        <div class="gl-side">
+          <div class="gl-try">
+            <p class="gl-mono">CAPTURE · try your own line</p>
+            <form id="gl-form" autocomplete="off"><input id="gl-input" type="text" placeholder="Spent, ate, remind me, note…" aria-label="Capture bar: try a line like paid 3500 for transport and 1200 for jollof"><button type="submit">Parse</button></form>
+            <p class="gl-out" id="gl-out" aria-live="polite"></p>
+          </div>
+          <div class="gl-fan" id="gl-fan">
+            <img src="media/gl-dark.webp" alt="GOLIATH III Today screen in dark mode" width="420" height="910" loading="lazy" decoding="async">
+            <img src="media/gl-money.webp" alt="GOLIATH III Money screen: naira, honestly" width="420" height="910" loading="lazy" decoding="async">
+            <img src="media/gl-brain.webp" alt="GOLIATH III Brain screen: sensory, working, long-term memory" width="420" height="910" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside class="ex-note">
+      <p class="fn">Field note</p>
+      <p class="fn-text">His own operating system. A memory modelled on a brain: a sensory buffer, a working memory of seven chunks, a nightly "sleep" that consolidates, and long-term memories that fade by salience but are never deleted.</p>
+      <ul class="facts"><li>Life Pulse shows a pattern only when each side has at least 4 days</li><li>Offline-first, about 99 KB of gzipped JS to start, passkeys</li><li>Phone screens: from the repo's README. The dial above uses Uturu's real time with demo entries.</li></ul>
       <ul class="stack"><li>React 19</li><li>Vite</li><li>Supabase + pgvector</li><li>Upstash Redis</li><li>Passkeys</li></ul>
-    </div>
-    <div class="toy" data-toy="goliath" aria-label="Day Dial on Uturu time and a Capture bar">
-      <p class="toy-fallback">Day Dial and Capture bar. Needs JavaScript.</p>
-    </div>
+      <p class="links"><a class="btn sm" href="https://goliath-chi.vercel.app" rel="noopener"><span>Knock on the door (owner only)</span></a></p>
+    </aside>
   </article>
 
-  <article class="exhibit" id="ex-campus" aria-labelledby="cm-title">
-    <div class="plaque">
-      <p class="status"><span class="led live"></span> Live · ABSU, Uturu</p>
-      <h3 id="cm-title">Campus Market &amp; Ocha</h3>
-      <p class="oneliner">“A street, not a feed.” Numbered stalls for student sellers, and laundry for students, both WhatsApp-first.</p>
-      <p><strong>Campus Market</strong> rents numbered stalls (Stall 4, Gate Row) on a finite street. Shutters stay up for 12 hours, buyers tick items and send a stamped order slip to the seller on WhatsApp; the landlord keeps a rent roll. <strong>Ocha</strong> launched with “The Ocha Line”: pack a virtual bag of up to 12 wears, watch it spin, hang your wear on a live washing line, and get a code that becomes your real bag tag.</p>
-      <p class="proves"><strong>Shows:</strong> products for a real local market, naira pricing, anti-leakage design.</p>
-      <ul class="stack"><li>Turso/libSQL</li><li>Vite + React</li><li>Upstash</li><li>Paystack</li></ul>
-      <p class="links"><a class="btn primary sm" href="https://campus-market-amber.vercel.app" rel="noopener">Walk the street</a> <a class="btn sm" href="https://ocha-eta.vercel.app" rel="noopener">Join the Ocha Line</a></p>
+  <!-- CAMPUS MARKET -->
+  <article class="ex" id="ex-campus" data-ex="campus" aria-labelledby="cm-title">
+    <header class="ex-bar"><span class="ex-no">Artefact 08</span><span class="ex-name">Campus Market</span><span class="ex-led live">live · ABSU</span></header>
+    <div class="ex-stage skin-cm">
+      <div class="cm" data-mod="campus">
+        <div class="cm-nav"><span class="cm-logo"><i></i>CAMPUS MARKET<small>ABSU · UTURU</small></span><span class="cm-pills"><b>Street</b><span>Chats</span><em>Rent a stall</em></span></div>
+        <div class="cm-ticker"><span>UTURU · OKIGWE ROAD · RENT PAID MONTHLY · STALLS NUMBERED · SLIPS STAMPED · SHUTTERS UP, SHUTTERS DOWN · UTURU · OKIGWE ROAD · RENT PAID MONTHLY · STALLS NUMBERED · SLIPS STAMPED · SHUTTERS UP, SHUTTERS DOWN ·</span></div>
+        <h3 id="cm-title" class="cm-h"><span>THE STREET IS</span> <em>OPEN.</em></h3>
+        <p class="cm-p">Every seller here pays rent for a numbered stall, so nobody is a ghost account. Find who has their shutters up, tick what you want and send the slip.</p>
+        <div class="cm-row-h"><b class="cm-sign">SERVICES ROW <small>6 PLOTS · 5 TO LET</small></b><span>Laundry, repairs, errands. The street does the chores.</span></div>
+        <div class="cm-street" id="cm-street">
+          <div class="cm-stalls" id="cm-stalls"></div>
+          <div class="cm-road"><span class="cm-road-name">S E R V I C E S &nbsp; R O W</span><i class="cm-keke" id="cm-keke"></i></div>
+        </div>
+        <div class="cm-slip" id="cm-slip" aria-live="polite" hidden>
+          <p class="cm-slip-h">ORDER SLIP <b id="cm-slip-no">CM-0042</b></p>
+          <p id="cm-slip-body">Stall 1 · Services Row</p>
+          <p class="cm-slip-f">Send to the seller on WhatsApp ▸ <small>(demo)</small></p>
+          <span class="cm-stampmark">STAMPED</span>
+        </div>
+      </div>
+      <figure class="cm-phone"><img src="media/campus-m.webp" alt="Campus Market on a phone: the street is open" width="420" height="909" loading="lazy" decoding="async"><figcaption>Live, on a phone</figcaption></figure>
     </div>
-    <div class="toy" data-toy="campus" aria-label="Market street with stalls and an Ocha drum">
-      <p class="toy-fallback">Market street and laundry drum. Needs JavaScript.</p>
-    </div>
+    <aside class="ex-note">
+      <p class="fn">Field note</p>
+      <p class="fn-text">"A street, not a feed." Numbered stalls rent on a finite street. Shutters stay up for 12 hours, buyers tick items and send a stamped order slip to the seller on WhatsApp, and the landlord keeps a rent roll.</p>
+      <ul class="facts"><li>Gated contact, printable QR plate per stall</li><li>Naira pricing, WhatsApp-first</li></ul>
+      <ul class="stack"><li>Vite + React</li><li>Turso / libSQL</li><li>Upstash</li><li>Paystack</li></ul>
+      <p class="links"><a class="btn sm primary" href="https://campus-market-amber.vercel.app" rel="noopener"><span>Walk the real street</span></a></p>
+    </aside>
   </article>
-</section>
 
-<!-- TX-05 AGENTS -->
-<section id="hive" class="chapter" aria-labelledby="hive-title">
-  <header class="chapter-head">
-    <p class="tx">TX-05</p>
-    <h2 id="hive-title" class="glyph" data-glyph>The hive</h2>
-    <p class="lede">David doesn't just use AI agents. He runs them: lanes, boot sequences, handoffs, shared memory and quality law.</p>
-  </header>
-  <div class="hive-grid">
-    <div class="toy tall" data-toy="hive" aria-label="Agents passing work between lanes">
-      <p class="toy-fallback">Agents passing work between lanes. Needs JavaScript.</p>
+  <!-- OCHA -->
+  <article class="ex" id="ex-ocha" data-ex="ocha" aria-labelledby="oc-title">
+    <header class="ex-bar"><span class="ex-no">Artefact 09</span><span class="ex-name">Ocha</span><span class="ex-led live">live · launching at ABSU</span></header>
+    <div class="ex-stage skin-oc">
+      <div class="oc" data-mod="ocha">
+        <div class="oc-line" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="oc-head"><span class="oc-logo">ocha</span><span class="oc-by"><img src="media/david-alien.webp" alt="" width="28" height="28" loading="lazy">by David the Alien</span></div>
+        <div class="oc-grid">
+          <div class="oc-price">
+            <p class="oc-badge">FOUNDING PRICE, LOCKED IN</p>
+            <h3 id="oc-title" class="oc-h"><span>Way less.</span><span>None of the stress.</span></h3>
+            <p class="oc-big"><b>₦292</b><small>a cloth<br>with Ocha</small></p>
+            <p class="oc-vs">vs <s>₦500</s> <small>about, a cloth at most laundries here</small></p>
+            <p class="oc-12"><b>12 clothes: ₦3,500</b> with Ocha vs about ₦6,000 elsewhere.</p>
+          </div>
+          <div class="oc-pack">
+            <p class="oc-k">ABSU · Uturu · launching soon</p>
+            <h4 class="oc-h2"><span>Pack your bag.</span><span>We do the rest.</span></h4>
+            <p>Tap your wears into the Ocha bag. One bag carries up to 12.</p>
+            <div class="oc-bagwrap"><div class="oc-bag" id="oc-bag"><span class="oc-tag">OCHA</span><span class="oc-count" id="oc-count">0/12</span><div class="oc-in" id="oc-in"></div></div><div class="oc-suds" id="oc-suds"></div></div>
+            <div class="oc-wears" id="oc-wears"></div>
+            <p class="oc-done" id="oc-done" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+      <figure class="oc-phone"><img src="media/ocha-m.webp" alt="Ocha on a phone: the line and the founding price" width="420" height="909" loading="lazy" decoding="async"><figcaption>Live, on a phone</figcaption></figure>
     </div>
-    <div class="hive-notes">
-      <article class="mini">
-        <h3>EMLUX Protocol</h3>
-        <p>A boot and shutdown sequence for Claude, Kimi, Replit and Manus sessions, with 14 non-negotiable quality rules and a manifest of every repo's state. Sister repos give each agent a lane: docs integrity, asset provenance, quality gates, and <em>braincells</em>, a knowledge graph where every note carries its confidence, source and last-verified date.</p>
-      </article>
-      <article class="mini">
-        <h3>AiAware <span class="pill">public · parked</span></h3>
-        <p>An MCP server that lets AI coding tools feel the machine: CPU, memory, battery, disk, network, plus what you say (“my network feels slow”), verified against the real readings with a confidence score. 11 tools. This page runs the same idea on you. <a href="https://github.com/plastic-dude/AiAware" rel="noopener">Repo</a></p>
-      </article>
-      <article class="mini">
-        <h3>The Tree of Knowledge <span class="pill">public</span></h3>
-        <p>An immortal skills library for agents whose sandboxes forget: 33,847 skills across 12 branches, with checkpoint and recover scripts. <a href="https://github.com/plastic-dude/DAVID-skills-immortal" rel="noopener">Repo</a></p>
-      </article>
-      <blockquote class="law">
-        <p>“Claims are not verification. Don't write ‘fixed’ without reproducing it.”</p>
-        <footer>one of the rules his agents work under</footer>
-      </blockquote>
-    </div>
-  </div>
-</section>
+    <aside class="ex-note">
+      <p class="fn">Field note</p>
+      <p class="fn-text">A laundry OS for students. It launched with "The Ocha Line": pack a virtual bag of up to 12 wears, watch it spin, hang your wear on a live washing line, and get a code that becomes your real bag tag.</p>
+      <ul class="facts"><li>Drop at the nearest Ocha spot, collected in about 72 hours</li><li>Referral codes, naira pricing</li></ul>
+      <ul class="stack"><li>TypeScript</li><li>Vercel</li></ul>
+      <p class="links"><a class="btn sm primary" href="https://ocha-eta.vercel.app" rel="noopener"><span>Join the Ocha Line</span></a></p>
+    </aside>
+  </article>
 
-<!-- TX-06 GALAXY -->
-<section id="galaxy" class="chapter" aria-labelledby="gal-title">
-  <header class="chapter-head">
-    <p class="tx">TX-06</p>
-    <h2 id="gal-title" class="glyph" data-glyph>Repo galaxy</h2>
-    <p class="lede">Each star is a repository, sized by its real code volume. Private code stays sealed; live products and public repos open.</p>
-  </header>
-  <div class="toy galaxy-toy" data-toy="galaxy" aria-label="Interactive map of repositories">
-    <p class="toy-fallback">Interactive repository map. Needs JavaScript; the list below has everything.</p>
-  </div>
-  <div class="also">
-    <h3>Also from the mothership</h3>
+  <!-- FESTIVE -->
+  <article class="ex" id="ex-festive" data-ex="festive" aria-labelledby="fg-title">
+    <header class="ex-bar"><span class="ex-no">Artefact 10</span><span class="ex-name">Festive Greetings</span><span class="ex-led live">live · sealed source</span></header>
+    <div class="ex-stage skin-fg">
+      <div class="fg" data-mod="festive">
+        <div class="fg-copy">
+          <p class="fg-logo">✉ Festive Greetings</p>
+          <h3 id="fg-title" class="fg-h">Post them a little Christmas</h3>
+          <p>Playful cards with their name written in. You send a link on WhatsApp, they open an envelope.</p>
+          <label class="fg-label" for="fg-name">Who's it for?</label>
+          <div class="fg-form"><input id="fg-name" type="text" maxlength="14" placeholder="Type their name" autocomplete="off"><button type="button" id="fg-open">Open their card</button></div>
+          <p class="fg-small">$2.99 a card. No app, no account. (This one is free: it is a replica.)</p>
+        </div>
+        <div class="fg-stage" id="fg-stage">
+          <div class="fg-env back" aria-hidden="true"></div>
+          <div class="fg-env" id="fg-env">
+            <div class="fg-from">From you<span>By airmail<br><i>Par avion</i></span></div>
+            <div class="fg-stamp"><span>🎄</span><b>$2.99</b></div>
+            <div class="fg-post">FESTIVE · DEC 2026</div>
+            <p class="fg-for">For</p>
+            <p class="fg-name" id="fg-env-name">Amara</p>
+          </div>
+          <div class="fg-card" id="fg-card" aria-live="polite">
+            <div class="fg-bauble"></div>
+            <p class="fg-q"><span id="fg-card-name">Amara</span>, will you be my favourite person this Christmas?</p>
+            <button type="button" class="fg-yes" id="fg-yes">Yes, always</button>
+            <button type="button" class="fg-no" id="fg-no">No</button>
+            <p class="fg-hint">Go on, try the No.</p>
+            <p class="fg-love">With love, you</p>
+          </div>
+        </div>
+      </div>
+      <figure class="fg-shot"><img src="media/festive-d1.webp" srcset="media/festive-d1-s.webp 560w, media/festive-d1.webp 1020w" sizes="(max-width:700px) 90vw, 700px" alt="This year's Christmas stamps: four card games" width="1020" height="408" loading="lazy" decoding="async"><figcaption>The real stamp sheet: four cards, each a little game</figcaption></figure>
+    </div>
+    <aside class="ex-note">
+      <p class="fn">Field note</p>
+      <p class="fn-text">Interactive greeting cards with the recipient's name baked in, opened from a WhatsApp link. Every card ends on your note. Links are HMAC-signed, so there is no database of who sent what.</p>
+      <ul class="facts"><li>Paid in dollars, naira or stablecoins</li><li>"Airmail for the phone"</li></ul>
+      <ul class="stack"><li>TypeScript</li><li>Vercel</li><li>HMAC tokens</li></ul>
+      <p class="links"><a class="btn sm primary" href="https://festive-greetings.vercel.app" rel="noopener"><span>Send a real one</span></a></p>
+    </aside>
+  </article>
+
+  <!-- THE ARCHIVE -->
+  <article class="ex" id="ex-archive" data-ex="archive" aria-labelledby="ar-title">
+    <header class="ex-bar"><span class="ex-no">Artefact 11</span><span class="ex-name">The Archive</span><span class="ex-led live">live · sealed source</span></header>
+    <div class="ex-stage skin-ar">
+      <div class="ar" data-mod="archive">
+        <p class="ar-k">— GOOD MORNING —</p>
+        <h3 id="ar-title" class="ar-h">A quiet shelf for <em>the ones who hold everything.</em></h3>
+        <p class="ar-p">Short, practical guides for caring, night shifts, busy minds and tired bodies.</p>
+        <p class="ar-q"><em>Where are you today?</em></p>
+        <div class="ar-chips" id="ar-chips"><button type="button" data-f="care">Caregiving</button><button type="button" data-f="night">Night shifts</button><button type="button" data-f="adhd">ADHD, money &amp; home</button><button type="button" data-f="pain">Chronic pain &amp; work</button></div>
+        <div class="ar-shelf" id="ar-shelf">
+          <img class="ar-cover" src="media/book-tccs.webp" alt="The Caregiver Control System, cover" width="300" height="450" loading="lazy" decoding="async">
+          <div class="ar-spines" id="ar-spines"></div>
+          <img class="ar-cover r" src="media/book-dpm.webp" alt="Dopamine-Proof Money, cover" width="300" height="450" loading="lazy" decoding="async">
+          <div class="ar-plank"><span>THE ARCHIVE · guides</span></div>
+        </div>
+        <p class="ar-hint">Move along the shelf to pull a guide.</p>
+      </div>
+    </div>
+    <aside class="ex-note">
+      <p class="fn">Field note</p>
+      <p class="fn-text">An ebook storefront as a living bookshelf: CSS 3D books on an oak shelf, a "Where are you today?" filter, no WebGL, and every tap target at least 48 px.</p>
+      <ul class="facts"><li>Free guides, printable PDFs, no email needed</li></ul>
+      <ul class="stack"><li>Astro</li><li>CSS 3D</li></ul>
+      <p class="links"><a class="btn sm primary" href="https://the-archive-morning-walk.vercel.app" rel="noopener"><span>Visit the shelf</span></a></p>
+    </aside>
+  </article>
+
+  <!-- ALSO SHIPPED -->
+  <div class="also" id="also">
+    <h3 class="also-h">Also shipped from the field station</h3>
     <ul class="also-grid">
-      <li><h4>SearchPulse</h4><p>Keyword and question research from 14 platforms plus live trends from 7 key-less sources, streamed as it lands. Its own benchmark: 1,493 unique phrases from 598 live requests in 12 s.</p><span class="pill">private</span></li>
-      <li><h4>ScopeSnap</h4><p>GHG Protocol-aligned supplier emissions reports for SB 253 and CSRD requests.</p><a href="https://scopesnap-vert.vercel.app" rel="noopener">Live</a></li>
-      <li><h4>Ledger OS</h4><p>An explainable credit ledger: every balance recomputed from the items under it, with discrepancy detection and WhatsApp share cards.</p><a href="https://ledger-os-alpha.vercel.app" rel="noopener">Live</a></li>
-      <li><h4>Festive Greetings</h4><p>Playful interactive cards with the recipient's name baked in, sent on WhatsApp, paid in dollars, naira or stablecoins. Signed links, no database.</p><a href="https://festive-greetings.vercel.app" rel="noopener">Live</a></li>
-      <li><h4>The Archive</h4><p>An ebook storefront as a living bookshelf: CSS 3D books on an oak shelf, no WebGL, every tap target 48 px.</p><a href="https://the-archive-morning-walk.vercel.app" rel="noopener">Live</a></li>
-      <li><h4>Area 51</h4><p>Local business lead intelligence: public-records ingestion, site audits and digital-gap scoring.</p><a href="https://area-51-tau.vercel.app" rel="noopener">Live</a></li>
-      <li><h4>Homeschooling Essentials</h4><p>A calm static site for U.S. homeschooling families: free curriculum and support, shipping only.</p><a href="https://homeschool-essentials.vercel.app" rel="noopener">Live</a></li>
-      <li><h4>Dealer-seal</h4><p>A personal desk for remote agreements: typed e-signatures, SHA-256 seals and a hash-chained, append-only audit trail.</p><span class="pill">private</span></li>
+      <li class="also-card"><figure><img src="media/ledger-s2-s.webp" alt="Ledger OS: create a book dialog" width="560" height="350" loading="lazy" decoding="async"></figure><h4>Ledger OS</h4><p>An explainable credit ledger. Every balance is recomputed from the items under it, with discrepancy detection and WhatsApp share cards.</p><a href="https://ledger-os-alpha.vercel.app" rel="noopener">Live ↗</a></li>
+      <li class="also-card"><figure class="zoom"><img src="media/dealer-d-s.webp" alt="Dealer-seal: a private signing desk" width="560" height="350" loading="lazy" decoding="async"></figure><h4>Dealer-seal</h4><p>A private signing desk for remote agreements: typed e-signatures, SHA-256 seals and an append-only, hash-chained audit trail with public verification.</p><a href="https://dealer-seal.vercel.app" rel="noopener">Live ↗</a></li>
+      <li class="also-card"><figure class="zoom"><img src="media/area51-d-s.webp" alt="Area 51: lead intelligence sign-in" width="560" height="350" loading="lazy" decoding="async"></figure><h4>Area 51</h4><p>Local business lead intelligence: multi-source public records plus digital-gap scoring.</p><a href="https://area-51-tau.vercel.app" rel="noopener">Live ↗</a></li>
+      <li class="also-card prank"><figure><img src="media/usps-d-s.webp" alt="USPS-style tracking page replica" width="560" height="350" loading="lazy" decoding="async"><span class="prank-tag">PRANK BUILD</span></figure><h4>USPS-delivery</h4><p>A playful, high-fidelity parcel-tracking simulation for private pranks: real road routes, a wall-clock that moves the truck, and a delivery-exception banner on cue. Not affiliated with USPS.</p><span class="pill">private</span></li>
+      <li class="also-card text"><h4>SearchPulse</h4><p>Keyword and question research from 14 platforms plus trends from 7 key-less sources, streamed as it lands. Its README benchmark: 1,493 unique phrases from 598 live requests in 12 s.</p><span class="pill">private</span></li>
+      <li class="also-card text"><h4>ScopeSnap</h4><p>GHG Protocol-aligned supplier emissions reports for SB 253 and CSRD requests.</p><span class="pill">private</span></li>
     </ul>
   </div>
 </section>
 
-<!-- TX-07 PRINCIPLES -->
-<section id="law" class="chapter" aria-labelledby="law-title">
-  <header class="chapter-head">
-    <p class="tx">TX-07</p>
-    <h2 id="law-title" class="glyph" data-glyph>Alien law</h2>
-    <p class="lede">Rules lifted from his own READMEs.</p>
+<!-- ============ TX-05 HIVE ============ -->
+<section class="chapter" id="hive" data-word="HIVE" data-tx="TX-05" aria-labelledby="hive-title">
+  <header class="ch-head">
+    <p class="ch-no"><span>TX-05</span><i></i><span>The hive</span></p>
+    <h2 id="hive-title" class="ch-title split-h">I do not work alone. I run a hive.</h2>
+    <p class="lede">Lanes, boot sequences, handoffs, shared memory and quality law for fleets of AI agents.</p>
   </header>
-  <ol class="laws">
-    <li><strong>A refactor never changes the determinism trace.</strong><span>Flow Arena</span></li>
-    <li><strong>Audio is the clock.</strong><span>AutoWood Studio</span></li>
-    <li><strong>No fabricated realism.</strong> No stock faces on fake testimonials, no fake screenshots.<span>EMLUX asset pipeline</span></li>
-    <li><strong>A pattern is only shown when each side has at least four days.</strong><span>Goliath Life Pulse</span></li>
-    <li><strong>Nothing is ever deleted.</strong> Memories fade; they are not destroyed.<span>Goliath brain</span></li>
-    <li><strong>Your job is not only to execute the script; it is to surprise.</strong><span>Shotcraft</span></li>
+  <div class="hive-grid">
+    <div class="hive-stage" data-mod="hive" id="hive-stage" aria-label="Agents passing work between lanes"></div>
+    <div class="hive-notes">
+      <article class="mini"><h3>EMLUX Protocol</h3><p>A boot and shutdown sequence for Claude, Kimi, Replit and Manus sessions, with 14 quality rules and a manifest of every repo's state. Sister repos give each agent a lane: docs integrity, asset provenance, quality gates, and <em>braincells</em>, a knowledge graph where every note carries its confidence, source and last-verified date.</p></article>
+      <article class="mini"><h3>AiAware <span class="pill">public · parked</span></h3><p>An MCP server that lets AI coding tools feel the machine: CPU, memory, battery, disk, network, plus what you say ("my network feels slow"), verified against real readings with a confidence score. 11 tools. You met it at intake. <a href="https://github.com/plastic-dude/AiAware" rel="noopener">Repo</a></p></article>
+      <article class="mini"><h3>The Tree of Knowledge <span class="pill">public</span></h3><p>An immortal skills library for agents whose sandboxes forget: 33,847 skills across 12 branches, with checkpoint and recover scripts. <a href="https://github.com/plastic-dude/DAVID-skills-immortal" rel="noopener">Repo</a></p></article>
+      <blockquote class="law-q"><p>"Claims are not verification. Don't write 'fixed' without reproducing it."</p><footer>one of the rules his agents work under</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TX-06 GALAXY ============ -->
+<section class="chapter" id="galaxy" data-word="REPOS" data-tx="TX-06" aria-labelledby="gal-title">
+  <header class="ch-head">
+    <p class="ch-no"><span>TX-06</span><i></i><span>Repo galaxy</span></p>
+    <h2 id="gal-title" class="ch-title split-h">Every repository, as a star.</h2>
+    <p class="lede">Sized by real code volume, coloured by obsession. Sealed stars are private; bright ones open.</p>
+  </header>
+  <div class="galaxy-stage" data-mod="galaxy" id="galaxy-stage" aria-label="Interactive map of repositories"></div>
+</section>
+
+<!-- ============ TX-07 LAW ============ -->
+<section class="chapter" id="law" data-word="LAW" data-tx="TX-07" aria-labelledby="law-title">
+  <header class="ch-head">
+    <p class="ch-no"><span>TX-07</span><i></i><span>Alien law</span></p>
+    <h2 id="law-title" class="ch-title split-h">Rules lifted from his own READMEs.</h2>
+  </header>
+  <ol class="laws" id="laws">
+    <li><b class="law-t">A refactor never changes the determinism trace.</b><span>Flow Arena</span></li>
+    <li><b class="law-t">Audio is the clock.</b><span>AutoWood Studio</span></li>
+    <li><b class="law-t">No fabricated realism.</b><span>EMLUX asset pipeline</span></li>
+    <li><b class="law-t">Show a pattern only with four days a side.</b><span>GOLIATH Life Pulse</span></li>
+    <li><b class="law-t">Nothing is ever deleted.</b><span>GOLIATH brain</span></li>
+    <li><b class="law-t">Don't just execute the script. Surprise.</b><span>Shotcraft</span></li>
   </ol>
 </section>
 
-<!-- TX-08 DRAW A HUMAN -->
-<section id="human" class="chapter" aria-labelledby="draw-title">
-  <header class="chapter-head">
-    <p class="tx">TX-08</p>
-    <h2 id="draw-title" class="glyph" data-glyph>Help me understand</h2>
-    <p class="lede">I still wonder what humans look like. Draw one. I will study it.</p>
+<!-- ============ TX-08 DRAW ============ -->
+<section class="chapter" id="human" data-word="?" data-tx="TX-08" aria-labelledby="draw-title">
+  <header class="ch-head">
+    <p class="ch-no"><span>TX-08</span><i></i><span>Help me understand</span></p>
+    <h2 id="draw-title" class="ch-title split-h">I still wonder what humans look like. Draw one.</h2>
   </header>
-  <div class="toy" data-toy="draw" aria-label="Drawing pad: draw a human for analysis">
-    <p class="toy-fallback">Drawing pad. Needs JavaScript.</p>
-  </div>
+  <div class="draw-stage" data-mod="draw" id="draw-stage" aria-label="Drawing pad: draw a human for analysis"></div>
 </section>
 
-<!-- TX-09 CONTACT -->
-<section id="contact" class="chapter contact" aria-labelledby="contact-title">
-  <p class="tx">TX-09</p>
-  <h2 id="contact-title" class="glyph" data-glyph>Open a channel</h2>
+<!-- ============ TX-09 CONTACT ============ -->
+<section class="chapter contact" id="contact" data-word="HELLO" data-tx="TX-09" aria-labelledby="contact-title">
+  <p class="ch-no"><span>TX-09</span><i></i><span>Open a channel</span></p>
+  <h2 id="contact-title" class="contact-h"><span>Say hello</span><span>to the alien.</span></h2>
   <p class="lede">The only verified frequency is GitHub. Transmissions are read in Uturu.</p>
-  <p><a class="btn primary big" href="https://github.com/plastic-dude" rel="noopener">github.com/plastic-dude</a></p>
+  <p><a class="btn primary big magnet" href="https://github.com/plastic-dude" rel="noopener"><span>github.com/plastic-dude</span></a></p>
   <p class="transmission" id="transmission" title="An encoded transmission">01001001 00100000 01110011 01110100 01101001 01101100 01101100 …</p>
 </section>
 
 </main>
 
 <footer class="foot">
-  <p>© David Mokwunye · Built by hand with no framework, no tracking and no third-party requests. Facts come from his repositories, read December 2026.</p>
+  <p>© David Mokwunye · Hand-built: no framework, no tracking, no third-party requests. Screens are captured from his live products and repositories, December 2026.</p>
   <p class="secrets-line">Secrets found: <span id="secret-count">0</span>/<span class="secret-total">9</span> · <button type="button" class="linkish" id="print-btn">Print the dossier</button></p>
 </footer>
 
 <!-- overlays -->
+<div class="cursor" id="cursor" aria-hidden="true"><i></i></div>
 <div class="eye" id="eye" aria-hidden="true"><div class="eye-ball"><div class="eye-pupil"></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -409,9 +815,12 @@
 
 <div class="print-only">
   <h1>David Mokwunye</h1>
-  <p>AI agents · film and animation engines from code · browser games · tools for humans. Student, Abia State University, Uturu, Nigeria. github.com/plastic-dude</p>
+  <p>Film and animation engines from code · browser games · tools for humans · AI agent fleets. Student, Abia State University, Uturu, Nigeria. github.com/plastic-dude</p>
 </div>
 
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/SplitText.min.js" defer></script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>
