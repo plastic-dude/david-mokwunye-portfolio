@@ -97,7 +97,17 @@ const CMDS = {
     line([`distance from Earth   ${u.dist.toFixed(3)} AU`, `light-time            ${fmtLight(u.light)} (${Math.round(u.light)} s)`, `distance from the Sun ${u.r.toFixed(3)} AU`, `sub-solar latitude    ${u.subSolar.toFixed(2)}° (${u.season}ern summer side lit)`, `sub-Earth latitude    ${u.subEarth.toFixed(2)}°`, `phase angle           ${u.phase.toFixed(2)}°`, `ecliptic longitude    ${u.lon.toFixed(2)}°`].join('\n'));
     print('J2000 orbital elements + IAU pole (RA 257.311°, Dec −15.175°). The sky shader lights the planet from this.', 'm');
   } },
-  sound: { d: 'sound on|off  the generated soundtrack', async f(a) { const m = await import('./sound.js'); const on = a[0] ? a[0] !== 'off' : !m.isOn(); await m.toggle(on); line(on ? 'soundtrack on: WebAudio, zero audio files' : 'soundtrack off'); } },
+  music: { d: 'music [on|off]  now playing (or np); off mutes', async f(a) {
+    const m = await import('./music.js');
+    if (a[0] === 'on' || a[0] === 'off') { m.setMuted(a[0] === 'off'); line(a[0] === 'off' ? 'soundtrack muted. `music on` brings it back.' : 'soundtrack on.'); return; }
+    const t = m.nowPlaying(), mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+    line(`♪ ${t.muted ? 'MUTED' : t.playing ? 'RECEIVING' : t.failed ? 'NO SIGNAL (generated score instead)' : 'STANDING BY (starts on your next scroll, tap or key)'}`);
+    line(`  ${t.title} — ${t.artist}${t.tag ? ' ' + t.tag : ''}${t.producer ? `, prod. ${t.producer}` : ''}`);
+    line(`  track ${t.index + 1} of ${t.count}${t.duration ? `  ${mmss(t.time)} / ${mmss(t.duration)}` : ''}  ·  \`skip\` for the next, \`music off\` to mute`, 'm');
+  } },
+  np: { hidden: true, f(a) { return CMDS.music.f(a); } },
+  sound: { hidden: true, f(a) { return CMDS.music.f(a.length ? a : ['on']); } },
+  skip: { d: 'next track on the soundtrack', async f() { const m = await import('./music.js'); const t0 = m.nowPlaying(); if (!m.skip()) { line(t0.muted ? 'the soundtrack is muted. `music on` first.' : 'nothing is playing yet.', 'e'); return; } const t = m.nowPlaying(); line(t.count > 1 ? `♪ next: ${t.title} — ${t.artist}` : `♪ one track on the reel: ${t.title} — ${t.artist}, from the top`); } },
   history: { d: 'command history', f() { line(history.slice(-20).map((h, i) => `${String(i + 1).padStart(3)}  ${h}`).join('\n') || '(empty)'); } },
   clear: { d: 'clear screen', f() { out.innerHTML = ''; } },
   exit: { d: 'close terminal', f() { close(); } },

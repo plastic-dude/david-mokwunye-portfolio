@@ -75,6 +75,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .icon-btn:hover{border-color:var(--lime);color:var(--lime)}
 .icon-btn[aria-pressed="true"]{background:var(--lime);color:#05060a;border-color:var(--lime)}
 @media (max-width:860px){.nav{display:none}.bar-actions{margin-left:auto}}
+.np{position:fixed;z-index:59;top:calc(var(--bar) + env(safe-area-inset-top) + 6px);right:max(var(--pad),calc((100% - var(--maxw)) / 2));max-width:calc(100% - var(--pad) * 2);margin:0;padding:6px 11px;border:1px solid var(--line2);border-radius:999px;background:rgba(8,11,20,.86);font:500 10.5px/1.3 var(--mono);letter-spacing:.06em;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;opacity:0;transform:translateY(-6px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.np.on{opacity:1;transform:none}
+.np-k{color:var(--lime);letter-spacing:.14em}.np-t{color:var(--ink);font-weight:600}
+@media (max-width:420px){.np{font-size:10px;letter-spacing:.02em;padding:5px 9px}.np-k{letter-spacing:.08em}}
 
 /* chapter rail */
 .rail{position:fixed;right:calc(var(--pad) * .5);top:50%;z-index:50;height:34vh;width:2px;transform:translateY(-50%);background:var(--line)}
@@ -308,7 +312,7 @@ main{position:relative;z-index:2;overflow-x:clip}
 /* ---------- print: a one-page dossier ---------- */
 @media print{
   body{background:#fff;color:#111;font:11pt/1.45 Georgia,serif}
-  #void,.void-fallback,.grain,.bar,.rail,.boot,.cursor,.eye,.toast,.term,.human-mode,.hero-cta,.hero-scroll,.scan,.ex-stage,.hive-stage,.galaxy-stage,.draw-stage,.also-card figure,.transmission,.foot .secrets-line{display:none!important}
+  #void,.void-fallback,.grain,.bar,.np,.rail,.boot,.cursor,.eye,.toast,.term,.human-mode,.hero-cta,.hero-scroll,.scan,.ex-stage,.hive-stage,.galaxy-stage,.draw-stage,.also-card figure,.transmission,.foot .secrets-line{display:none!important}
   .print-only{display:block}
   .chapter,.hero{padding:10pt 0;min-height:0}
   .hero-title,.ch-title,.contact-h{font:700 18pt Georgia,serif;color:#111;-webkit-text-stroke:0}

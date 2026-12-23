@@ -13,4 +13,5 @@ Typefaces under the SIL Open Font License 1.1, self-hosted: Unbounded, JetBrains
 /* SITE */
 Standards: HTML, CSS, vanilla JavaScript modules, one WebGL fragment shader, GPU particles
 Components: GSAP 3.13 (vendored). No build step. No third-party requests.
+Music: "Forever (Left You)" (instrumental), Juice WRLD, prod. TyMadeIt, served from this site
 Fonts: self-hosted WOFF2

@@ -75,10 +75,11 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
   <div class="bar-actions">
     <button class="icon-btn" id="lp-toggle" type="button" aria-pressed="false" title="Low-power mode"><span aria-hidden="true">◐</span><span class="sr">Low-power mode</span></button>
     <button class="icon-btn" id="dc-toggle" type="button" aria-pressed="false" title="Director's commentary: how each effect was built"><span aria-hidden="true">✎</span><span class="sr">Director's commentary</span></button>
-    <button class="icon-btn" id="snd-toggle" type="button" aria-pressed="false" title="Soundtrack: generated live, off until you press"><span aria-hidden="true">♪</span><span class="sr">Soundtrack</span></button>
+    <button class="icon-btn" id="snd-toggle" type="button" aria-pressed="true" title="Soundtrack on: press to mute"><span aria-hidden="true">♪</span><span class="sr">Soundtrack</span></button>
     <button class="icon-btn" id="term-open" type="button" title="Open terminal (backtick key)"><span aria-hidden="true">&gt;_</span><span class="sr">Open terminal</span></button>
   </div>
 </header>
+<p class="np" id="np" hidden aria-hidden="true"></p>
 
 <div class="rail" aria-hidden="true"><div class="rail-fill" id="rail-fill"></div><span class="rail-tx" id="rail-tx">TX-00</span></div>
 
@@ -947,7 +948,7 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
           <div><dt>Motion</dt><dd>GSAP, served from this repository</dd></div>
           <div><dt>Typefaces</dt><dd>Unbounded · Instrument Sans · JetBrains Mono, and one face per artefact</dd></div>
           <div><dt>Repository data</dt><dd>The GitHub API, rebaked nightly by a workflow in this repository</dd></div>
-          <div><dt>Soundtrack</dt><dd>Generated live with WebAudio. Zero audio files</dd></div>
+          <div><dt>Soundtrack</dt><dd>Jarad Anthony Higgins (<span class="rn">Juice WRLD</span>&nbsp;🧃)&nbsp;· <span class="rn">Forever (Left You)</span>, prod.&nbsp;TyMadeIt<small>Sound effects generated live with WebAudio</small></dd></div>
           <div><dt>Ephemeris</dt><dd>Uranus and the Earth from their J2000 orbital elements, for the day you read this</dd></div>
           <div><dt>Frameworks</dt><dd>None</dd></div>
           <div><dt>Trackers</dt><dd>None</dd></div>

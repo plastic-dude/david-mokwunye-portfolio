@@ -190,15 +190,9 @@ export async function openTerminal(cmd) {
 window.__openTerminal = openTerminal;
 $('#term-open')?.addEventListener('click', () => openTerminal());
 $('#print-btn')?.addEventListener('click', () => print());
-// the soundtrack is off until a press; the module (and its AudioContext) only exists after that press
-$('#snd-toggle')?.addEventListener('click', () => import('./sound.js').then(m => m.toggle()).catch(err => console.error('sound failed', err)));
-// on in this session already (a reload or a fight link): it comes back on the next press anywhere, never by itself
-try {
-  if (sessionStorage.getItem('mok:snd') === '1') {
-    const back = e => { if (e.target.closest?.('#snd-toggle')) return; removeEventListener('pointerdown', back, true); removeEventListener('keydown', back, true); import('./sound.js').then(m => m.toggle(true)); };
-    addEventListener('pointerdown', back, true); addEventListener('keydown', back, true);
-  }
-} catch { /* private mode */ }
+// the soundtrack (js/music.js + js/playlist.js): on by default, starts on the first gesture the browser
+// accepts, ♪ mutes. Loaded with the page so its gesture listeners are armed from the start.
+import('./music.js').catch(err => console.error('music failed', err));
 
 // Uranus lives in the canvas: hit-test clicks on empty sky against its drawn position.
 let pokes = 0;

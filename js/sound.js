@@ -1,15 +1,16 @@
-// The soundtrack, generated live: WebAudio only, zero audio files. Off until the ♪ press; that press
-// creates the AudioContext, so nothing can play before a human asks. The choice lives in this tab's
-// session only.
+// The generated layer, WebAudio only. Built by music.js once the page has been granted sound (the
+// first gesture that starts the soundtrack), and switched off with it by the ♪ mute.
+// While a track from playlist.js plays, only the cues sound (the bed below stays folded away so two
+// scores never stack); if the track cannot play at all, the generated bed takes over as the music.
 //  · Drums: a 16-step bar whose kicks and hats come from the commit pulse in wave-data.js (commits
 //    per week over the last 16 weeks): a busy week kicks, a quiet one rests.
 //  · Motifs: each chapter has its own scale and a five-note figure, played as you arrive.
 //  · Cues: the audit chain cracks at a forgery, duel hits land on the 60 Hz frame grid, the brain
 //    sighs when it sleeps, Skyrush climbs and whooshes, a sealed transmission rings.
-import { $, on, toast } from './core.js';
+import { on } from './core.js';
 import { PULSE, MISSION } from './wave-data.js';
 
-let hinted = false, ctx = null, master = null, bus = null, noise = null, onNow = false, timer = 0, step = 0, nextT = 0, chapter = 'top', io = null;
+let bed = false, ctx = null, master = null, bus = null, noise = null, onNow = false, timer = 0, step = 0, nextT = 0, chapter = 'top', io = null;
 const BPM = 92, SPB = 60 / BPM / 4; // seconds per sixteenth
 
 // the pattern: 16 weekly commit counts → kick where a week beats the median, hats by density
@@ -48,6 +49,7 @@ function hiss(t, dur, vol, freq = 8000, type = 'highpass', q = .7) { const s = c
 function kick(t) { const o = tone(120, t, .28, 'sine', .5); o.frequency.exponentialRampToValueAtTime(42, t + .2); }
 
 function schedule() {
+  if (!bed) { nextT = ctx.currentTime + .08; return; }
   while (nextT < ctx.currentTime + .12) {
     const i = step % 16, t = nextT;
     if (KICK[i]) kick(t);
@@ -84,18 +86,17 @@ function watchChapters() {
 }
 
 export const isOn = () => onNow;
+export const setBed = b => { bed = !!b; };
+export const bedOn = () => bed;
 export async function toggle(force) {
   const want = typeof force === 'boolean' ? force : !onNow;
   if (want && !ctx) build();
   if (!ctx) return;
   onNow = want;
-  try { sessionStorage.setItem('mok:snd', want ? '1' : '0'); } catch { /* private mode */ }
-  $('#snd-toggle')?.setAttribute('aria-pressed', String(want));
   if (want) {
     await ctx.resume(); watchChapters();
     master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(.32, ctx.currentTime, .4);
     nextT = ctx.currentTime + .08; clearInterval(timer); timer = setInterval(schedule, 25);
-    if (!hinted) { hinted = true; toast('Soundtrack on. The drums are his commit history, week by week. Every sound is made live; there are no audio files.', 4200); }
   } else {
     master.gain.setTargetAtTime(0, ctx.currentTime, .15);
     clearInterval(timer); setTimeout(() => { if (!onNow) ctx.suspend(); }, 600);

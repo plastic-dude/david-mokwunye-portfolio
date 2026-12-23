@@ -52,6 +52,8 @@ export function transmission(ansi = false) {
     `  lite     ${SITE}lite.html`,
     '  github   https://github.com/plastic-dude',
     `  sealed   ${SITE}#contact  ${dim('(encrypted on your device, read in Uturu)')}`, '',
+    cyan('SOUNDTRACK'),
+    '  Jarad Anthony Higgins (Juice WRLD 🧃) · Forever (Left You), prod. TyMadeIt', '',
     dim('Transmission ends. No trackers were harmed in the making of this file.'), '',
   ].join('\n');
 }
