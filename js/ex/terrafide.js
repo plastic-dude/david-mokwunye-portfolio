@@ -26,7 +26,7 @@ export default function terrafide(ex, { gsap }) {
     poly.setAttribute('points', pts.map(p => p.join(',')).join(' '));
     ptsG.replaceChildren(...pts.map(([x, y]) => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 3.2); return c; }));
   };
-  const reset = () => { pts = []; draw(); walker.setAttribute('d', ''); out.id.textContent = 'TF-IDN-—'; ['area', 'v', 'forest', 'res', 'hash'].forEach(k => out[k].textContent = '—'); out.stamp.className = 'tfp-stamp'; out.stamp.innerHTML = 'NOT YET<br><small>WALKED</small>'; };
+  const reset = () => { pts = []; draw(); vreset(); walker.setAttribute('d', ''); out.id.textContent = 'TF-IDN-—'; ['area', 'v', 'forest', 'res', 'hash'].forEach(k => out[k].textContent = '—'); out.stamp.className = 'tfp-stamp'; out.stamp.innerHTML = 'NOT YET<br><small>WALKED</small>'; };
   async function issue() {
     if (pts.length < 4) { out.res.textContent = `${pts.length}/4 corners`; return; }
     const ha = area(pts) * M_PER_UNIT * M_PER_UNIT / 10000, share = overlapShare(pts);
@@ -39,11 +39,53 @@ export default function terrafide(ex, { gsap }) {
     const record = JSON.stringify({ schema: 'terrafide.passport/0.1-demo', id, polygon: pts, area_ha: +ha.toFixed(2), forest_2020_share: +share.toFixed(4), synthetic: true });
     const h = await sha256(record);
     const text = h || 'WebCrypto needs https';
+    issued = h ? { record: JSON.parse(record), hash: h } : null; tampered = false; glyph(h, null, true); vready();
     if (gsap && state.tier > 0) {
       const o = { p: 0 }; gsap.to(o, { p: 1, duration: 1, ease: 'power2.out', onUpdate: () => { const k = Math.floor(o.p * text.length); out.hash.textContent = text.slice(0, k) + Array.from({ length: Math.min(12, text.length - k) }, () => '0123456789abcdef'[Math.random() * 16 | 0]).join(''); }, onComplete: () => { out.hash.textContent = text; } });
       gsap.fromTo(out.stamp, { scale: 2.2, opacity: 0, rotate: -20 }, { scale: 1, opacity: 1, rotate: -4, duration: .5, ease: 'back.out(2.5)' });
     } else out.hash.textContent = text;
   }
+  // ---- /verify: the passport's record is re-hashed and compared with its seal ----
+  const gSvg = $('#tfp-glyph', ex), vres = $('#tfp-vres', ex), check = $('#tfp-check', ex), tamper = $('#tfp-tamper', ex);
+  let issued = null, tampered = false, gInk = null, gDiff = null, clipR = null;
+  if (gSvg) {
+    const clip = document.createElementNS(NS, 'clipPath'); clip.id = 'tfp-clip'; clipR = document.createElementNS(NS, 'rect'); clipR.setAttribute('width', 20); clipR.setAttribute('height', 20); clip.append(clipR);
+    const defs = document.createElementNS(NS, 'defs'); defs.append(clip);
+    gInk = document.createElementNS(NS, 'path'); gInk.setAttribute('fill', 'currentColor'); gInk.setAttribute('clip-path', 'url(#tfp-clip)');
+    gDiff = document.createElementNS(NS, 'path'); gDiff.setAttribute('class', 'tfp-diff');
+    gSvg.append(defs, gInk, gDiff);
+  }
+  const bits = h => Array.from(h, c => parseInt(c, 16).toString(2).padStart(4, '0')).join('');
+  const cells = b => { let d = ''; for (let i = 0; i < 256; i++) if (b[i] === '1') d += `M${2 + i % 16} ${2 + (i / 16 | 0)}h1v1h-1z`; return d; };
+  function glyph(h, prev, reveal) {
+    if (!gInk) return;
+    if (!h) { gInk.setAttribute('d', ''); gDiff.setAttribute('d', ''); return; }
+    const b = bits(h); gInk.setAttribute('d', cells(b));
+    let diff = '', flipped = 0;
+    if (prev) { const p = bits(prev); for (let i = 0; i < 256; i++) if (p[i] !== b[i]) { flipped++; diff += `M${2 + i % 16} ${2 + (i / 16 | 0)}h1v1h-1z`; } }
+    gDiff.setAttribute('d', diff);
+    if (reveal && gsap && state.tier > 0 && !state.reducedMotion) gsap.fromTo(clipR, { attr: { height: 0 } }, { attr: { height: 20 }, duration: .9, ease: 'steps(16)' });
+    else clipR.setAttribute('height', 20);
+    return flipped;
+  }
+  function vreset() { issued = null; tampered = false; glyph(null); if (check) { check.disabled = tamper.disabled = true; tamper.textContent = 'Move one corner 1 m'; vres.className = 'tfp-vres'; vres.textContent = 'Each bit of the hash is one cell of the glyph. Issue a passport, then verify it.'; } }
+  function vready() { if (!check) return; check.disabled = tamper.disabled = !issued; tamper.textContent = 'Move one corner 1 m'; vres.className = 'tfp-vres'; vres.textContent = issued ? 'Passport sealed. Anyone holding the record can re-hash it and compare.' : 'WebCrypto is unavailable on this page, so nothing can be sealed.'; }
+  const current = () => { if (!issued) return null; const r = JSON.parse(JSON.stringify(issued.record)); if (tampered) r.polygon[0][0] += 1; return r; };
+  check?.addEventListener('click', async () => {
+    const r = current(); if (!r) return;
+    const h = await sha256(JSON.stringify(r));
+    const ok = h === issued.hash;
+    vres.className = 'tfp-vres ' + (ok ? 'ok' : 'bad');
+    if (ok) { glyph(h, null, false); vres.textContent = `VERIFIED · the record re-hashes to the sealed value ${h.slice(0, 8)}…`; }
+    else { const n = glyph(h, issued.hash, false); vres.textContent = `MISMATCH · one corner moved about a metre and ${n} of 256 bits flipped (red). The seal no longer matches the record.`; }
+    if (gsap && state.tier > 0 && !state.reducedMotion) gsap.fromTo(gSvg, { scale: ok ? 1.08 : 1 }, ok ? { scale: 1, duration: .5, ease: 'back.out(3)' } : { keyframes: [{ x: -4 }, { x: 4 }, { x: -2 }, { x: 0 }], duration: .3 });
+  });
+  tamper?.addEventListener('click', () => {
+    if (!issued) return; tampered = !tampered;
+    tamper.textContent = tampered ? 'Put the corner back' : 'Move one corner 1 m';
+    vres.className = 'tfp-vres'; vres.textContent = tampered ? 'Corner 1 now sits about a metre east in the record. Verify it.' : 'Record restored. Verify it.';
+    if (!tampered) glyph(issued.hash, null, false);
+  });
   const toSvg = e => { const r = svg.getBoundingClientRect(); return [Math.round((e.clientX - r.left) / r.width * 300), Math.round((e.clientY - r.top) / r.height * 220)]; };
   svg.addEventListener('click', e => { if (busy) return; if (out.res.textContent === 'Passed' || out.res.textContent === 'Re-walk') { reset(); plotNo++; } pts.push(toSvg(e)); draw(); if (pts.length >= 4) issue(); else out.res.textContent = `${pts.length}/4 corners`; });
   $('#tf-clear', ex).addEventListener('click', reset);

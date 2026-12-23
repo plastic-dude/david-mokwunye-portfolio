@@ -1,5 +1,5 @@
 // Draw a human. The alien studies it with a few honest heuristics and files it locally.
-import { el, store, toast } from '../core.js';
+import { el, store, toast, sha256 } from '../core.js';
 
 export function analyse(strokes, w, h) {
   const pts = strokes.flat();
@@ -91,7 +91,52 @@ export default function draw(node) {
         const g = store.get('gallery', []); g.unshift({ src: t.toDataURL('image/jpeg', .6), kind: res.kind }); store.set('gallery', g.slice(0, 6)); showGallery();
       } catch { /* storage full */ }
       toast('Specimen filed. Thank you for your contribution to alien science.');
+      const btn = el('button', { class: 'tbtn hot', type: 'button', text: 'Issue my specimen certificate' });
+      btn.addEventListener('click', () => certificate(res, btn));
+      ro.append(btn);
     }
+  }
+  // a keepsake: the sketch, its verdict and a SHA-256 of its strokes, on a 1080×1350 card, saved as a PNG
+  async function certificate(res, btn) {
+    btn.disabled = true; btn.textContent = 'Printing…';
+    const n = String(store.get('specimen', 0)).padStart(4, '0');
+    const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const g = c.getContext('2d');
+    try { await Promise.all(['700 40px Unbounded', '400 20px "JetBrains Mono"', 'italic 400 40px "Instrument Serif"'].map(f => document.fonts?.load(f))); } catch { /* system faces then */ }
+    const mono = '"JetBrains Mono",ui-monospace,monospace';
+    g.fillStyle = '#05060b'; g.fillRect(0, 0, 1080, 1350);
+    for (let i = 0; i < 260; i++) { const x = (i * 7919) % 1080, y = (i * 104729) % 1350; g.fillStyle = `rgba(232,240,238,${(i % 7) / 14})`; g.fillRect(x, y, i % 3 ? 1.5 : 2.5, i % 3 ? 1.5 : 2.5); }
+    g.strokeStyle = 'rgba(143,224,214,.45)'; g.lineWidth = 2; g.strokeRect(40, 40, 1000, 1270); g.strokeRect(52, 52, 976, 1246);
+    g.fillStyle = '#c6ff3d'; g.font = `500 22px ${mono}`; g.fillText('FIELD NOTES FROM URANUS · SPECIMEN RECORD', 96, 128);
+    g.fillStyle = '#e8f0ee'; g.font = '700 64px Unbounded, system-ui, sans-serif'; g.fillText(`Specimen #${n}`, 96, 220);
+    g.fillStyle = '#8d9aa5'; g.font = 'italic 400 38px "Instrument Serif", Georgia, serif'; g.fillText('was asked what humans look like, and answered.', 96, 280);
+    // the sketch on its paper
+    g.save(); g.translate(96, 330); g.fillStyle = '#f4ecd8'; g.fillRect(0, 0, 888, 592); g.drawImage(cv, 0, 0, 888, 592); g.restore();
+    g.fillStyle = '#e8f0ee'; g.font = '700 40px Unbounded, system-ui, sans-serif';
+    const verdict = (res.lines[res.lines.length - 1] || '').replace(/^Recording as: /, '').replace(/\.$/, '');
+    g.fillText(`Recorded as: ${verdict}`, 96, 1010);
+    g.fillStyle = '#8d9aa5'; g.font = `400 22px ${mono}`;
+    g.fillText((res.lines[1] || '').slice(0, 70), 96, 1056);
+    const hash = await sha256(JSON.stringify(strokes.map(st => st.map(p => [Math.round(p[0]), Math.round(p[1])]))));
+    g.fillText(`sketch sha-256 ${hash ? hash.slice(0, 32) : 'unavailable'}`, 96, 1100);
+    const when = new Date();
+    g.fillText(`filed ${when.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })} · ${when.toLocaleTimeString('en-GB', { timeZone: 'Africa/Lagos', hour: '2-digit', minute: '2-digit' })} in Uturu`, 96, 1136);
+    // the seal: Uranus on its side
+    g.save(); g.translate(940, 1200); g.rotate(-1.71); g.scale(.8, .8);
+    g.strokeStyle = 'rgba(198,255,61,.85)'; g.lineWidth = 3; g.beginPath(); g.ellipse(0, 0, 118, 26, 0, 0, Math.PI * 2); g.stroke();
+    g.fillStyle = '#8fe0d6'; g.beginPath(); g.arc(0, 0, 62, 0, Math.PI * 2); g.fill();
+    g.fillStyle = 'rgba(5,6,11,.25)'; g.fillRect(-62, -12, 124, 10); g.fillRect(-62, 14, 124, 6);
+    g.restore();
+    g.fillStyle = '#56616c'; g.font = `400 18px ${mono}`; g.fillText('MOKDAVONY · github.com/plastic-dude · kept on your device only', 96, 1262);
+    c.toBlob(b => {
+      btn.disabled = false; btn.textContent = 'Issue it again';
+      if (!b) { toast('This browser would not print the certificate.'); return; }
+      const url = URL.createObjectURL(b);
+      const a = el('a', { class: 'tbtn', href: url, download: `specimen-${n}.png`, text: 'Save certificate (PNG)' });
+      const img = el('img', { class: 'cert-prev', src: url, alt: `Certificate for specimen ${n}, recorded as ${verdict}`, width: 216, height: 270 });
+      ro.querySelector('.cert')?.remove();
+      ro.append(el('div', { class: 'cert' }, img, a));
+      toast('Certificate printed. It never leaves your device unless you save it.');
+    }, 'image/png');
   }
   function showGallery() {
     gallery.replaceChildren(...store.get('gallery', []).map(g => el('figure', {}, el('img', { src: g.src, alt: `Earlier sketch, filed as ${g.kind}`, width: 90, height: 60 }), g.kind)));

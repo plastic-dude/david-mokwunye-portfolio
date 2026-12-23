@@ -1,5 +1,5 @@
 // The terminal. Real commands, real engines (grading, sha256), no network.
-import { $, state, secret, setLowPower, store, lagosNow, sha256, toast, root } from './core.js';
+import { $, state, secret, setLowPower, store, lagosNow, sha256, toast, root, SECRETS } from './core.js';
 import { REPOS, THEMES, LANGS } from './data.js';
 import { vessel, rush } from './aware.js';
 import { grade, CYC_BUST_CM, SIZES } from './ex/grading-engine.js';
@@ -81,7 +81,7 @@ const CMDS = {
   abduct: { d: 'you know what this does', async f() { close(); (await import('./secrets.js')).abduct(); } },
   human: { d: 'switch to human mode (not recommended)', async f() { close(); (await import('./secrets.js')).humanMode(true); } },
   rush: { d: 'one-screen summary', f() { close(); rush(true); } },
-  secrets: { d: 'secrets found', f() { const s = store.get('secrets', []); line(`${s.length}/9 found${s.length ? ': ' + s.join(', ') : ''}`); } },
+  secrets: { d: 'secrets found', f() { const s = store.get('secrets', []); line(`${s.length}/${Object.keys(SECRETS).length} found${s.length ? ': ' + s.join(', ') : ''}`); } },
   github: { d: 'open a channel', f() { print('<a href="https://github.com/plastic-dude" rel="noopener">https://github.com/plastic-dude</a>  (the only verified frequency)'); } },
   hire: { d: 'how to reach David', f() { CMDS.github.f(); } },
   history: { d: 'command history', f() { line(history.slice(-20).map((h, i) => `${String(i + 1).padStart(3)}  ${h}`).join('\n') || '(empty)'); } },

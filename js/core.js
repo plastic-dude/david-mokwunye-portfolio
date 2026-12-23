@@ -105,7 +105,7 @@ export function vibrate(p) { try { if (!state.reducedMotion) nav.vibrate?.(p); }
 // Secrets registry
 export const SECRETS = {
   terminal: 'Opened the terminal', konami: 'Got abducted', human: 'Found human mode', eye: 'Was watched',
-  uranus: 'Poked Uranus', truename: 'Learned the true name', sudo: 'Tried to become root', decode: 'Decoded the transmission', beans: 'Summoned the beans',
+  uranus: 'Poked Uranus', truename: 'Learned the true name', sudo: 'Tried to become root', decode: 'Decoded the transmission', beans: 'Summoned the beans', spell: 'Spoke a word the page knows',
 };
 export function secret(id) {
   const found = store.get('secrets', []);

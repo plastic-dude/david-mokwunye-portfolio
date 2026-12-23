@@ -261,6 +261,20 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
     </aside>
   </article>
 
+  <div class="bench" id="bench-qa">
+    <header class="ex-bar"><span class="ex-no">Bench 03</span><span class="ex-name">AutoWood · QA and the critic pass</span><span class="ex-led">real pixel checks</span></header>
+    <div class="bench-grid">
+      <div class="bench-copy">
+        <h3 class="bench-h">Twenty-four frames. Find what a human editor would catch.</h3>
+        <p>AutoWood does not trust its own renders. <code>tools/qa.sh</code> checks cut timing against the shot plan, black and frozen frames, loudness and transcription, and prints a numbered contact sheet. Then the critic pass says "you did not make this", picks the three worst moments and re-renders only those frames.</p>
+        <p class="bench-small">Below: a grey-draft contact sheet drawn in your browser, four shots planned at frames 01, 07, 13 and 19. The QA reads the actual pixels: mean brightness for black frames, frame-to-frame difference for frozen frames and for where the cuts really land. Tap a frame to sabotage it.</p>
+      </div>
+      <div class="bench-stage" data-mod="qa" aria-label="Contact sheet with QA checks">
+        <p class="bench-nojs">Contact sheet, 24 frames, 4 planned shots. QA finds one black frame, two frozen frames and one cut a frame late; the critic re-renders those frames and the second QA run passes.</p>
+      </div>
+    </div>
+  </div>
+
   <!-- OLD BRAIN + COIN KIT -->
   <article class="ex" id="ex-oldbrain" data-ex="oldbrain" aria-labelledby="ob-title">
     <header class="ex-bar"><span class="ex-no">Artefact 02</span><span class="ex-name">Old Brain · Coin Kit</span><span class="ex-led early">public repo · sealed kit</span></header>
@@ -351,6 +365,19 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
       <p class="fn-small">The viewfinder uses real lens maths (36 mm gate) on a still from his Flow Arena, so the dolly zoom is simulated.</p>
     </aside>
   </article>
+  <div class="bench wide" id="bench-bean">
+    <header class="ex-bar"><span class="ex-no">Bench 04</span><span class="ex-name">Shotcraft · the bean on set</span><span class="ex-led">lens maths · eight gestures</span></header>
+    <div class="bench-grid">
+      <div class="bench-copy">
+        <h3 class="bench-h">Call the shot size. The camera walks to its mark.</h3>
+        <p>In Shotcraft a shot size is not a zoom: it is solved to a camera distance for the lens and ratio, then the critic fails what a good operator would never ship. Characters are beans with stick arms, and eight arm gestures: wave, point, spread hands, wipe brow, tip hat, clap, hands up, shake fist.</p>
+        <p class="bench-small">16:9 on a 36 mm gate, so the vertical gate is 20.25 mm and distance = covered height × focal length ÷ 20.25. The bean stands 1.1 m to the top of its hat. The gold-dust touches are examples written for this page in Shotcraft's format: each one carries its why.</p>
+      </div>
+      <div class="bench-stage" data-mod="beanset" aria-label="Shot size solver with a bean actor">
+        <p class="bench-nojs">Medium shot on a 50 mm lens: 0.80 m of bean fills the frame height, so the camera stands 1.98 m away. On a 200 mm lens the same medium shot needs 7.90 m.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ============ TX-02 ARENA ============ -->
@@ -411,6 +438,19 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
       <p class="links"><a class="btn sm primary" href="https://flow-arena-beta.vercel.app" rel="noopener"><span>Play the real game</span></a></p>
     </aside>
   </article>
+  <div class="bench wide" id="bench-duel">
+    <header class="ex-bar"><span class="ex-no">Bench 05</span><span class="ex-name">Flow Arena · the determinism trace</span><span class="ex-led">60 fps · whole frames</span></header>
+    <div class="bench-grid">
+      <div class="bench-copy">
+        <h3 class="bench-h">Fight for ten seconds. Then watch it happen again, exactly.</h3>
+        <p>Flow Arena keeps its frame data in whole frames at 60 fps, and no refactor is allowed to change its determinism trace. This is that rule as a 2D sketch: your Water against an Earth bot, every frame stepped in integers, every input written down. Replay runs the fight again from your inputs alone and must land on the same seal. Shift one input by a single frame and it cannot.</p>
+        <p class="bench-small">A miniature written for this page, not the game's code. Water's wave leaves a puddle that slows Earth; dash is invulnerable on frames 2 to 7. The strip under the arena is frame data as it happens: yellow startup, red active, blue recovery, purple hit-stun.</p>
+      </div>
+      <div class="bench-stage" data-mod="duel" aria-label="Playable duel with a determinism trace">
+        <p class="bench-nojs">With JavaScript on, this is a ten-second playable duel. Its inputs are logged frame by frame, a replay from that log reproduces the same 600-frame trace and SHA-256 seal, and delaying one input by one frame makes the trace diverge.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ============ TX-03 EXACT ============ -->
@@ -461,6 +501,20 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
     </aside>
   </article>
 
+  <div class="bench" id="bench-swatch">
+    <header class="ex-bar"><span class="ex-no">Bench 06</span><span class="ex-name">Stitch &amp; Scale · the swatch re-knits</span><span class="ex-led">same rule as the grader</span></header>
+    <div class="bench-grid">
+      <div class="bench-copy">
+        <h3 class="bench-h">Pick a size. Watch the front panel knit itself.</h3>
+        <p>The grader above turns one sample into nine sizes. Here each size is knitted, stitch by stitch, at the gauge you typed above: the panel's width is the graded stitch count, rounded to your repeat, so a 2XL really is wider by the stitches the rule adds.</p>
+        <p class="bench-small">Change the gauge, sample size or repeat in the grader and the swatch follows. Rows use a typical 7:5 row-to-stitch ratio; the panel shows 40 cm of its height.</p>
+      </div>
+      <div class="bench-stage" data-mod="swatch" aria-label="Knitted front panel for the chosen size">
+        <p class="bench-nojs">At 20 sts per 10 cm, a 102 cm medium sweater's flat front is 104 stitches, the 2XL front 132 and the XS 80, each rounded to a 4-stitch repeat.</p>
+      </div>
+    </div>
+  </div>
+
   <!-- TERRAFIDE -->
   <article class="ex" id="ex-terrafide" data-ex="terrafide" aria-labelledby="tf-title">
     <header class="ex-bar"><span class="ex-no">Artefact 06</span><span class="ex-name">Terrafide</span><span class="ex-led early">building · sealed source</span></header>
@@ -501,6 +555,14 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
             <div><dt>Result</dt><dd id="tfp-res">—</dd></div>
           </dl>
           <p class="tfp-hash"><span>SHA-256</span><code id="tfp-hash">—</code></p>
+          <div class="tfp-verify">
+            <svg id="tfp-glyph" class="tfp-glyph" viewBox="0 0 20 20" role="img" aria-label="The passport hash drawn as a 16 by 16 glyph, one cell per bit. Not a scannable code."><rect x=".5" y=".5" width="19" height="19" fill="none" stroke="currentColor" stroke-width=".4"/></svg>
+            <div class="tfp-vtext">
+              <p class="tf-k">PUBLIC VERIFICATION · /verify</p>
+              <p id="tfp-vres" class="tfp-vres" aria-live="polite">Each bit of the hash is one cell of the glyph. Issue a passport, then verify it.</p>
+              <div class="tf-actions"><button type="button" class="tf-btn dark" id="tfp-check" disabled>Verify passport</button><button type="button" class="tf-btn" id="tfp-tamper" disabled>Move one corner 1 m</button></div>
+            </div>
+          </div>
         </div>
         <div class="tf-shots">
           <figure><img src="media/tf-home.webp" srcset="media/tf-home-s.webp 560w, media/tf-home.webp 1100w" sizes="(max-width:700px) 90vw, 560px" alt="Terrafide home page: Every bag traceable to a walked farm" width="1100" height="764" loading="lazy" decoding="async"><figcaption>Real home page (screenshot from the repo)</figcaption></figure>
@@ -579,6 +641,20 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
       <p class="links"><a class="btn sm" href="https://goliath-chi.vercel.app" rel="noopener"><span>Knock on the door (owner only)</span></a></p>
     </aside>
   </article>
+
+  <div class="bench wide" id="bench-brain">
+    <header class="ex-bar"><span class="ex-no">Bench 07</span><span class="ex-name">GOLIATH · the brain</span><span class="ex-led">seven chunks · sleep at 03:00</span></header>
+    <div class="bench-grid">
+      <div class="bench-copy">
+        <h3 class="bench-h">Give it a day. Let it sleep. See what it keeps.</h3>
+        <p>Goliath's memory is modelled loosely on a human one. Working memory holds at most seven chunks, ranked by weight × recency. A nightly "sleep" at 03:00 Lagos consolidates the day into long-term memory: episodic, semantic, procedural. Nothing is deleted: unused memories fade out of automatic recall below a salience of 0.22 but stay searchable, and recalling one strengthens it at most once every six hours.</p>
+        <p class="bench-small">A toy model of those rules with synthetic entries. The thresholds are the README's; the shape of the fading curve is mine.</p>
+      </div>
+      <div class="bench-stage" data-mod="brain" aria-label="Working memory and long-term memory model">
+        <p class="bench-nojs">Working memory: seven chunks at most. Sleep at 03:00 moves the day into long-term memory. Below salience 0.22 a memory leaves automatic recall but can still be searched.</p>
+      </div>
+    </div>
+  </div>
 
   <!-- CAMPUS MARKET -->
   <article class="ex" id="ex-campus" data-ex="campus" aria-labelledby="cm-title">
@@ -866,7 +942,7 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
 
 <footer class="foot">
   <p>© David Mokwunye · Hand-built: no framework, no tracking, no third-party requests. Screens are captured from his live products and repositories, December 2026.</p>
-  <p class="secrets-line">Secrets found: <span id="secret-count">0</span>/<span class="secret-total">9</span> · <button type="button" class="linkish" id="print-btn">Print the dossier</button></p>
+  <p class="secrets-line">Secrets found: <span id="secret-count">0</span>/<span class="secret-total">10</span> · <button type="button" class="linkish" id="print-btn">Print the dossier</button></p>
 </footer>
 
 <!-- overlays -->

@@ -115,12 +115,14 @@ export default function goliath(ex, { gsap }) {
   function unlock(fast) {
     if (unlocked) return; unlocked = true;
     if (!gsap || state.tier === 0) { lock.style.display = 'none'; return; }
-    const tl = gsap.timeline();
+    const tl = gsap.timeline(), lean = state.tier <= 1;
     tl.to(eyes, { scaleY: .08, duration: .12, ease: 'power2.in' })
       .to(lock, { yPercent: -100, duration: fast ? .5 : .9, ease: 'expo.inOut' }, '+=.05')
       .from($$('.gl-top, .gl-date, .gl-head, .gl-sub', ex), { y: 18, opacity: 0, stagger: .07, duration: .8 }, '-=.35')
-      .from(D.ticks.children, { opacity: 0, stagger: { each: .006, from: 'start' }, duration: .2, ease: 'none' }, '-=.5')
-      .from(D.arcs, { opacity: 0, scale: .8, transformOrigin: '0 0', stagger: .08, duration: .7, ease: 'back.out(1.7)' }, '-=.9')
+      // lean phones fade the dial's 104 ticks as one group and skip the arcs' SVG scale (each scaled
+      // SVG element costs a bounding-box measure); the needle still sweeps in
+      .from(lean ? D.ticks : D.ticks.children, lean ? { opacity: 0, duration: .5, ease: 'none' } : { opacity: 0, stagger: { each: .006, from: 'start' }, duration: .2, ease: 'none' }, '-=.5')
+      .from(D.arcs, lean ? { opacity: 0, stagger: .08, duration: .5 } : { opacity: 0, scale: .8, transformOrigin: '0 0', stagger: .08, duration: .7, ease: 'back.out(1.7)' }, '-=.9')
       .from(D.needle, { rotate: -200, transformOrigin: '0 0', opacity: 0, duration: 1.2, ease: 'expo.out' }, '-=.6')
       .from(D.center, { opacity: 0, y: 8, duration: .6 }, '-=.8')
       .from($$('.gl-capture, .gl-reads > div', ex), { y: 20, opacity: 0, stagger: .06, duration: .6 }, '-=.6');

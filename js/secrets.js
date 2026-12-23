@@ -4,6 +4,7 @@
 // 3 human     – type "human" anywhere                          8 decode   – click the binary transmission (or `decode`)
 // 4 eye       – stay idle for 40 seconds                       9 beans    – type "beans" anywhere
 // 5 uranus    – click Uranus seven times
+// 10 spell    – type jollof, uturu, action or cut anywhere (spells.js); ? opens the keyboard sheet, g+letter jumps
 // Also: #mothership (blueprint mode), "god", the console API window.mokdavony, the 404 page.
 import { $, $$, state, secret, toast, vibrate, root, el } from './core.js';
 
@@ -15,7 +16,8 @@ export function initSecrets(c) {
   ctx = c;
   // typed words + konami
   const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
-  let seq = [], typed = '';
+  let seq = [], typed = '', gWait = 0;
+  const SPELLS = ['jollof', 'uturu', 'action', 'cut'];
   addEventListener('keydown', e => {
     const t = e.target;
     const typing = t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement || t instanceof HTMLSelectElement || t?.isContentEditable;
@@ -23,11 +25,16 @@ export function initSecrets(c) {
     if (e.key === 'Escape' && !$('#human-mode').hidden) { humanMode(false); return; }
     seq.push(e.key.length === 1 ? e.key.toLowerCase() : e.key); seq = seq.slice(-10);
     if (KONAMI.every((k, i) => seq[i] === k)) { seq = []; abduct(); }
-    if (typing || e.key.length !== 1) return;
+    if (typing || e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey) return;
+    // ? opens the keyboard sheet; g then a letter jumps to a chapter
+    if (e.key === '?') { e.preventDefault(); import('./spells.js').then(m => m.keys()); return; }
+    if (gWait && performance.now() - gWait < 1200) { gWait = 0; const k = e.key.toLowerCase(); import('./spells.js').then(m => m.jump(k)); }
+    else if (e.key === 'g') gWait = performance.now();
     typed = (typed + e.key.toLowerCase()).slice(-12);
     if (typed.endsWith('human')) { typed = ''; humanMode(true); }
     else if (typed.endsWith('beans')) { typed = ''; beanParade(); }
     else if (typed.endsWith('god')) { typed = ''; toast('GOD-LEVEL: verified claims only, zero hallucinations, build must pass. (His own quality policy.)', 4500); }
+    else { const w = SPELLS.find(x => typed.endsWith(x)); if (w) { typed = ''; import('./spells.js').then(m => m.cast(w)); } }
   });
 
   // swipe konami for phones

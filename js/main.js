@@ -52,9 +52,9 @@ $('#lp-toggle')?.addEventListener('click', () => {
 
 // Artefacts wake as they approach: fonts first (class), then their module.
 const modules = { autowood: 'autowood', oldbrain: 'oldbrain', shotcraft: 'shotcraft', flow: 'flow', stitch: 'stitch', terrafide: 'terrafide', goliath: 'goliath', campus: 'campus', ocha: 'ocha', festive: 'festive', archive: 'archive' };
-const toys = { hive: 'hive', galaxy: 'galaxy', draw: 'draw', chain: 'chain', chunks: 'chunks', mission: 'mission', observe: 'observe' };
+const toys = { hive: 'hive', galaxy: 'galaxy', draw: 'draw', chain: 'chain', chunks: 'chunks', mission: 'mission', observe: 'observe', qa: 'qa', beanset: 'beanset', duel: 'duel', swatch: 'swatch', brain: 'brain' };
 const loaded = new WeakSet();
-const LATE = new Set(['chain', 'chunks', 'mission', 'observe']);
+const LATE = new Set(['chain', 'chunks', 'mission', 'observe', 'qa', 'beanset', 'duel', 'swatch', 'brain']);
 const quietScroll = ms => new Promise(res => { const chk = () => (performance.now() - lastScroll > ms ? res() : setTimeout(chk, 250)); chk(); });
 async function load(node, file) {
   if (loaded.has(node)) return; loaded.add(node);
@@ -84,14 +84,14 @@ function softRefresh() {
   refreshT = setTimeout(function go() {
     if (performance.now() - lastScroll < 400) { refreshT = setTimeout(go, 300); return; }
     window.ScrollTrigger?.refresh();
-  }, 350);
+  }, 700); // long enough that an artefact and the bench beside it, waking together, share one refresh
 }
 // Lean: off-screen artefacts skip layout and paint entirely (content-visibility). Each one keeps
 // its measured height as a placeholder, so the scrollbar does not jump. Reads first, then writes.
 function containArtefacts() {
   if (state.tier !== 1 || !CSS.supports?.('content-visibility', 'auto')) return;
   idle().then(() => {
-    const els = $$('.ex, .hive-stage, .galaxy-stage, .draw-stage, .also');
+    const els = $$('.ex, .bench, .hive-stage, .galaxy-stage, .draw-stage, .also');
     const hs = els.map(e => e.offsetHeight);
     els.forEach((e, i) => { if (hs[i] > 200) { e.style.containIntrinsicSize = `auto ${hs[i]}px`; e.classList.add('cv'); } });
   });

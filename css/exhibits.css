@@ -514,3 +514,13 @@
 
 .fa-credits{position:absolute;left:2.4%;bottom:3%;max-width:44%;margin:0;font:clamp(6px,.75vw,9.5px)/1.45 system-ui,sans-serif;color:rgba(255,240,235,.8)}
 @media (max-width:700px){.fa-credits{display:none}}
+
+/* terrafide /verify (v2.3) */
+.tfp-verify{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px dashed var(--tf-line)}
+.tfp-glyph{width:96px;height:96px;color:var(--tf-green);background:#fff;display:block}
+.tfp-glyph .tfp-diff{fill:var(--tf-red)}
+.tfp-vres{margin:4px 0 10px;font:12px/1.5 'JetBrains Mono',monospace;color:var(--tf-soft);min-height:3em}
+.tfp-vres.ok{color:var(--tf-green)}.tfp-vres.bad{color:var(--tf-red)}
+.tfp-verify .tf-actions{display:flex;flex-wrap:wrap;gap:8px}
+.tf-btn:disabled{opacity:.45}
+@media (max-width:420px){.tfp-verify{grid-template-columns:1fr}.tfp-glyph{width:120px;height:120px}}
