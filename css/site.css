@@ -250,7 +250,7 @@ main{position:relative;z-index:2;overflow-x:clip}
 .linkish{background:none;border:0;padding:6px 0;color:var(--cyan);text-decoration:underline;font:inherit}
 
 /* ---------- overlays ---------- */
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:150;transform:translate(-50%,140%);max-width:min(92vw,520px);padding:12px 18px;border-radius:14px;background:rgba(10,14,22,.96);border:1px solid var(--line2);font:13px/1.45 var(--mono);color:var(--ink);transition:transform .5s var(--ease),visibility 0s .5s;pointer-events:none;visibility:hidden}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:150;transform:translate(-50%,140%);width:max-content;max-width:min(92vw,520px);padding:12px 18px;border-radius:14px;background:rgba(10,14,22,.96);border:1px solid var(--line2);font:13px/1.45 var(--mono);color:var(--ink);transition:transform .5s var(--ease),visibility 0s .5s;pointer-events:none;visibility:hidden}
 .toast.show{transform:translate(-50%,0);visibility:visible;transition:transform .5s var(--ease),visibility 0s}
 .cursor{position:fixed;left:0;top:0;z-index:140;pointer-events:none;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:1px solid rgba(198,255,61,.7);opacity:0;transition:opacity .3s,width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .3s,border-color .3s;mix-blend-mode:difference}
 .cursor i{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:var(--lime)}
@@ -643,7 +643,7 @@ p.bench-nojs{padding-left:0}
 .sk-mult.crashed{color:#e50539}
 .sk-sub{font:700 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#9ea0a3}
 .sk-mine{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 0;font:12px var(--mono);color:var(--dim)}
-.sk-seed{flex:1;min-width:12em;min-height:40px;background:#070a12;color:var(--ink);border:1px solid var(--line2);border-radius:8px;padding:6px 10px;font:12.5px var(--mono)}
+.sk-seed{flex:1;min-width:15em;min-height:40px;background:#070a12;color:var(--ink);border:1px solid var(--line2);border-radius:8px;padding:6px 10px;font:12.5px var(--mono)}
 .sk-ledger{display:grid;gap:4px;margin:10px 0 0;font:11.5px/1.45 var(--mono)}
 .sk-ledger div{display:grid;grid-template-columns:minmax(9em,.42fr) minmax(0,1fr);gap:10px;padding:6px 10px;border-radius:8px;background:#070a12}
 .sk-ledger dt{color:var(--faint)}.sk-ledger dd{margin:0;color:var(--dim);overflow-wrap:anywhere}
@@ -698,8 +698,10 @@ p.bench-nojs{padding-left:0}
 .hold-ring.go{opacity:1;animation:holdp 3s linear forwards}
 @property --p{syntax:'<percentage>';inherits:false;initial-value:0%}
 @keyframes holdp{from{--p:0%}to{--p:100%}}
-.nle{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:185;width:min(96vw,980px);max-height:min(70vh,560px);display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:14px;background:rgba(8,10,16,.97);border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.6);font:11px var(--mono);color:var(--dim)}
+.nle{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:185;width:min(96vw,980px);max-height:min(70vh,560px);display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:14px;background:#080a10;border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.6);font:11px var(--mono);color:var(--dim)}
 .nle-head{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--lime);letter-spacing:.08em}
+.nle-head .tbtn{flex:none;white-space:nowrap}
+@media (max-width:560px){.nle-ruler span:nth-child(even){visibility:hidden}}
 .nle-ruler{display:flex;justify-content:space-between;margin-left:9.5em;color:var(--faint);border-bottom:1px solid var(--line);padding-bottom:4px}
 .nle-tracks{--ph:0;position:relative;list-style:none;margin:0;padding:0;overflow:auto;min-height:60px;flex:1}
 .nle-tracks::after{content:"";position:absolute;top:0;bottom:0;left:calc(9.5em + (100% - 9.5em) * var(--ph));width:2px;background:var(--red);pointer-events:none}
