@@ -12,7 +12,7 @@ const QUAD_V = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
 const BLIT_F = `precision mediump float;uniform sampler2D tex;uniform vec2 R;void main(){gl_FragColor=texture2D(tex,gl_FragCoord.xy/R);}`;
 const SKY_F = `
 precision mediump float;
-uniform vec2 R; uniform float T; uniform vec2 M; uniform float S; uniform float Q; uniform float SEED; uniform float G; uniform float IN; uniform float V;
+uniform vec2 R; uniform float T; uniform vec2 M; uniform float S; uniform float Q; uniform float SEED; uniform float G; uniform float IN; uniform float V; uniform float W;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21)+SEED);p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float stars(vec2 uv,float sc,float th){vec2 g=uv*sc;vec2 id=floor(g);vec2 f=fract(g)-.5;float r=h(id);if(r<th)return 0.;
@@ -24,9 +24,11 @@ void main(){
   if(Q>.5){float nb=n(uv*1.6+vec2(T*.01,S*.2)+par)*.6+n(uv*3.5-vec2(0.,S*.35))*.4;
     col+=vec3(.04,.11,.13)*smoothstep(.45,1.,nb)+vec3(.07,.03,.09)*smoothstep(.55,1.,n(uv*2.2+9.))*.8;}
   float sv=S*.6;
-  col+=vec3(.75,.85,1.)*stars(uv+par*.5+vec2(0.,sv*.05),60.,.93);
-  col+=vec3(1.)*stars(uv+par+vec2(0.,sv*.12),28.,.95);
-  col+=vec3(.8,1.,.95)*stars(uv+par*2.+vec2(0.,sv*.25),12.,.975)*1.2;
+  vec2 su=uv;
+  if(W>.001){su=uv*(1.+W*.9*length(uv))+W*.05*vec2(sin(uv.y*23.+T*3.),cos(uv.x*19.-T*3.));}
+  col+=vec3(.75,.85,1.)*stars(su+par*.5+vec2(0.,sv*.05),60.,.93);
+  col+=vec3(1.)*stars(su*(1.+W*.25)+par+vec2(0.,sv*.12),28.,.95);
+  col+=vec3(.8,1.,.95)*stars(su*(1.+W*.6)+par*2.+vec2(0.,sv*.25),12.,.975)*1.2;
   float asp=R.x/R.y;
   vec2 c=asp>1.1?vec2(asp*.5-.42,.16):vec2(.14,.24);
   c.y+=S*.42; c+=M*.012;
@@ -133,7 +135,7 @@ export function initVoid() {
   const quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const SU = n => gl.getUniformLocation(sky, n);
-  const sk = { R: SU('R'), T: SU('T'), M: SU('M'), S: SU('S'), Q: SU('Q'), SEED: SU('SEED'), G: SU('G'), IN: SU('IN'), V: SU('V'), p: gl.getAttribLocation(sky, 'p') };
+  const sk = { R: SU('R'), T: SU('T'), M: SU('M'), S: SU('S'), Q: SU('Q'), SEED: SU('SEED'), G: SU('G'), IN: SU('IN'), V: SU('V'), W: SU('W'), p: gl.getAttribLocation(sky, 'p') };
   gl.useProgram(sky); gl.uniform1f(sk.SEED, (store.get('specimen', 1) % 997) / 997);
 
   // swarm buffers (a 1-particle stub on lean so every code path stays valid)
@@ -151,7 +153,7 @@ export function initVoid() {
 
   // live parameters (GSAP tweens these objects directly)
   const P = { mix: 1, chaos: 0, alpha: 0, spread: 1, offX: 0, offY: 0, size: cfg.size };
-  const S = { intro: 1, glitch: 0, vel: 0, scroll: 0 };
+  const S = { intro: 1, glitch: 0, vel: 0, scroll: 0, warp: 0 };
   // tether: a shape can ride the page (a chapter word sits in the gap above its chapter and scrolls with it).
   // The offset at morph time is baked into the target; P.offY then carries only the change since then.
   let tether = null, tetherBase = 0;
@@ -350,20 +352,20 @@ export function initVoid() {
     raf = 0;
     if (!running || document.hidden) return;
     // lean: 30 fps while the page moves (scroll, intro, glitch); a slow ~12 fps twinkle at rest
-    const moving = !cfg.rest || now - scrollState.at < 400 || S.intro < 1 || S.glitch > .01;
+    const moving = !cfg.rest || now - scrollState.at < 400 || S.intro < 1 || S.glitch > .01 || S.warp > .01 || Math.abs(tmx - mx) + Math.abs(tmy - my) > .02;
     const cap = moving ? cfg.cap : cfg.rest;
     if (cap && now - last < cap) { raf = requestAnimationFrame(frame); return; }
     last = now;
     const t = (now - t0) / 1000;
     mx += (tmx - mx) * .05; my += (tmy - my) * .05;
-    S.glitch *= .93;
+    S.glitch *= .93; S.warp = S.warp > .002 ? S.warp * .94 : 0;
     // sky
     gl.disable(gl.BLEND);
     gl.useProgram(sky);
     gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.enableVertexAttribArray(sk.p); gl.vertexAttribPointer(sk.p, 2, gl.FLOAT, false, 0, 0);
     if (fbo) { gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, fw, fh); }
     gl.uniform2f(sk.R, fbo ? fw : w, fbo ? fh : h); gl.uniform1f(sk.T, t); gl.uniform2f(sk.M, mx, my); S.scroll = Math.min(2, window.scrollY / vh); gl.uniform1f(sk.S, S.scroll);
-    gl.uniform1f(sk.Q, state.tier >= 2 ? 1 : 0); gl.uniform1f(sk.G, S.glitch > .01 ? S.glitch : 0); gl.uniform1f(sk.IN, S.intro); S.vel *= .92; gl.uniform1f(sk.V, state.tier >= 2 ? Math.min(S.vel, .8) : 0);
+    gl.uniform1f(sk.Q, state.tier >= 2 ? 1 : 0); gl.uniform1f(sk.G, S.glitch > .01 ? S.glitch : 0); gl.uniform1f(sk.IN, S.intro); gl.uniform1f(sk.W, S.warp); S.vel *= .92; gl.uniform1f(sk.V, state.tier >= 2 ? Math.min(S.vel, .8) : 0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.disableVertexAttribArray(sk.p);
     if (fbo) {
@@ -413,6 +415,9 @@ export function initVoid() {
     // CSS px -> world units (y up, centre 0); the canvas is fixed at the top of the viewport
     worldY(vy) { return 1 - 2 * vy / cssH; }, worldLen(px) { return 2 * px / cssH; }, get aspect() { return aspect; },
     glitch(v = 1) { S.glitch = v; },
+    // a phone tilt aims the sky the way a mouse does, with more reach; a shake scatters the stars
+    aim(x, y) { tmx = Math.max(-2.5, Math.min(2.5, x)); tmy = Math.max(-2.5, Math.min(2.5, y)); kick(); },
+    scatter(v = 1) { S.warp = Math.min(1.2, S.warp + v); S.glitch = Math.max(S.glitch, v * .25); kick(); },
     get current() { return curName; },
     place(name, o = {}) { if (!swarmOn) return; const s = shape(name); if (s) { A.set(s); B.set(s); curName = name; P.mix = 1; P.size = sizeFor(s); P.offX = P.offY = 0; tether = o.tether || null; tetherBase = tether ? tether() : 0; if (tetherBase) for (let i = 0; i < N; i++) { A[i * 3 + 1] += tetherBase; B[i * 3 + 1] += tetherBase; } upload(); } },
   };

@@ -64,6 +64,7 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
   </nav>
   <div class="bar-actions">
     <button class="icon-btn" id="lp-toggle" type="button" aria-pressed="false" title="Low-power mode"><span aria-hidden="true">◐</span><span class="sr">Low-power mode</span></button>
+    <button class="icon-btn" id="dc-toggle" type="button" aria-pressed="false" title="Director's commentary: how each effect was built"><span aria-hidden="true">✎</span><span class="sr">Director's commentary</span></button>
     <button class="icon-btn" id="term-open" type="button" title="Open terminal (backtick key)"><span aria-hidden="true">&gt;_</span><span class="sr">Open terminal</span></button>
   </div>
 </header>
@@ -304,6 +305,21 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
       <p class="links"><a class="btn sm primary" href="https://github.com/plastic-dude/old-brain" rel="noopener"><span>Old Brain on GitHub</span></a></p>
     </aside>
   </article>
+
+
+  <div class="bench" id="bench-chunks">
+    <header class="ex-bar"><span class="ex-no">Bench 02</span><span class="ex-name">Coin Kit · render in chunks</span><span class="ex-led">seeded · hashed</span></header>
+    <div class="bench-grid">
+      <div class="bench-copy">
+        <h3 class="bench-h">Two machines. One frame. Identical pixels.</h3>
+        <p>Coin Kit renders its films in chunks on CI runners and writes a frame hash for every chunk. That only works if every "random" thing (grain, sway, dust) comes from a seed: then any runner draws the same pixels, and the chunks stitch without a seam.</p>
+        <p class="bench-small">Below: one frame cut into six chunks, each drawn twice and hashed in your browser. Turn the seed off and watch the hashes disagree.</p>
+      </div>
+      <div class="bench-stage" data-mod="chunks" aria-label="Chunked render with hash check">
+        <p class="bench-nojs ck-static">Seeded: 6 of 6 chunk hashes match on both runners. Unseeded: they do not, and the film would flicker at every seam.</p>
+      </div>
+    </div>
+  </div>
 
   <!-- SHOTCRAFT -->
   <article class="ex" id="ex-shotcraft" data-ex="shotcraft" aria-labelledby="sc-title">
@@ -715,6 +731,19 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
       <li class="also-card text"><h4>ScopeSnap</h4><p>GHG Protocol-aligned supplier emissions reports for SB 253 and CSRD requests.</p><span class="pill">private</span></li>
     </ul>
   </div>
+  <div class="bench" id="bench-chain">
+    <header class="ex-bar"><span class="ex-no">Bench 01</span><span class="ex-name">Dealer-seal · the audit chain</span><span class="ex-led">real SHA-256</span></header>
+    <div class="bench-grid">
+      <div class="bench-copy">
+        <h3 class="bench-h">Forge one line. Watch the chain snap.</h3>
+        <p>Dealer-seal never edits its audit trail: it appends. Each event is sealed with SHA-256 of the previous seal plus the event, so changing any old line changes its seal and every seal after it. Its public <code>/verify</code> page walks the chain and reports the first forgery.</p>
+        <p class="bench-small">Below: six events of a synthetic agreement, hashed in your browser with WebCrypto. Edit one, then run the verifier.</p>
+      </div>
+      <div class="bench-stage" data-mod="chain" aria-label="Working audit chain">
+        <ol class="bench-nojs ch-static"><li>created · Draft seal created</li><li>sent · Signing links sent</li><li>viewed · Party B opened the terms</li><li>consented · e-sign consent</li><li>signed · names typed</li><li>sealed · terms locked, write-once</li></ol>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ============ TX-05 HIVE ============ -->
@@ -743,6 +772,17 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
     <p class="lede">Sized by real code volume, coloured by obsession. Sealed stars are private; bright ones open.</p>
   </header>
   <div class="galaxy-stage" data-mod="galaxy" id="galaxy-stage" aria-label="Interactive map of repositories"></div>
+
+  <div class="mission" id="mission">
+    <div class="mission-head">
+      <h3 class="bench-h">Mission log, month by month.</h3>
+      <p class="bench-small">50 repositories from the galaxy, by the day each was opened, and every byte of code they hold, by language. Read from the GitHub API on 22 December 2026 and baked into this page, so nothing is fetched while you read. Private ones are counted, never linked.</p>
+    </div>
+    <div class="mission-stage" data-mod="mission" aria-label="Repositories opened per month and the language spectrum">
+      <ol class="bench-nojs ms-static"><li><b>July 2026</b> · 21 repositories, 4 public</li><li><b>August 2026</b> · 4 repositories, 2 public</li><li><b>September 2026</b> · 1 repositories, 0 public</li><li><b>October 2026</b> · 4 repositories, 0 public</li><li><b>November 2026</b> · 14 repositories, 2 public</li><li><b>December 2026</b> · 6 repositories, 2 public</li></ol>
+      <p class="bench-nojs">Language spectrum:</p><ul class="bench-nojs ms-static"><li>TypeScript 61.2%</li><li>JavaScript 23.9%</li><li>Python 7.4%</li><li>CSS 3.5%</li><li>HTML 2.2%</li><li>Astro 0.9%</li><li>everything else 0.8%</li></ul>
+    </div>
+  </div>
 </section>
 
 <!-- ============ TX-07 LAW ============ -->
@@ -777,6 +817,49 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
   <p class="lede">The only verified frequency is GitHub. Transmissions are read in Uturu.</p>
   <p><a class="btn primary big magnet" href="https://github.com/plastic-dude" rel="noopener"><span>github.com/plastic-dude</span></a></p>
   <p class="transmission" id="transmission" title="An encoded transmission">01001001 00100000 01110011 01110100 01101001 01101100 01101100 …</p>
+</section>
+
+<!-- ============ TX-10 OBSERVATION + CREDITS ============ -->
+<section class="chapter credits" id="credits" data-word="END" data-tx="TX-10" aria-labelledby="obs-title">
+  <div class="obs" id="obs">
+    <p class="ch-no"><span>TX-10</span><i></i><span>Field log</span></p>
+    <h2 id="obs-title" class="obs-h">While you read me, I took notes on you.</h2>
+    <p class="bench-small">Kept in this tab's memory only. Nothing is sent and nothing is saved: close the tab and the log is gone.</p>
+    <div class="obs-log" data-mod="observe" role="log" aria-live="off" aria-label="Live observation log of this visit">
+      <p class="bench-nojs">With JavaScript off I cannot see you at all. Respect.</p>
+    </div>
+  </div>
+
+  <div class="roll" id="roll" aria-labelledby="roll-title">
+    <div class="roll-win">
+      <div class="roll-list">
+        <h2 id="roll-title" class="roll-title">Field notes from Uranus</h2>
+        <dl>
+          <div><dt>Written, designed and compiled by</dt><dd>David Mokwunye<small>known on Uranus as MOKDAVONY</small></dd></div>
+          <div><dt>Filmed on location</dt><dd>Abia State University, Uturu</dd></div>
+          <div><dt>Starring</dt><dd>AutoWood Studio · Old Brain · Coin Kit · Shotcraft · Flow Arena · Stitch &amp; Scale · Terrafide · GOLIATH · Campus Market · Ocha · Festive Greetings · The Archive · Dealer-seal</dd></div>
+          <div><dt>Supporting cast</dt><dd>The hive: Claude, Kimi, Replit and Manus sessions, working under EMLUX law</dd></div>
+          <div><dt>Sky</dt><dd>One fragment shader, raw WebGL</dd></div>
+          <div><dt>Motion</dt><dd>GSAP, served from this repository</dd></div>
+          <div><dt>Typefaces</dt><dd>Unbounded · Instrument Sans · JetBrains Mono, and one face per artefact</dd></div>
+          <div><dt>Repository data</dt><dd>The GitHub API, read once on 22 December 2026</dd></div>
+          <div><dt>Frameworks</dt><dd>None</dd></div>
+          <div><dt>Trackers</dt><dd>None</dd></div>
+          <div><dt>Third-party requests</dt><dd>Zero</dd></div>
+          <div><dt>Shot on</dt><dd>Whatever you are holding</dd></div>
+          <div><dt>Humans harmed</dt><dd>None. One was observed: you.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="roll-ui"><button type="button" class="tbtn" id="roll-btn" hidden>Pause the credits</button></div>
+  </div>
+
+  <div class="ends" id="ends">
+    <p class="ends-k">Uranus ▸ Earth · signal closing</p>
+    <p class="ends-h">Transmission ends.</p>
+    <p class="ends-sub">Replies are read in Uturu, on one frequency: <a href="https://github.com/plastic-dude" rel="noopener">github.com/plastic-dude</a></p>
+    <p class="ends-cta"><a class="btn sm" href="#top"><span>Rewind to the first frame</span></a></p>
+  </div>
 </section>
 
 </main>

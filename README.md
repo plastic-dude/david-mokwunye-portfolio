@@ -22,6 +22,13 @@ Live: https://plastic-dude.github.io/david-mokwunye-portfolio/
 
 Videos play only while at least half of them is on screen. Scroll work goes through one rAF-throttled handler (`onScroll` in `js/core.js`).
 
+## The v2.2 wave
+
+- **Benches**: working miniatures of a product's core rule. `js/ex/chain.js` (Dealer-seal's hash-chained audit trail, real WebCrypto SHA-256) and `js/ex/chunks.js` (Coin Kit's seeded chunk render, each chunk hashed twice).
+- **Mission log** (`js/ex/mission.js`): repositories per month plus a language spectrum. The data in `js/wave-data.js` was read from the GitHub API on 22 December 2026 and baked in, so nothing is fetched at runtime. Private repos are counted, never linked.
+- **Extras** (`js/extras.js`, loaded on an idle moment after the opening): a bean that walks the scroll rail and sleeps when you stop, phone tilt to steer the sky and shake to scatter the stars (behind the iOS permission prompt, with a CSS fallback without WebGL), the director's commentary toggle (✎ in the bar), and the credits roll with its "Transmission ends" card.
+- **Field log** (`js/fieldlog.js`, `js/ex/observe.js`): a live log of the visit, built only from events the tab already receives. It lives in memory and is never stored or sent.
+
 ## Editing content
 
 Project facts live in `index.html` (artefact text) and `js/data.js` (repo galaxy, terminal). Everything on the site comes from the READMEs of David's repos; private repos are described but never linked.

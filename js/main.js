@@ -16,6 +16,15 @@ const lpManual = store.get('lpManual', null);
 if (lpManual === true) setLowPower(true, 'manual');
 initAware();
 
+// a press on the commentary toggle before the extras arrive is kept, and fetches them at once
+let extrasP = null, loadExtras = () => {};
+$('#dc-toggle')?.addEventListener('click', e => {
+  if (window.__dcReady) return;
+  const next = !store.get('dc', false); store.set('dc', next); e.currentTarget.setAttribute('aria-pressed', String(next));
+  if (next) toast('Director\'s commentary is on its way.');
+  loadExtras();
+});
+
 const gsapReady = () => new Promise(res => { if (window.gsap) return res(); addEventListener('DOMContentLoaded', () => res(), { once: true }); });
 
 (async () => {
@@ -28,6 +37,11 @@ const gsapReady = () => new Promise(res => { if (window.gsap) return res(); addE
   wake();
   initSecrets({ openTerminal, sky: { glitch: v => V.glitch(v) } });
   emit('booted');
+  // the next wave (bean, tilt, commentary, credits, field log) is not needed to read the page: it
+  // arrives on a quiet moment after the opening, as its own module
+  // On lean phones it also waits for the reader to pause scrolling, so it never lands on a fling.
+  loadExtras = () => extrasP || (extrasP = import('./extras.js').then(m => m.default({ V, openTerminal })).catch(err => console.error('extras failed', err)));
+  setTimeout(() => (state.tier > 1 ? Promise.resolve() : quietScroll(1200)).then(idle).then(loadExtras), state.tier <= 1 ? 3500 : 1800);
 })();
 
 $('#lp-toggle')?.addEventListener('click', () => {
@@ -38,12 +52,17 @@ $('#lp-toggle')?.addEventListener('click', () => {
 
 // Artefacts wake as they approach: fonts first (class), then their module.
 const modules = { autowood: 'autowood', oldbrain: 'oldbrain', shotcraft: 'shotcraft', flow: 'flow', stitch: 'stitch', terrafide: 'terrafide', goliath: 'goliath', campus: 'campus', ocha: 'ocha', festive: 'festive', archive: 'archive' };
-const toys = { hive: 'hive', galaxy: 'galaxy', draw: 'draw' };
+const toys = { hive: 'hive', galaxy: 'galaxy', draw: 'draw', chain: 'chain', chunks: 'chunks', mission: 'mission', observe: 'observe' };
 const loaded = new WeakSet();
+const LATE = new Set(['chain', 'chunks', 'mission', 'observe']);
+const quietScroll = ms => new Promise(res => { const chk = () => (performance.now() - lastScroll > ms ? res() : setTimeout(chk, 250)); chk(); });
 async function load(node, file) {
   if (loaded.has(node)) return; loaded.add(node);
   try {
+    // the wave's toys wire on a reading pause on lean phones, never in the middle of a fling
+    if (state.tier <= 1 && LATE.has(file)) await quietScroll(700);
     const mod = await import(`./ex/${file}.js`);
+    node.querySelectorAll(':scope > .bench-nojs').forEach(n => n.remove());
     // wire each artefact on a quiet moment, one per idle period, so setup never lands on a scroll frame
     await idle();
     const t0 = performance.now();
@@ -120,7 +139,8 @@ function wake() {
   // artefact typefaces start loading once the page's own headings are split (SplitText wants settled fonts)
   let preOn = false; const startPre = () => { if (preOn) return; preOn = true; $$('.ex').forEach(n => pre.observe(n)); };
   on('split', startPre); setTimeout(startPre, 4000);
-  $$('[data-mod="hive"],[data-mod="galaxy"],[data-mod="draw"]').forEach(n => io.observe(n));
+  // every stand-alone toy outside an artefact wakes the same way (artefact parts are wired by their artefact)
+  $$('[data-mod]').forEach(n => { if (toys[n.dataset.mod] && !n.closest('.ex')) io.observe(n); });
   // lazy videos: the file is attached as it nears the screen, and it plays only while at least
   // half of it is visible (never on Save-Data / tier 0)
   const near = new IntersectionObserver(es => es.forEach(e => {
@@ -164,7 +184,7 @@ $('#print-btn')?.addEventListener('click', () => print());
 // Uranus lives in the canvas: hit-test clicks on empty sky against its drawn position.
 let pokes = 0;
 document.addEventListener('click', e => {
-  if (e.target.closest('a,button,input,select,textarea,label,.ex,.scan-card,.mini,.term,.tldr-card,.also,.laws,.hive-stage,.galaxy-stage,.draw-stage')) return;
+  if (e.target.closest('a,button,input,select,textarea,label,.ex,.scan-card,.mini,.term,.tldr-card,.also,.laws,.hive-stage,.galaxy-stage,.draw-stage,.bench,.mission,.obs,.roll,.ends')) return;
   const V = window.__void; if (!V?.ok) return;
   const W = innerWidth, H = innerHeight, asp = W / H;
   const sc = Math.min(2, scrollY / Math.max(1, H));
