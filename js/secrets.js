@@ -8,6 +8,8 @@
 // 11 trailer  – type "action" (after the slate), `trailer` in the terminal, or #trailer: the site films itself
 // 12 curl      – `curl` in the terminal (or curl david.txt from a real shell)
 // 13 fight     – open a duel challenge link (#duel=…) and fight the same bot
+// 14 slate     – hold the sky 3 s for the director's slate (wonder.js)
+// 15 juice     – `999` (or `juice`) in the terminal: the dedication to Juice WRLD, in memory
 // v3 surprises (wonder.js, tier 2+ without reduced motion): smear frames on a fast fling; "twos" makes the
 //   page animate on twos; the portrait's CMY plates slip with the pointer; luma-matte wipes and a film burn
 //   between chapters; the bean anticipates, squashes and dodges fast clicks; your drawn human joins the

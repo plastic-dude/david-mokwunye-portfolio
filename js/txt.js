@@ -1,6 +1,7 @@
 // The alien as plain text: the source of david.txt (with ANSI colour, written by tools/build-txt.mjs)
 // and of the terminal's `curl` (without). Projects are one line each; only public repositories link.
 import { REPOS } from './data.js';
+import { MEMORIAL, wrap } from './memorial.js';
 
 const SITE = 'https://plastic-dude.github.io/david-mokwunye-portfolio/';
 const PROJECTS = [
@@ -54,6 +55,10 @@ export function transmission(ansi = false) {
     `  sealed   ${SITE}#contact  ${dim('(encrypted on your device, read in Uturu)')}`, '',
     cyan('SOUNDTRACK'),
     '  Jarad Anthony Higgins (Juice WRLD 🧃) · Forever (Left You), prod. TyMadeIt · Empty Out Your Pockets', '',
+    cyan(MEMORIAL.k),
+    `  ${c(1, MEMORIAL.name)}`, `  ${dim(MEMORIAL.dates)}`, '',
+    ...wrap(MEMORIAL.text, 72).map(l => `  ${l}`), '',
+    `  ${MEMORIAL.sign}`, '',
     dim('Transmission ends. No trackers were harmed in the making of this file.'), '',
   ].join('\n');
 }

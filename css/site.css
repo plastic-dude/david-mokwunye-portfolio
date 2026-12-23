@@ -458,6 +458,15 @@ p.bench-nojs{padding-left:0}
 .roll dd{margin:0;font:600 clamp(16px,2.2vw,22px)/1.35 var(--body);color:var(--ink);overflow-wrap:anywhere}
 .roll dd small{display:block;font:12px var(--mono);color:var(--dim);margin-top:4px}
 .roll dd .rn{white-space:nowrap}
+/* in memory · 999: a quiet dedication under the Soundtrack credit */
+.roll dd.memorial{margin:30px auto 0;max-width:34rem;font:400 15px/1.7 var(--body);color:var(--dim);overflow-wrap:break-word}
+.memorial::before{content:"";display:block;width:36px;height:1px;margin:0 auto 22px;background:var(--line2)}
+.memorial p{margin:0}
+.memorial .mem-k{font:500 11px/1.4 var(--mono);letter-spacing:.24em;color:var(--dim)}
+.memorial .mem-name{margin-top:12px;font:600 clamp(17px,2.3vw,21px)/1.35 var(--body);color:var(--ink)}
+.memorial .mem-dates{margin-top:6px;font:12px/1.5 var(--mono);letter-spacing:.04em;color:var(--dim)}
+.memorial .mem-p{margin:18px auto 0;max-width:44ch;color:#b4c0c6;text-wrap:pretty}
+.memorial .mem-sign{margin-top:18px;font:600 15px/1.5 var(--body);color:var(--ink)}
 .roll.rolling .roll-win{position:relative;height:min(72vh,620px);height:min(72svh,620px);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
 .roll.rolling .roll-list{will-change:transform;padding:0 var(--pad)}
 .roll-ui{margin-top:12px;min-height:44px}

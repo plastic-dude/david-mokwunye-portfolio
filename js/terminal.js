@@ -111,6 +111,12 @@ const CMDS = {
   history: { d: 'command history', f() { line(history.slice(-20).map((h, i) => `${String(i + 1).padStart(3)}  ${h}`).join('\n') || '(empty)'); } },
   clear: { d: 'clear screen', f() { out.innerHTML = ''; } },
   exit: { d: 'close terminal', f() { close(); } },
+  '999': { hidden: true, async f() {
+    const { MEMORIAL: M } = await import('./memorial.js');
+    print(esc(M.k), 'c'); line(M.name); line(M.dates); line('\u00a0'); line(M.text); line('\u00a0'); line(M.sign);
+    secret('juice');
+  } },
+  juice: { hidden: true, f() { return CMDS['999'].f(); } },
   sudo: { hidden: true, f() { secret('sudo'); line('sudo: permission denied. You are human. Humans do not get root on Uranus.', 'e'); } },
   'rm': { hidden: true, f(a) { if (a.join(' ').includes('-rf')) { line('deleting planet...', 'e'); window.__void?.glitch(1); root.style.filter = 'hue-rotate(90deg) contrast(1.4)'; setTimeout(() => { root.style.filter = ''; line('just kidding. Nothing is ever deleted. (Goliath rule.)'); }, 1400); } else line('rm: refusing. nothing is ever deleted.', 'e'); } },
   ufo: { hidden: true, f() { CMDS.abduct.f(); } },

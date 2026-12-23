@@ -107,6 +107,7 @@ export const SECRETS = {
   terminal: 'Opened the terminal', konami: 'Got abducted', human: 'Found human mode', eye: 'Was watched',
   uranus: 'Poked Uranus', truename: 'Learned the true name', sudo: 'Tried to become root', decode: 'Decoded the transmission', beans: 'Summoned the beans', spell: 'Spoke a word the page knows',
   trailer: 'Let the site film itself', curl: 'Curled the alien', fight: 'Answered a fight link', slate: 'Found the director\'s slate',
+  juice: 'Remembered Juice WRLD · 999',
 };
 export function secret(id) {
   const found = store.get('secrets', []);
