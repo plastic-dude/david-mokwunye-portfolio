@@ -244,7 +244,8 @@ function chapters() {
       const face = w === '?';
       // text box height is ~1.8x the cap height; the face uses the whole gap
       const hPx = Math.min(face ? g.h : g.h * .98, face ? 260 : 230), wPx = Math.min(innerWidth * .86, 1100);
-      const name = (face ? 'img:alien' : 'txt:' + w) + '@' + V.worldLen(hPx).toFixed(3) + ',' + V.worldLen(wPx).toFixed(3);
+      // a human drawn at TX-08 replaces the alien face there (wonder.js loads it as an image)
+      const name = (face ? 'img:' + (V.human || 'alien') : 'txt:' + w) + '@' + V.worldLen(hPx).toFixed(3) + ',' + V.worldLen(wPx).toFixed(3);
       // anchored to the heading itself, so a toy above that wakes and grows carries the word along
       // (its page position is cached and re-read on every ScrollTrigger refresh, which follows any
       // layout change, so the per-frame tether never forces a layout)
@@ -255,6 +256,8 @@ function chapters() {
     const st = ST.create({ trigger: head, start: 'top bottom', end: 'top top', onToggle: queue, refreshPriority: -1 });
     list.push({ ch, st, show });
   });
+  // wonder.js asks for the current chapter's shape again (a freshly drawn human)
+  on('reshow', () => { const c = list.find(x => x.ch === owner); if (c) c.show(); });
 }
 
 /* ---------------- artefacts: materialise ---------------- */

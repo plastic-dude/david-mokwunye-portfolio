@@ -1,5 +1,5 @@
 // Draw a human. The alien studies it with a few honest heuristics and files it locally.
-import { el, store, toast, sha256 } from '../core.js';
+import { el, store, toast, sha256, emit } from '../core.js';
 
 export function analyse(strokes, w, h) {
   const pts = strokes.flat();
@@ -91,6 +91,14 @@ export default function draw(node) {
         const g = store.get('gallery', []); g.unshift({ src: t.toDataURL('image/jpeg', .6), kind: res.kind }); store.set('gallery', g.slice(0, 6)); showGallery();
       } catch { /* storage full */ }
       toast('Specimen filed. Thank you for your contribution to alien science.');
+      // the drawing, as bright strokes on nothing: the sky's swarm can take its shape (wonder.js)
+      try {
+        const xs = strokes.flat(), x0 = Math.min(...xs.map(p => p[0])), x1 = Math.max(...xs.map(p => p[0])), y0 = Math.min(...xs.map(p => p[1])), y1 = Math.max(...xs.map(p => p[1]));
+        const k = 240 / Math.max(1, x1 - x0, y1 - y0), m = document.createElement('canvas'); m.width = Math.ceil((x1 - x0) * k) + 24; m.height = Math.ceil((y1 - y0) * k) + 24;
+        const c = m.getContext('2d'); c.strokeStyle = '#fff'; c.lineWidth = 7; c.lineCap = c.lineJoin = 'round';
+        for (const s of strokes) { c.beginPath(); s.forEach((p, i) => (i ? c.lineTo : c.moveTo).call(c, (p[0] - x0) * k + 12, (p[1] - y0) * k + 12)); if (s.length === 1) c.lineTo((s[0][0] - x0) * k + 12.5, (s[0][1] - y0) * k + 12); c.stroke(); }
+        emit('drawn', { src: m.toDataURL('image/png'), kind: res.kind });
+      } catch { /* nothing to share */ }
       const btn = el('button', { class: 'tbtn hot', type: 'button', text: 'Issue my specimen certificate' });
       btn.addEventListener('click', () => certificate(res, btn));
       ro.append(btn);
