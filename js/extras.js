@@ -238,6 +238,8 @@ function clearBar(win) {
   new IntersectionObserver(es => { vis = es[es.length - 1].isIntersecting; set(); }).observe(win);
   onScroll(set); addEventListener('resize', set, { passive: true });
   if (np) new MutationObserver(set).observe(np, { attributes: true, attributeFilter: ['class'] });
+  // the page above can grow without a scroll (the field log gains a line): measure again when it does
+  new ResizeObserver(set).observe(document.body);
 }
 
 // the end card arrives like the last frame of a film: a line draws, the words resolve
