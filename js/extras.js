@@ -196,6 +196,7 @@ function rollCredits(roll, list, win, btn, gsap) {
     if (!built && wh && lh) { built = true; build(); }
   });
   ro.observe(win); ro.observe(list);
+  clearBar(win);
   function build() {
   const dist = () => lh + wh;
   gsap.set(list, { y: wh });
@@ -218,6 +219,25 @@ function rollCredits(roll, list, win, btn, gsap) {
   }
   }
   endCard(gsap);
+}
+
+/* The roll window scrolls up beneath the transparent top bar. While it is on screen, each scroll frame
+ * reads where its top is and how far the bar (plus the now-playing pill, when it shows) reaches into it,
+ * and writes that as one custom property: the window's top fade starts below the bar, so no credit is
+ * ever readable under the logo and buttons. No animation; nothing runs while the window is off screen. */
+function clearBar(win) {
+  const bar = $('.bar'), np = $('.np');
+  let vis = false, last = -1;
+  const set = () => {
+    if (!vis) return;
+    let edge = bar ? bar.getBoundingClientRect().bottom : 0;
+    if (np && np.classList.contains('on')) edge = Math.max(edge, np.getBoundingClientRect().bottom);
+    const c = Math.max(0, Math.round(edge + 6 - win.getBoundingClientRect().top));
+    if (c !== last) { last = c; win.style.setProperty('--clr', c + 'px'); }
+  };
+  new IntersectionObserver(es => { vis = es[es.length - 1].isIntersecting; set(); }).observe(win);
+  onScroll(set); addEventListener('resize', set, { passive: true });
+  if (np) new MutationObserver(set).observe(np, { attributes: true, attributeFilter: ['class'] });
 }
 
 // the end card arrives like the last frame of a film: a line draws, the words resolve

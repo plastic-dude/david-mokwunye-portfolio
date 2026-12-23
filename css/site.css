@@ -468,7 +468,9 @@ p.bench-nojs{padding-left:0}
 .memorial .mem-dates{margin-top:6px;font:12px/1.5 var(--mono);letter-spacing:.04em;color:var(--dim)}
 .memorial .mem-p{margin:18px auto 0;max-width:44ch;color:#b4c0c6;text-wrap:pretty}
 .memorial .mem-sign{margin-top:18px;font:600 15px/1.5 var(--body);color:var(--ink)}
-.roll.rolling .roll-win{position:relative;height:min(72vh,620px);height:min(72svh,620px);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+/* --clr is how far the fixed top bar (and the now-playing pill, when it shows) reaches into the window,
+   set by js/extras.js as the page scrolls: the top fade starts below it, so no credit reads under the bar */
+.roll.rolling .roll-win{position:relative;height:min(72vh,620px);height:min(72svh,620px);overflow:hidden;-webkit-mask-image:linear-gradient(transparent var(--clr,0px),#000 max(14%,calc(var(--clr,0px) + 64px)),#000 86%,transparent);mask-image:linear-gradient(transparent var(--clr,0px),#000 max(14%,calc(var(--clr,0px) + 64px)),#000 86%,transparent)}
 .roll.rolling .roll-list{will-change:transform;padding:0 var(--pad)}
 .roll-ui{margin-top:12px;min-height:44px}
 .ends{position:relative;margin:clamp(80px,12vw,180px) auto 0;padding:clamp(40px,7vw,90px) clamp(18px,4vw,60px);max-width:980px;text-align:center;border:1px solid var(--line2);border-radius:24px;background:radial-gradient(ellipse at 50% 0%,rgba(198,255,61,.08),rgba(4,5,10,.9) 70%);overflow:hidden}
