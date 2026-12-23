@@ -50,7 +50,7 @@ const ramp = (el, to, ms, stop = false) => { fades.set(el, { from: el._g, to, t0
 function show(ms = 7000) {
   if (!np) return;
   const t = TRACKS[idx];
-  np.innerHTML = `<span class="np-k">♪ RECEIVING</span><span class="np-sep"> · </span><b class="np-t"></b><span class="np-a"></span>`;
+  np.innerHTML = `<span class="np-k">♪<span class="np-rx"> RECEIVING</span></span><span class="np-sep"> · </span><b class="np-t"></b><span class="np-a"></span>`;
   np.querySelector('.np-t').textContent = t.title; np.querySelector('.np-a').textContent = ` — ${t.artist}${t.tag ? ' ' + t.tag : ''}`;
   np.hidden = false; void np.offsetWidth; np.classList.add('on');
   clearTimeout(npTimer); if (ms) npTimer = setTimeout(hide, ms);
