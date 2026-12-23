@@ -93,7 +93,7 @@ function fail() {
 function next(cross) {
   if (!TRACKS.length || !cur) return;
   const old = cur; old._xf = true; idx = (idx + 1) % TRACKS.length;
-  const el = slot(); load(el, idx); cur = el;
+  const el = slot(); fades.delete(el); load(el, idx); cur = el;
   if (muted || document.hidden) { old.pause(); old._g = 0; return; }
   el._g = cross ? 0 : 1; const p = el.play();
   Promise.resolve(p).then(() => { if (cross) ramp(el, 1, XFADE); else wake(); show(); emit('music', { playing: true, track: TRACKS[idx] }); }, () => {});
