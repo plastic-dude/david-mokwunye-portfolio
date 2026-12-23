@@ -452,6 +452,7 @@ p.bench-nojs{padding-left:0}
 .roll dt{font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin:0 0 6px}
 .roll dd{margin:0;font:600 clamp(16px,2.2vw,22px)/1.35 var(--body);color:var(--ink);overflow-wrap:anywhere}
 .roll dd small{display:block;font:12px var(--mono);color:var(--dim);margin-top:4px}
+.roll dd .rn{white-space:nowrap}
 .roll.rolling .roll-win{position:relative;height:min(72vh,620px);height:min(72svh,620px);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
 .roll.rolling .roll-list{will-change:transform;padding:0 var(--pad)}
 .roll-ui{margin-top:12px;min-height:44px}
