@@ -460,6 +460,7 @@ p.bench-nojs{padding-left:0}
 .roll dd .rn{white-space:nowrap}
 /* in memory · 999: a quiet dedication under the Soundtrack credit */
 .roll dd.memorial{margin:30px auto 0;max-width:34rem;font:400 15px/1.7 var(--body);color:var(--dim);overflow-wrap:break-word}
+.roll:not(.rolling) dd.memorial{padding:0 14px}
 .memorial::before{content:"";display:block;width:36px;height:1px;margin:0 auto 22px;background:var(--line2)}
 .memorial p{margin:0}
 .memorial .mem-k{font:500 11px/1.4 var(--mono);letter-spacing:.24em;color:var(--dim)}
