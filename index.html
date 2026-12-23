@@ -10,6 +10,15 @@
 <meta property="og:title" content="David Mokwunye · Field notes from Uranus">
 <meta property="og:description" content="An alien came to study humans, so he built things they use. Come be observed.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://plastic-dude.github.io/david-mokwunye-portfolio/">
+<meta property="og:image" content="https://plastic-dude.github.io/david-mokwunye-portfolio/media/og/site.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Uranus rolling on its side above the words Field notes from Uranus, David Mokwunye">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="David Mokwunye · Field notes from Uranus">
+<meta name="twitter:description" content="An alien came to study humans, so he built things they use. Come be observed.">
+<meta name="twitter:image" content="https://plastic-dude.github.io/david-mokwunye-portfolio/media/og/site.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/unbounded-normal-200_900.woff2" as="font" type="font/woff2" crossorigin>
@@ -35,6 +44,7 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<noscript><p class="noscript-note">Reading without JavaScript? Every artefact below still tells its story. The whole portfolio also fits in one small page: <a href="lite.html">the text-only dossier</a>.</p></noscript>
 
 <canvas id="void" aria-hidden="true"></canvas>
 <div class="void-fallback" aria-hidden="true"><div class="fb-planet"><i></i></div></div>
@@ -65,6 +75,7 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
   <div class="bar-actions">
     <button class="icon-btn" id="lp-toggle" type="button" aria-pressed="false" title="Low-power mode"><span aria-hidden="true">◐</span><span class="sr">Low-power mode</span></button>
     <button class="icon-btn" id="dc-toggle" type="button" aria-pressed="false" title="Director's commentary: how each effect was built"><span aria-hidden="true">✎</span><span class="sr">Director's commentary</span></button>
+    <button class="icon-btn" id="snd-toggle" type="button" aria-pressed="false" title="Soundtrack: generated live, off until you press"><span aria-hidden="true">♪</span><span class="sr">Soundtrack</span></button>
     <button class="icon-btn" id="term-open" type="button" title="Open terminal (backtick key)"><span aria-hidden="true">&gt;_</span><span class="sr">Open terminal</span></button>
   </div>
 </header>
@@ -448,6 +459,19 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
       </div>
       <div class="bench-stage" data-mod="duel" aria-label="Playable duel with a determinism trace">
         <p class="bench-nojs">With JavaScript on, this is a ten-second playable duel. Its inputs are logged frame by frame, a replay from that log reproduces the same 600-frame trace and SHA-256 seal, and delaying one input by one frame makes the trace diverge.</p>
+      </div>
+    </div>
+  </div>
+  <div class="bench" id="bench-skyrush">
+    <header class="ex-bar"><span class="ex-no">Bench 08</span><span class="ex-name">Skyrush · the fairness proof</span><span class="ex-led">real SHA-256 · SHA-512</span></header>
+    <div class="bench-grid">
+      <div class="bench-copy">
+        <h3 class="bench-h">The round is decided before takeoff. Check it.</h3>
+        <p>Skyrush is a free-to-play crash game: a plane climbs, a multiplier climbs with it (e<sup>0.06 t</sup>: 2× at 11.6 s, 10× at 38.4 s), and at some moment it flies away. Play money only. The part worth studying is how it proves it did not cheat. Before the round it shows the SHA-256 of a secret server seed. The crash point is SHA-512 of that seed plus three client seeds; its first 13 hex characters are h, and the round ends at floor(97 × 2<sup>52</sup> ÷ (2<sup>52</sup> − h)) ÷ 100, never below 1.00×. After the crash the seed is revealed, so anyone can recompute both.</p>
+        <p class="bench-small">The same formula as Skyrush's own verifier, run here with WebCrypto. The chance of reaching any x is 0.97 ÷ x; about 3.96% of rounds end at 1.00×. Flip one byte of the revealed seed and both checks fail. Skyrush's repository is private: described here, not linked.</p>
+      </div>
+      <div class="bench-stage" data-mod="skyrush" aria-label="A provably fair round: commit, flight, reveal and verification">
+        <ol class="bench-nojs"><li>Commit: SHA-256 of the server seed, shown before takeoff</li><li>Client seeds join the round</li><li>SHA-512(server seed + client seeds) → first 13 hex → crash point</li><li>The seed is revealed; anyone recomputes the commit and the crash</li></ol>
       </div>
     </div>
   </div>
@@ -852,11 +876,11 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
   <div class="mission" id="mission">
     <div class="mission-head">
       <h3 class="bench-h">Mission log, month by month.</h3>
-      <p class="bench-small">50 repositories from the galaxy, by the day each was opened, and every byte of code they hold, by language. Read from the GitHub API on 22 December 2026 and baked into this page, so nothing is fetched while you read. Private ones are counted, never linked.</p>
+      <p class="bench-small">50 repositories from the galaxy, by the day each was opened, and every byte of code they hold, by language. Read from the GitHub API and baked into this page by a nightly workflow (last on 23 December 2026), so nothing is fetched while you read. Private ones are counted, never linked.</p>
     </div>
     <div class="mission-stage" data-mod="mission" aria-label="Repositories opened per month and the language spectrum">
       <ol class="bench-nojs ms-static"><li><b>July 2026</b> · 21 repositories, 4 public</li><li><b>August 2026</b> · 4 repositories, 2 public</li><li><b>September 2026</b> · 1 repositories, 0 public</li><li><b>October 2026</b> · 4 repositories, 0 public</li><li><b>November 2026</b> · 14 repositories, 2 public</li><li><b>December 2026</b> · 6 repositories, 2 public</li></ol>
-      <p class="bench-nojs">Language spectrum:</p><ul class="bench-nojs ms-static"><li>TypeScript 61.2%</li><li>JavaScript 23.9%</li><li>Python 7.4%</li><li>CSS 3.5%</li><li>HTML 2.2%</li><li>Astro 0.9%</li><li>everything else 0.8%</li></ul>
+      <p class="bench-nojs">Language spectrum:</p><ul class="bench-nojs ms-static"><li>TypeScript 60.6%</li><li>JavaScript 24.6%</li><li>Python 7.2%</li><li>CSS 3.6%</li><li>HTML 2.3%</li><li>Astro 0.9%</li><li>everything else 0.8%</li></ul>
     </div>
   </div>
 </section>
@@ -890,8 +914,12 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
 <section class="chapter contact" id="contact" data-word="HELLO" data-tx="TX-09" aria-labelledby="contact-title">
   <p class="ch-no"><span>TX-09</span><i></i><span>Open a channel</span></p>
   <h2 id="contact-title" class="contact-h"><span>Say hello</span><span>to the alien.</span></h2>
-  <p class="lede">The only verified frequency is GitHub. Transmissions are read in Uturu.</p>
+  <p class="lede">The verified frequency is GitHub. Or seal a message below: it is encrypted on your device, and only David's key in Uturu can open it.</p>
   <p><a class="btn primary big magnet" href="https://github.com/plastic-dude" rel="noopener"><span>github.com/plastic-dude</span></a></p>
+  <p class="lightline" id="lightline">Your transmission reaches Uranus about two and a half hours after you send it: that is how long light takes to cross from Earth.</p>
+  <div class="channel" data-mod="channel" aria-label="Encrypted channel: seal a message to David">
+    <p class="bench-nojs">With JavaScript on, you can write a message here and seal it in your browser to David's public key (ECDH P-256 and AES-GCM), then send the encrypted block by email or WhatsApp. Without it: <a href="lite.html">the text-only dossier</a>.</p>
+  </div>
   <p class="transmission" id="transmission" title="An encoded transmission">01001001 00100000 01110011 01110100 01101001 01101100 01101100 …</p>
 </section>
 
@@ -913,12 +941,14 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
         <dl>
           <div><dt>Written, designed and compiled by</dt><dd>David Mokwunye<small>known on Uranus as MOKDAVONY</small></dd></div>
           <div><dt>Filmed on location</dt><dd>Abia State University, Uturu</dd></div>
-          <div><dt>Starring</dt><dd>AutoWood Studio · Old Brain · Coin Kit · Shotcraft · Flow Arena · Stitch &amp; Scale · Terrafide · GOLIATH · Campus Market · Ocha · Festive Greetings · The Archive · Dealer-seal</dd></div>
+          <div><dt>Starring</dt><dd>AutoWood Studio · Old Brain · Coin Kit · Shotcraft · Flow Arena · Stitch &amp; Scale · Terrafide · GOLIATH · Campus Market · Ocha · Festive Greetings · The Archive · Dealer-seal · Skyrush</dd></div>
           <div><dt>Supporting cast</dt><dd>The hive: Claude, Kimi, Replit and Manus sessions, working under EMLUX law</dd></div>
           <div><dt>Sky</dt><dd>One fragment shader, raw WebGL</dd></div>
           <div><dt>Motion</dt><dd>GSAP, served from this repository</dd></div>
           <div><dt>Typefaces</dt><dd>Unbounded · Instrument Sans · JetBrains Mono, and one face per artefact</dd></div>
-          <div><dt>Repository data</dt><dd>The GitHub API, read once on 22 December 2026</dd></div>
+          <div><dt>Repository data</dt><dd>The GitHub API, rebaked nightly by a workflow in this repository</dd></div>
+          <div><dt>Soundtrack</dt><dd>Generated live with WebAudio. Zero audio files</dd></div>
+          <div><dt>Ephemeris</dt><dd>Uranus and the Earth from their J2000 orbital elements, for the day you read this</dd></div>
           <div><dt>Frameworks</dt><dd>None</dd></div>
           <div><dt>Trackers</dt><dd>None</dd></div>
           <div><dt>Third-party requests</dt><dd>Zero</dd></div>
@@ -933,7 +963,7 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
   <div class="ends" id="ends">
     <p class="ends-k">Uranus ▸ Earth · signal closing</p>
     <p class="ends-h">Transmission ends.</p>
-    <p class="ends-sub">Replies are read in Uturu, on one frequency: <a href="https://github.com/plastic-dude" rel="noopener">github.com/plastic-dude</a></p>
+    <p class="ends-sub">Replies are read in Uturu: <a href="https://github.com/plastic-dude" rel="noopener">github.com/plastic-dude</a>, or a <a href="#contact">sealed transmission</a>.</p>
     <p class="ends-cta"><a class="btn sm" href="#top"><span>Rewind to the first frame</span></a></p>
   </div>
 </section>
@@ -942,7 +972,7 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
 
 <footer class="foot">
   <p>© David Mokwunye · Hand-built: no framework, no tracking, no third-party requests. Screens are captured from his live products and repositories, December 2026.</p>
-  <p class="secrets-line">Secrets found: <span id="secret-count">0</span>/<span class="secret-total">10</span> · <button type="button" class="linkish" id="print-btn">Print the dossier</button></p>
+  <p class="secrets-line">Secrets found: <span id="secret-count">0</span>/<span class="secret-total">14</span> · <button type="button" class="linkish" id="print-btn">Print the dossier</button> · <a href="lite.html">Text-only version</a> · <a href="david.txt">david.txt</a></p>
 </footer>
 
 <!-- overlays -->

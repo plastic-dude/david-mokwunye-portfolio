@@ -25,7 +25,7 @@ const FORTUNES = [
   'AI becomes aware of what it cannot see.  — AiAware',
 ];
 
-const EXHIBITS = { autowood: 'ex-autowood', oldbrain: 'ex-oldbrain', coin: 'ex-oldbrain', shotcraft: 'ex-shotcraft', flow: 'ex-flow', stitch: 'ex-stitch', emlux: 'ex-stitch', terrafide: 'ex-terrafide', goliath: 'ex-goliath', campus: 'ex-campus', ocha: 'ex-ocha', festive: 'ex-festive', archive: 'ex-archive', also: 'also', hive: 'hive', galaxy: 'galaxy', law: 'law', human: 'human', contact: 'contact' };
+const EXHIBITS = { skyrush: 'bench-skyrush', autowood: 'ex-autowood', oldbrain: 'ex-oldbrain', coin: 'ex-oldbrain', shotcraft: 'ex-shotcraft', flow: 'ex-flow', stitch: 'ex-stitch', emlux: 'ex-stitch', terrafide: 'ex-terrafide', goliath: 'ex-goliath', campus: 'ex-campus', ocha: 'ex-ocha', festive: 'ex-festive', archive: 'ex-archive', also: 'also', hive: 'hive', galaxy: 'galaxy', law: 'law', human: 'human', contact: 'contact' };
 
 const CMDS = {
   help: { d: 'list commands', f() {
@@ -83,7 +83,21 @@ const CMDS = {
   rush: { d: 'one-screen summary', f() { close(); rush(true); } },
   secrets: { d: 'secrets found', f() { const s = store.get('secrets', []); line(`${s.length}/${Object.keys(SECRETS).length} found${s.length ? ': ' + s.join(', ') : ''}`); } },
   github: { d: 'open a channel', f() { print('<a href="https://github.com/plastic-dude" rel="noopener">https://github.com/plastic-dude</a>  (the only verified frequency)'); } },
-  hire: { d: 'how to reach David', f() { CMDS.github.f(); } },
+  hire: { d: 'how to reach David', f() { CMDS.github.f(); print('or seal an encrypted message: <a href="#contact">TX-09 · open a channel</a> (encrypted on your device; only David can read it)'); } },
+  trailer: { d: 'the site films itself (one minute; any key cuts)', async f() { close(); (await import('./trailer.js')).roll(); } },
+  curl: { d: 'curl david.txt  the alien as plain text', async f(a) {
+    const t = (a[a.length - 1] || 'david.txt').toLowerCase();
+    if (t !== 'david.txt' && !t.endsWith('/david.txt') && t !== '-s') return line(`curl: (6) Could not resolve host: ${t}. Try: curl david.txt`, 'e');
+    const { transmission } = await import('./txt.js');
+    line(transmission(false)); secret('curl');
+    print('From a real shell, in colour: <span class="c">curl -s ' + esc(new URL('david.txt', location.href).href) + '</span>', 'm');
+  } },
+  uranus: { d: 'where Uranus is today (real ephemeris)', async f() {
+    const { uranusNow, fmtLight } = await import('./ephem.js'); const u = uranusNow();
+    line([`distance from Earth   ${u.dist.toFixed(3)} AU`, `light-time            ${fmtLight(u.light)} (${Math.round(u.light)} s)`, `distance from the Sun ${u.r.toFixed(3)} AU`, `sub-solar latitude    ${u.subSolar.toFixed(2)}° (${u.season}ern summer side lit)`, `sub-Earth latitude    ${u.subEarth.toFixed(2)}°`, `phase angle           ${u.phase.toFixed(2)}°`, `ecliptic longitude    ${u.lon.toFixed(2)}°`].join('\n'));
+    print('J2000 orbital elements + IAU pole (RA 257.311°, Dec −15.175°). The sky shader lights the planet from this.', 'm');
+  } },
+  sound: { d: 'sound on|off  the generated soundtrack', async f(a) { const m = await import('./sound.js'); const on = a[0] ? a[0] !== 'off' : !m.isOn(); await m.toggle(on); line(on ? 'soundtrack on: WebAudio, zero audio files' : 'soundtrack off'); } },
   history: { d: 'command history', f() { line(history.slice(-20).map((h, i) => `${String(i + 1).padStart(3)}  ${h}`).join('\n') || '(empty)'); } },
   clear: { d: 'clear screen', f() { out.innerHTML = ''; } },
   exit: { d: 'close terminal', f() { close(); } },
@@ -93,6 +107,7 @@ const CMDS = {
   god: { hidden: true, f() { line('GOD-LEVEL standard: 100% precision. verified claims. zero hallucinations. build + lint must pass.'); } },
   mothership: { hidden: true, f() { close(); location.hash = '#mothership'; } },
   play: { hidden: true, f() { close(); location.hash = '#ex-flow'; } },
+  action: { hidden: true, async f() { close(); (await import('./spells.js')).cast('action'); } },
 };
 
 function run(raw) {

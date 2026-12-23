@@ -4,7 +4,7 @@
 // recency; recall strengthens a memory at most once per 6 h; below 0.22 a memory leaves automatic
 // recall but stays searchable; nothing is deleted. The entries are synthetic and the decay curve is
 // an illustration, not Goliath's code.
-import { el, state, vibrate } from '../core.js';
+import { el, state, vibrate, emit } from '../core.js';
 
 const FADE = 0.22, SPACING = 6;
 const SEED = [
@@ -102,6 +102,7 @@ export default function brain(node) {
     const ago = now - m.last;
     if (ago < SPACING) { status.textContent = `Recalled ${ago} h ago. Recall is spaced: no strengthening until ${SPACING} h have passed.`; li.classList.remove('nudge'); void li.offsetWidth; li.classList.add('nudge'); return; }
     const was = m.sal; m.sal = Math.min(1, m.sal + .22 + .08 * m.emo); m.recalls++; m.last = now;
+    emit('sfx', { k: 'recall' });
     status.textContent = `"${m.text}" recalled: salience ${was.toFixed(2)} → ${m.sal.toFixed(2)}${was < FADE && m.sal >= FADE ? '. Back in automatic recall.' : '.'}`;
     vibrate(8); flip(render);
   }
@@ -130,6 +131,7 @@ export default function brain(node) {
       learn(() => lt.filter(m => m.kind === 'money' || m.kind === 'meal').length >= 3, 'Transport is the biggest spend');
       day = []; render();
     });
+    emit('sfx', { k: 'sleep' });
     status.textContent = `Slept. ${n} items consolidated into long-term memory at 03:00, linked by day. Working memory starts empty.`;
   });
   capForm.addEventListener('submit', e => {

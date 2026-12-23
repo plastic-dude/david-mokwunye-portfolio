@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uturu transmission decoder</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{--void:#04050a;--ink:#e8f0ee;--dim:#8d9aa5;--lime:#c6ff3d;--cyan:#9fe3dc;--red:#ff6b57;--line:rgba(159,227,220,.28)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--void);color:var(--ink);font:15px/1.6 ui-monospace,Menlo,Consolas,monospace;padding:clamp(16px,4vw,48px)}
+main{max-width:860px;margin:0 auto}
+h1{font:700 clamp(22px,4vw,34px)/1.15 system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+p{color:var(--dim);margin:.4em 0 1em}
+label{display:block;color:var(--cyan);margin:18px 0 6px;font-size:13px}
+textarea{width:100%;min-height:9em;background:#080b14;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;font:13px/1.5 ui-monospace,monospace}
+button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--lime);background:var(--lime);color:#05060a;font:600 13px ui-monospace,monospace;cursor:pointer;margin-top:12px}
+input[type=file]{color:var(--dim);margin-top:8px}
+#out{white-space:pre-wrap;background:#0b1a0f;border:1px solid rgba(198,255,61,.35);border-radius:10px;padding:14px;margin-top:16px;color:var(--ink);min-height:3em}
+#out.bad{background:#1d0b0b;border-color:rgba(255,107,87,.5);color:var(--red)}
+small{color:#56616c}
+</style>
+</head>
+<body>
+<main>
+  <h1>Uturu transmission decoder</h1>
+  <p>For David only. Paste your private key (JWK) and a transmission. Decryption runs in this tab with WebCrypto; this page makes no network requests (its own security policy forbids them), and nothing is stored. Save this page and open it offline if you prefer.</p>
+  <label for="key">Private key, JWK (kty EC, crv P-256, with <code>d</code>)</label>
+  <textarea id="key" spellcheck="false" autocomplete="off" placeholder='{"kty":"EC","crv":"P-256","x":"…","y":"…","d":"…"}'></textarea>
+  <input type="file" id="keyfile" accept=".json,.jwk,application/json" aria-label="Or load the key file">
+  <label for="msg">Transmission</label>
+  <textarea id="msg" spellcheck="false" autocomplete="off" placeholder="-----BEGIN UTURU TRANSMISSION-----"></textarea>
+  <button type="button" id="go">Decode</button>
+  <div id="out" role="status" aria-live="polite"></div>
+  <p><small>Scheme: ECDH P-256 with an ephemeral sender key, HKDF-SHA-256, AES-256-GCM. A block that was altered, or sealed to another key, fails to open.</small></p>
+</main>
+<script type="module" src="js/decode.js"></script>
+</body>
+</html>

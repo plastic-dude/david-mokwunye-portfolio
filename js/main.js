@@ -5,6 +5,7 @@ import { initAware } from './aware.js';
 import { initVoid } from './void.js';
 import { initMotion } from './motion.js';
 import { initSecrets } from './secrets.js';
+import { uranusNow } from './ephem.js';
 
 window.__booted = true;
 if (state.reducedMotion) root.classList.add('reduced');
@@ -41,7 +42,10 @@ const gsapReady = () => new Promise(res => { if (window.gsap) return res(); addE
   // arrives on a quiet moment after the opening, as its own module
   // On lean phones it also waits for the reader to pause scrolling, so it never lands on a fling.
   loadExtras = () => extrasP || (extrasP = import('./extras.js').then(m => m.default({ V, openTerminal })).catch(err => console.error('extras failed', err)));
-  setTimeout(() => (state.tier > 1 ? Promise.resolve() : quietScroll(1200)).then(idle).then(loadExtras), state.tier <= 1 ? 3500 : 1800);
+  // v3's surprise layer: only on tiers 2 and 3 without reduced motion, after the extras, on an idle moment
+  const ric = fn => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 2000 }) : setTimeout(fn, 200));
+  const loadWonder = () => { if (state.tier >= 2 && !state.reducedMotion) new Promise(ric).then(() => import('./wonder.js')).then(m => m.default({ V })).catch(err => console.error('wonder failed', err)); };
+  setTimeout(() => (state.tier > 1 ? Promise.resolve() : quietScroll(1200)).then(idle).then(() => { loadExtras(); setTimeout(loadWonder, 1500); }), state.tier <= 1 ? 3500 : 1800);
 })();
 
 $('#lp-toggle')?.addEventListener('click', () => {
@@ -52,9 +56,9 @@ $('#lp-toggle')?.addEventListener('click', () => {
 
 // Artefacts wake as they approach: fonts first (class), then their module.
 const modules = { autowood: 'autowood', oldbrain: 'oldbrain', shotcraft: 'shotcraft', flow: 'flow', stitch: 'stitch', terrafide: 'terrafide', goliath: 'goliath', campus: 'campus', ocha: 'ocha', festive: 'festive', archive: 'archive' };
-const toys = { hive: 'hive', galaxy: 'galaxy', draw: 'draw', chain: 'chain', chunks: 'chunks', mission: 'mission', observe: 'observe', qa: 'qa', beanset: 'beanset', duel: 'duel', swatch: 'swatch', brain: 'brain' };
+const toys = { hive: 'hive', galaxy: 'galaxy', draw: 'draw', chain: 'chain', chunks: 'chunks', mission: 'mission', observe: 'observe', qa: 'qa', beanset: 'beanset', duel: 'duel', swatch: 'swatch', brain: 'brain', skyrush: 'skyrush', channel: 'channel' };
 const loaded = new WeakSet();
-const LATE = new Set(['chain', 'chunks', 'mission', 'observe', 'qa', 'beanset', 'duel', 'swatch', 'brain']);
+const LATE = new Set(['chain', 'chunks', 'mission', 'observe', 'qa', 'beanset', 'duel', 'swatch', 'brain', 'skyrush', 'channel']);
 const quietScroll = ms => new Promise(res => { const chk = () => (performance.now() - lastScroll > ms ? res() : setTimeout(chk, 250)); chk(); });
 async function load(node, file) {
   if (loaded.has(node)) return; loaded.add(node);
@@ -165,6 +169,12 @@ function openFromHash() {
   if (!h) return;
   if (h === 'terminal') { openTerminal(); return; }
   if (h === 'tldr') { import('./aware.js').then(m => m.rush(true)); return; }
+  if (h === 'trailer') { import('./trailer.js').then(m => m.roll()); return; }
+  if (h.startsWith('duel=')) {
+    // a fight link: bring the arena bench up now; the bench reads the fight from the hash itself
+    const b = document.getElementById('bench-duel'), st = b?.querySelector('[data-mod="duel"]');
+    b?.scrollIntoView({ block: 'start' }); if (st) load(st, 'duel'); return;
+  }
   if (h === 'mothership') { root.classList.toggle('blueprint'); toast('Blueprint mode. Visit #mothership again to leave.'); return; }
   const t = document.getElementById(h);
   if (t?.classList.contains('ex')) { t.classList.add('awake'); const f = modules[t.dataset.ex]; if (f) load(t, f); }
@@ -180,6 +190,15 @@ export async function openTerminal(cmd) {
 window.__openTerminal = openTerminal;
 $('#term-open')?.addEventListener('click', () => openTerminal());
 $('#print-btn')?.addEventListener('click', () => print());
+// the soundtrack is off until a press; the module (and its AudioContext) only exists after that press
+$('#snd-toggle')?.addEventListener('click', () => import('./sound.js').then(m => m.toggle()).catch(err => console.error('sound failed', err)));
+// on in this session already (a reload or a fight link): it comes back on the next press anywhere, never by itself
+try {
+  if (sessionStorage.getItem('mok:snd') === '1') {
+    const back = e => { if (e.target.closest?.('#snd-toggle')) return; removeEventListener('pointerdown', back, true); removeEventListener('keydown', back, true); import('./sound.js').then(m => m.toggle(true)); };
+    addEventListener('pointerdown', back, true); addEventListener('keydown', back, true);
+  }
+} catch { /* private mode */ }
 
 // Uranus lives in the canvas: hit-test clicks on empty sky against its drawn position.
 let pokes = 0;
@@ -192,7 +211,8 @@ document.addEventListener('click', e => {
   const px = W / 2 + cx * H, py = H / 2 - cy * H;
   if (Math.hypot(e.clientX - px, e.clientY - py) < rad * H * 1.15) {
     pokes++; V.glitch(.5);
-    const lines = ['That is Uranus. It rolls on its side.', 'Axial tilt: about 98 degrees.', 'It is −224 °C up here. Bring a sweater (Stitch & Scale can grade one).', 'Still poking.', 'Five pokes.', 'Six.', 'No Uranus jokes. I live here.'];
+    const ur = uranusNow();
+    const lines = ['That is Uranus. It rolls on its side.', 'Axial tilt: about 98 degrees.', `Today the Sun stands over latitude ${ur.subSolar.toFixed(1)}° ${ur.season}: that is the pole you see lit.`, 'It is −224 °C up here. Bring a sweater (Stitch & Scale can grade one).', 'Still poking.', 'Five pokes.', 'No Uranus jokes. I live here.'];
     toast(lines[Math.min(pokes - 1, lines.length - 1)]);
     if (pokes === 7) secret('uranus');
   }

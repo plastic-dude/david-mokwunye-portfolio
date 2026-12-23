@@ -5,7 +5,15 @@
 // 4 eye       – stay idle for 40 seconds                       9 beans    – type "beans" anywhere
 // 5 uranus    – click Uranus seven times
 // 10 spell    – type jollof, uturu, action or cut anywhere (spells.js); ? opens the keyboard sheet, g+letter jumps
-// Also: #mothership (blueprint mode), "god", the console API window.mokdavony, the 404 page.
+// 11 trailer  – type "action" (after the slate), `trailer` in the terminal, or #trailer: the site films itself
+// 12 curl      – `curl` in the terminal (or curl david.txt from a real shell)
+// 13 fight     – open a duel challenge link (#duel=…) and fight the same bot
+// v3 surprises (wonder.js, tier 2+ without reduced motion): smear frames on a fast fling; "twos" makes the
+//   page animate on twos; the portrait's CMY plates slip with the pointer; luma-matte wipes and a film burn
+//   between chapters; the bean anticipates, squashes and dodges fast clicks; your drawn human joins the
+//   swarm; after midnight WAT the night shift; snow on Dec 24–26; a card on Sep 10; hold the sky 3 s for
+//   the director's slate (every GSAP timeline on one scrubber).
+// Also: #mothership (blueprint mode), "god", the console API window.mokdavony, the 404 page, decode.html.
 import { $, $$, state, secret, toast, vibrate, root, el } from './core.js';
 
 const MESSAGE = 'I still wonder what humans look like';
@@ -17,12 +25,13 @@ export function initSecrets(c) {
   // typed words + konami
   const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
   let seq = [], typed = '', gWait = 0;
-  const SPELLS = ['jollof', 'uturu', 'action', 'cut'];
+  const SPELLS = ['jollof', 'uturu', 'action', 'cut', 'twos'];
   addEventListener('keydown', e => {
     const t = e.target;
     const typing = t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement || t instanceof HTMLSelectElement || t?.isContentEditable;
     if (!typing && (e.key === '`' || e.key === '~')) { e.preventDefault(); ctx.openTerminal(); return; }
     if (e.key === 'Escape' && !$('#human-mode').hidden) { humanMode(false); return; }
+    if (e.key === 'Escape') import('./trailer.js').then(m => m.stop('Cut.'));
     seq.push(e.key.length === 1 ? e.key.toLowerCase() : e.key); seq = seq.slice(-10);
     if (KONAMI.every((k, i) => seq[i] === k)) { seq = []; abduct(); }
     if (typing || e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey) return;
