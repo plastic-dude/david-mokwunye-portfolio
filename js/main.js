@@ -38,6 +38,8 @@ const gsapReady = () => new Promise(res => { if (window.gsap) return res(); addE
   wake();
   initSecrets({ openTerminal, sky: { glitch: v => V.glitch(v) } });
   emit('booted');
+  // the living favicon (reading progress, the alien's eyes, secrets): on a quiet moment, every tier but 0
+  if (state.tier > 0) idle().then(() => import('./favicon.js')).then(m => m.default()).catch(err => console.error('favicon failed', err));
   // v4: Ask the alien is wired at once (its knowledge loads only when someone starts asking); the director
   // and the discoveries follow on an idle moment, on every tier
   import('./ask.js').then(m => { m.init(); window.__ask = m; return idle().then(() => Promise.all([import('./director.js'), import('./discover.js')])).then(([d, x]) => { window.__director = d.default({ ask: m }); x.init(); }); }).catch(err => console.error('ask failed', err));

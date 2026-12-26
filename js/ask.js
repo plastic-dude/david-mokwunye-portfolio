@@ -81,8 +81,9 @@ export function close() {
 
 async function submit(text) {
   stateEl.textContent = 'reading my notes'; stateEl.classList.add('busy');
+  emit('typing', true); // the living favicon spins its ring until the answer is written
   let m;
-  try { m = await brain(); } catch (err) { console.error('mind failed', err); stateEl.textContent = 'signal lost'; stateEl.classList.remove('busy'); return; }
+  try { m = await brain(); } catch (err) { console.error('mind failed', err); stateEl.textContent = 'signal lost'; stateEl.classList.remove('busy'); emit('typing', false); return; }
   const a = m.ask(text);
   stateEl.classList.remove('busy'); stateEl.textContent = a.kind === 'match' ? `mission match ${a.match.pct}%` : 'answered';
   asked++;
@@ -117,7 +118,7 @@ function render(text, a) {
   out.prepend(art); out.dataset.count = String(asked);
   const lead = art.querySelector('.ans-lead');
   const mark = () => { lead.innerHTML = esc(a.lead).replace(/\bALIEN\b/, '<b class="truename">ALIEN</b>'); };
-  if (fast()) { mark(); return; }
+  if (fast()) { mark(); emit('typing', false); return; }
   // the lead is typed out; the rest develops in after it
   const rest = [...art.children].filter(n => n !== lead && !n.classList.contains('ans-q'));
   rest.forEach(n => { n.style.opacity = '0'; });
@@ -125,7 +126,7 @@ function render(text, a) {
   const tick = () => {
     i = Math.min(a.lead.length, i + step); lead.textContent = a.lead.slice(0, i) + (i < a.lead.length ? '▍' : '');
     if (i < a.lead.length) return setTimeout(tick, 18);
-    mark();
+    mark(); emit('typing', false);
     const g = window.gsap;
     if (g) g.fromTo(rest, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .6, stagger: .08, ease: 'expo.out', clearProps: 'transform' });
     else rest.forEach(n => { n.style.opacity = ''; });
