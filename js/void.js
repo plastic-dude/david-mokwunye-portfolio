@@ -6,13 +6,14 @@
 //     and arcs through space, so a morph reads as a flock, not a crossfade.
 // Resolution, particle count and frame cap follow the tier (tier.js).
 import { state, on, root, store, scrollState } from './core.js';
+import { uranusNow } from './ephem.js';
 
 const QUAD_V = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
 // blit: the sky is shaded into a smaller texture and stretched (linear) under the full-res swarm
 const BLIT_F = `precision mediump float;uniform sampler2D tex;uniform vec2 R;void main(){gl_FragColor=texture2D(tex,gl_FragCoord.xy/R);}`;
 const SKY_F = `
 precision mediump float;
-uniform vec2 R; uniform float T; uniform vec2 M; uniform float S; uniform float Q; uniform float SEED; uniform float G; uniform float IN; uniform float V; uniform float W;
+uniform vec2 R; uniform float T; uniform vec2 M; uniform float S; uniform float Q; uniform float SEED; uniform float G; uniform float IN; uniform float V; uniform float W; uniform vec2 SUN;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21)+SEED);p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float stars(vec2 uv,float sc,float th){vec2 g=uv*sc;vec2 id=floor(g);vec2 f=fract(g)-.5;float r=h(id);if(r<th)return 0.;
@@ -37,7 +38,10 @@ void main(){
   vec2 q=(uv-c)/rad;
   float rr=dot(q,q);
   vec3 ax=normalize(vec3(.96,.1+M.y*.05,.26+M.x*.05));
-  vec3 L=normalize(vec3(-.55,.45,.7));
+  // SUN = (sin, cos) of the real sub-solar latitude (ephem.js): the light keeps the studio's side,
+  // but its angle to the pole is the one the Sun has today, so the lit pole is the real one
+  vec3 L0=normalize(vec3(-.55,.45,.7)); vec3 Lp=normalize(L0-dot(L0,ax)*ax);
+  vec3 L=normalize(-ax*SUN.x+Lp*SUN.y);
   vec3 pc=vec3(0.); float pa=0.;
   if(rr<1.){
     vec3 nrm=vec3(q,sqrt(1.-rr));
@@ -64,7 +68,7 @@ void main(){
 
 const P_V = `
 attribute vec3 aA; attribute vec3 aB; attribute vec4 aR;
-uniform float uMix,uTime,uChaos,uAlpha,uSize,uAspect,uSpread,uDpr; uniform vec2 uMouse,uOff;
+uniform float uMix,uTime,uChaos,uAlpha,uSize,uAspect,uSpread,uDpr,uSnow; uniform vec2 uMouse,uOff;
 varying float vA; varying float vC;
 void main(){
   float d=aR.x*.45;
@@ -74,6 +78,8 @@ void main(){
   float arc=sin(t*3.14159);
   p+=vec2(cos(aR.y*6.2832),sin(aR.y*6.2832))*arc*(.15+aR.z*.4)*uSpread;
   p+=vec2(sin(uTime*(.3+aR.z)+aR.y*20.),cos(uTime*(.25+aR.w)+aR.y*13.))*(.003+uChaos*.1);
+  // snow (wonder.js, Dec 24–26): the loose dust drifts down and wraps, each flake at its own pace
+  if(uSnow>0.){vec2 sn=vec2(p.x+sin(uTime*.6+aR.y*30.)*.03,mod(p.y-uTime*(.05+aR.z*.09)+1.15,2.3)-1.15);p=mix(p,sn,uSnow);}
   vec2 dm=p-uMouse; float md=length(dm); p+=dm/(md+.0001)*smoothstep(.22,0.,md)*.07;
   p+=uOff;
   gl_Position=vec4(p.x/uAspect,p.y,0.,1.);
@@ -135,8 +141,11 @@ export function initVoid() {
   const quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const SU = n => gl.getUniformLocation(sky, n);
-  const sk = { R: SU('R'), T: SU('T'), M: SU('M'), S: SU('S'), Q: SU('Q'), SEED: SU('SEED'), G: SU('G'), IN: SU('IN'), V: SU('V'), W: SU('W'), p: gl.getAttribLocation(sky, 'p') };
+  const sk = { R: SU('R'), T: SU('T'), M: SU('M'), S: SU('S'), Q: SU('Q'), SEED: SU('SEED'), G: SU('G'), IN: SU('IN'), V: SU('V'), W: SU('W'), SUN: SU('SUN'), p: gl.getAttribLocation(sky, 'p') };
   gl.useProgram(sky); gl.uniform1f(sk.SEED, (store.get('specimen', 1) % 997) / 997);
+  // the season on Uranus for today's date: changes over years, so it is set once
+  const ur = uranusNow(), sb = ur.subSolar * Math.PI / 180;
+  gl.uniform2f(sk.SUN, Math.sin(sb), Math.cos(sb));
 
   // swarm buffers (a 1-particle stub on lean so every code path stays valid)
   const N = Math.max(1, cfg.n); let drawN = N;
@@ -148,11 +157,11 @@ export function initVoid() {
   gl.bindBuffer(gl.ARRAY_BUFFER, bB); gl.bufferData(gl.ARRAY_BUFFER, B, gl.DYNAMIC_DRAW);
   const PU = n => swarm ? gl.getUniformLocation(swarm, n) : null;
   const AL = n => swarm ? gl.getAttribLocation(swarm, n) : -1;
-  const pu = { mix: PU('uMix'), time: PU('uTime'), chaos: PU('uChaos'), alpha: PU('uAlpha'), size: PU('uSize'), aspect: PU('uAspect'), spread: PU('uSpread'), dpr: PU('uDpr'), mouse: PU('uMouse'), off: PU('uOff'),
+  const pu = { snow: PU('uSnow'), mix: PU('uMix'), time: PU('uTime'), chaos: PU('uChaos'), alpha: PU('uAlpha'), size: PU('uSize'), aspect: PU('uAspect'), spread: PU('uSpread'), dpr: PU('uDpr'), mouse: PU('uMouse'), off: PU('uOff'),
     aA: AL('aA'), aB: AL('aB'), aR: AL('aR') };
 
   // live parameters (GSAP tweens these objects directly)
-  const P = { mix: 1, chaos: 0, alpha: 0, spread: 1, offX: 0, offY: 0, size: cfg.size };
+  const P = { mix: 1, chaos: 0, alpha: 0, spread: 1, offX: 0, offY: 0, size: cfg.size, snow: 0 };
   const S = { intro: 1, glitch: 0, vel: 0, scroll: 0, warp: 0 };
   // tether: a shape can ride the page (a chapter word sits in the gap above its chapter and scrolls with it).
   // The offset at morph time is baked into the target; P.offY then carries only the change since then.
@@ -382,7 +391,7 @@ export function initVoid() {
       gl.bindBuffer(gl.ARRAY_BUFFER, bA); gl.enableVertexAttribArray(pu.aA); gl.vertexAttribPointer(pu.aA, 3, gl.FLOAT, false, 0, 0);
       gl.bindBuffer(gl.ARRAY_BUFFER, bB); gl.enableVertexAttribArray(pu.aB); gl.vertexAttribPointer(pu.aB, 3, gl.FLOAT, false, 0, 0);
       gl.bindBuffer(gl.ARRAY_BUFFER, bR); gl.enableVertexAttribArray(pu.aR); gl.vertexAttribPointer(pu.aR, 4, gl.FLOAT, false, 0, 0);
-      gl.uniform1f(pu.mix, P.mix); gl.uniform1f(pu.time, t); gl.uniform1f(pu.chaos, P.chaos); gl.uniform1f(pu.alpha, P.alpha);
+      gl.uniform1f(pu.snow, P.snow); gl.uniform1f(pu.mix, P.mix); gl.uniform1f(pu.time, t); gl.uniform1f(pu.chaos, P.chaos); gl.uniform1f(pu.alpha, P.alpha);
       gl.uniform1f(pu.size, P.size); gl.uniform1f(pu.aspect, aspect); gl.uniform1f(pu.spread, P.spread); gl.uniform1f(pu.dpr, scale);
       gl.uniform2f(pu.mouse, push ? mx * aspect : 99, push ? my : 99); gl.uniform2f(pu.off, P.offX, P.offY);
       gl.drawArrays(gl.POINTS, 0, drawN);

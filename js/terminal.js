@@ -25,7 +25,7 @@ const FORTUNES = [
   'AI becomes aware of what it cannot see.  — AiAware',
 ];
 
-const EXHIBITS = { autowood: 'ex-autowood', oldbrain: 'ex-oldbrain', coin: 'ex-oldbrain', shotcraft: 'ex-shotcraft', flow: 'ex-flow', stitch: 'ex-stitch', emlux: 'ex-stitch', terrafide: 'ex-terrafide', goliath: 'ex-goliath', campus: 'ex-campus', ocha: 'ex-ocha', festive: 'ex-festive', archive: 'ex-archive', also: 'also', hive: 'hive', galaxy: 'galaxy', law: 'law', human: 'human', contact: 'contact' };
+const EXHIBITS = { skyrush: 'bench-skyrush', autowood: 'ex-autowood', oldbrain: 'ex-oldbrain', coin: 'ex-oldbrain', shotcraft: 'ex-shotcraft', flow: 'ex-flow', stitch: 'ex-stitch', emlux: 'ex-stitch', terrafide: 'ex-terrafide', goliath: 'ex-goliath', campus: 'ex-campus', ocha: 'ex-ocha', festive: 'ex-festive', archive: 'ex-archive', also: 'also', hive: 'hive', galaxy: 'galaxy', law: 'law', human: 'human', contact: 'contact' };
 
 const CMDS = {
   help: { d: 'list commands', f() {
@@ -48,7 +48,7 @@ const CMDS = {
   repos: { d: 'list repositories (status · theme)', f(a) {
     const f = (a[0] || '').toLowerCase();
     const rows = REPOS.filter(r => !f || r.t === f || r.n.toLowerCase().includes(f)).map(r => `${r.p ? '🔒' : '🌐'} ${r.n.padEnd(32)} ${THEMES[r.t].name}${r.u ? `  <a href="${esc(r.u)}" rel="noopener">open</a>` : ''}`);
-    print(rows.join('\n') || 'nothing matches'); print(`${REPOS.length} shown of 69 (some are private copies or jobs and stay off this page). filter: repos film|games|emlux|climate|campus|agents`, 'm');
+    print(rows.join('\n') || 'nothing matches'); print(`${REPOS.length} shown of 81 (some are private copies or jobs and stay off this page). filter: repos film|games|emlux|climate|campus|agents`, 'm');
   } },
   stats: { d: 'languages across his code', f() {
     const tot = Object.values(LANGS).reduce((a, b) => a + b, 0);
@@ -83,16 +83,47 @@ const CMDS = {
   rush: { d: 'one-screen summary', f() { close(); rush(true); } },
   secrets: { d: 'secrets found', f() { const s = store.get('secrets', []); line(`${s.length}/${Object.keys(SECRETS).length} found${s.length ? ': ' + s.join(', ') : ''}`); } },
   github: { d: 'open a channel', f() { print('<a href="https://github.com/plastic-dude" rel="noopener">https://github.com/plastic-dude</a>  (the only verified frequency)'); } },
-  hire: { d: 'how to reach David', f() { CMDS.github.f(); } },
+  hire: { d: 'how to reach David', f() { CMDS.github.f(); print('or seal an encrypted message: <a href="#contact">TX-09 · open a channel</a> (encrypted on your device; only David can read it)'); } },
+  trailer: { d: 'the site films itself (one minute; any key cuts)', async f() { close(); (await import('./trailer.js')).roll(); } },
+  curl: { d: 'curl david.txt  the alien as plain text', async f(a) {
+    const t = (a[a.length - 1] || 'david.txt').toLowerCase();
+    if (t !== 'david.txt' && !t.endsWith('/david.txt') && t !== '-s') return line(`curl: (6) Could not resolve host: ${t}. Try: curl david.txt`, 'e');
+    const { transmission } = await import('./txt.js');
+    line(transmission(false)); secret('curl');
+    print('From a real shell, in colour: <span class="c">curl -s ' + esc(new URL('david.txt', location.href).href) + '</span>', 'm');
+  } },
+  uranus: { d: 'where Uranus is today (real ephemeris)', async f() {
+    const { uranusNow, fmtLight } = await import('./ephem.js'); const u = uranusNow();
+    line([`distance from Earth   ${u.dist.toFixed(3)} AU`, `light-time            ${fmtLight(u.light)} (${Math.round(u.light)} s)`, `distance from the Sun ${u.r.toFixed(3)} AU`, `sub-solar latitude    ${u.subSolar.toFixed(2)}° (${u.season}ern summer side lit)`, `sub-Earth latitude    ${u.subEarth.toFixed(2)}°`, `phase angle           ${u.phase.toFixed(2)}°`, `ecliptic longitude    ${u.lon.toFixed(2)}°`].join('\n'));
+    print('J2000 orbital elements + IAU pole (RA 257.311°, Dec −15.175°). The sky shader lights the planet from this.', 'm');
+  } },
+  music: { d: 'music [on|off]  now playing (or np); off mutes', async f(a) {
+    const m = await import('./music.js');
+    if (a[0] === 'on' || a[0] === 'off') { m.setMuted(a[0] === 'off'); line(a[0] === 'off' ? 'soundtrack muted. `music on` brings it back.' : 'soundtrack on.'); return; }
+    const t = m.nowPlaying(), mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+    line(`♪ ${t.muted ? 'MUTED' : t.playing ? 'RECEIVING' : t.failed ? 'NO SIGNAL (generated score instead)' : 'STANDING BY (starts on your next scroll, tap or key)'}`);
+    line(`  ${t.title} — ${t.artist}${t.tag ? ' ' + t.tag : ''}${t.producer ? `, prod. ${t.producer}` : ''}`);
+    line(`  track ${t.index + 1} of ${t.count}${t.duration ? `  ${mmss(t.time)} / ${mmss(t.duration)}` : ''}  ·  \`skip\` for the next, \`music off\` to mute`, 'm');
+  } },
+  np: { hidden: true, f(a) { return CMDS.music.f(a); } },
+  sound: { hidden: true, f(a) { return CMDS.music.f(a.length ? a : ['on']); } },
+  skip: { d: 'next track on the soundtrack', async f() { const m = await import('./music.js'); const t0 = m.nowPlaying(); if (!m.skip()) { line(t0.muted ? 'the soundtrack is muted. `music on` first.' : 'nothing is playing yet.', 'e'); return; } const t = m.nowPlaying(); line(t.count > 1 ? `♪ next: ${t.title} — ${t.artist}` : `♪ one track on the reel: ${t.title} — ${t.artist}, from the top`); } },
   history: { d: 'command history', f() { line(history.slice(-20).map((h, i) => `${String(i + 1).padStart(3)}  ${h}`).join('\n') || '(empty)'); } },
   clear: { d: 'clear screen', f() { out.innerHTML = ''; } },
   exit: { d: 'close terminal', f() { close(); } },
+  '999': { hidden: true, async f() {
+    const { MEMORIAL: M } = await import('./memorial.js');
+    print(esc(M.k), 'c'); line(M.name); line(M.dates); line('\u00a0'); line(M.text); line('\u00a0'); line(M.sign);
+    secret('juice');
+  } },
+  juice: { hidden: true, f() { return CMDS['999'].f(); } },
   sudo: { hidden: true, f() { secret('sudo'); line('sudo: permission denied. You are human. Humans do not get root on Uranus.', 'e'); } },
   'rm': { hidden: true, f(a) { if (a.join(' ').includes('-rf')) { line('deleting planet...', 'e'); window.__void?.glitch(1); root.style.filter = 'hue-rotate(90deg) contrast(1.4)'; setTimeout(() => { root.style.filter = ''; line('just kidding. Nothing is ever deleted. (Goliath rule.)'); }, 1400); } else line('rm: refusing. nothing is ever deleted.', 'e'); } },
   ufo: { hidden: true, f() { CMDS.abduct.f(); } },
   god: { hidden: true, f() { line('GOD-LEVEL standard: 100% precision. verified claims. zero hallucinations. build + lint must pass.'); } },
   mothership: { hidden: true, f() { close(); location.hash = '#mothership'; } },
   play: { hidden: true, f() { close(); location.hash = '#ex-flow'; } },
+  action: { hidden: true, async f() { close(); (await import('./spells.js')).cast('action'); } },
 };
 
 function run(raw) {

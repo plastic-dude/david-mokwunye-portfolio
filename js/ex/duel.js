@@ -4,7 +4,7 @@
 // fight. Every frame folds the state into a 32-bit FNV-1a trace; the bout's checkpoints are then
 // sealed with SHA-256 (WebCrypto). Replay runs the fight again from the input log alone and must
 // land on the same seal; shifting one input by one frame must not.
-import { el, sha256, state, vibrate } from '../core.js';
+import { el, sha256, state, vibrate, toast, emit, secret } from '../core.js';
 
 const ROUND = 600, W = 960, FLOOR = 0, LEFT = 60, RIGHT = 900;
 // frame data, whole frames at 60 fps: [startup, active, recovery]
@@ -120,6 +120,34 @@ function simulate(log) {
 const seal = trace => sha256(trace.filter((_, i) => i % 60 === 59 || i === trace.length - 1).map(h => h.toString(16).padStart(8, '0')).join('|'));
 const hex8 = h => (h >>> 0).toString(16).padStart(8, '0');
 
+/* ---------------- challenge links ----------------
+ * A bout is its input log, and the log is mostly long runs of the same buttons. It travels in the URL
+ * hash as runs: a version byte, then per run the 5-bit button mask and its length in frames (a 7-bit
+ * varint), base64url. A full ten-second bout is usually a few hundred characters. The hash never
+ * reaches a server; whoever opens the link replays the same 600 frames and gets the same seal. */
+export function packLog(log) {
+  const out = [1]; let i = 0;
+  while (i < log.length) {
+    const m = log[i] | 0; let n = 1; while (i + n < log.length && (log[i + n] | 0) === m) n++;
+    out.push(m & 31); let v = n; do { let b = v & 127; v >>>= 7; if (v) b |= 128; out.push(b); } while (v);
+    i += n;
+  }
+  return btoa(String.fromCharCode(...out)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+export function unpackLog(code) {
+  const bin = atob(String(code).replace(/-/g, '+').replace(/_/g, '/'));
+  const b = Uint8Array.from(bin, c => c.charCodeAt(0));
+  if (b[0] !== 1) throw new Error('unknown fight format');
+  const log = []; let i = 1;
+  while (i < b.length) {
+    const m = b[i++]; if (m > 31) throw new Error('bad input mask');
+    let n = 0, sh = 0, x; do { if (i >= b.length) throw new Error('cut short'); x = b[i++]; n |= (x & 127) << sh; sh += 7; } while (x & 128 && sh < 21);
+    if (log.length + n > ROUND) throw new Error('longer than a round');
+    for (let k = 0; k < n; k++) log.push(m);
+  }
+  return log;
+}
+
 /* ---------------- a demo pilot for visitors who would rather watch ---------------- */
 function demoLog() {
   const S = fresh(); const log = []; let s = 0x2F6E2B1; const r = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s % 100; };
@@ -150,15 +178,18 @@ export default function duel(node) {
   const demo = el('button', { class: 'tbtn', type: 'button', text: 'Watch a demo bout' });
   const replay = el('button', { class: 'tbtn', type: 'button', text: 'Replay from inputs', disabled: true });
   const nudge = el('button', { class: 'tbtn', type: 'button', text: 'Shift one input by 1 frame', disabled: true });
+  const send = el('button', { class: 'tbtn', type: 'button', text: 'Send this fight', hidden: true });
   const ledger = el('dl', { class: 'du-ledger' });
   const row = (k) => { const dd = el('dd', { text: '—' }); ledger.append(el('div', {}, el('dt', { text: k }), dd)); return dd; };
   const Lrun = row('Your bout'), Lrep = row('Replay'), Lver = row('Verdict');
+  const Lch = row('Challenge'); Lch.parentNode.hidden = true;
   const status = el('p', { class: 'ch-status du-status', role: 'status', 'aria-live': 'polite' });
   const keys = el('p', { class: 'du-keys', id: 'du-keys', text: 'Keys, with the arena focused: ← → move · J whip · K wave · L dash.' });
-  node.append(el('div', { class: 'bench-ui' }, fight, demo, replay, nudge), stage, strip, pads, keys, ledger, status);
+  node.append(el('div', { class: 'bench-ui' }, fight, demo, replay, nudge, send), stage, strip, pads, keys, ledger, status);
 
   let S = fresh(), mode = 'idle', log = [], held = 0, play = null, ghost = null, orig = null, origSeal = '', h = 0x811c9dc5;
   let hist = [], shake = 0, banner = 0, raf = 0, seen = false, acc = 0, last = 0;
+  let rival = null; // a fight that arrived by link: { log, res, seal, who, a, b }
   let ctx, cw = 0, ch = 0, bg = null, sctx, sw = 0;
 
   /* ---- drawing ---- */
@@ -302,7 +333,7 @@ export default function duel(node) {
       if (mode === 'live') log[S.f] = input;
       const hp0 = S.p[0].hp + S.p[1].hp;
       step(S, input); h = fold(S, h);
-      if (S.p[0].hp + S.p[1].hp < hp0) { shake = 7; if (mode === 'live') vibrate(12); }
+      if (S.p[0].hp + S.p[1].hp < hp0) { shake = 7; if (mode === 'live') vibrate(12); emit('sfx', { k: 'hit', f: S.f }); }
       hist.push([colOf(S.p[0]), colOf(S.p[1])]); if (hist.length > 120) hist.shift();
     }
     if (n === 6) acc = 0;
@@ -315,19 +346,27 @@ export default function duel(node) {
     S = fresh(); h = 0x811c9dc5; hist = []; acc = 0; mode = m; play = inputs;
     if (m === 'live') { log = []; held = 0; }
     banner = reduced ? 1 : 45; bannerText = label;
-    tag.textContent = m === 'replay' ? 'REPLAY' : m === 'demo' ? 'DEMO PILOT' : 'LIVE';
+    tag.textContent = m === 'replay' ? 'REPLAY' : m === 'demo' ? 'DEMO PILOT' : m === 'rival' ? 'THEIR FIGHT' : 'LIVE';
     stage.classList.toggle('replaying', m === 'replay');
-    [fight, demo, replay, nudge].forEach(b => { b.disabled = true; });
+    [fight, demo, replay, nudge, send].forEach(b => { b.disabled = true; });
     if (m === 'live') stage.focus({ preventScroll: true });
     run();
   }
   async function finish() {
     const was = mode; mode = 'idle'; stage.classList.remove('replaying');
-    [fight, demo].forEach(b => { b.disabled = false; });
+    [fight, demo, send].forEach(b => { b.disabled = false; });
     const res = simulate(was === 'live' ? log : play); // a headless twin, to fill the ledger exactly
     const sealHex = await seal(res.trace);
     const [A, B] = S.p; const who = A.hp === B.hp ? 'Draw' : A.hp > B.hp ? 'Water wins' : 'Earth wins';
     bannerText = `${who} · ${A.hp}–${B.hp}`; banner = 40; draw();
+    if (was === 'rival') {
+      const same = sealHex === rival.seal;
+      Lch.textContent = `their bout: ${who.toLowerCase()} ${A.hp}–${B.hp} · ${res.trace.length} frames · seal ${sealHex ? sealHex.slice(0, 16) : hex8(res.h)}`;
+      status.textContent = `That was their fight, rebuilt here frame by frame from the link alone${same ? ', and it lands on the same seal' : ''}. Your turn: same Earth bot, same seed. Press Fight.`;
+      fight.textContent = 'Fight the same bot · 10 s';
+      replay.disabled = nudge.disabled = !orig; send.disabled = !orig;
+      return;
+    }
     if (was === 'live' || was === 'demo') {
       orig = { log: (was === 'live' ? log : play).slice(), res, seal: sealHex };
       origSeal = sealHex;
@@ -336,6 +375,12 @@ export default function duel(node) {
       Lrep.textContent = '—'; Lver.textContent = 'Press Replay: the fight runs again from the input log alone.';
       replay.disabled = false; nudge.disabled = false;
       status.textContent = `${who}. Every frame was stepped in whole numbers and folded into the trace; ${res.trace.length} frames sealed.`;
+      send.hidden = false;
+      if (rival && was === 'live') {
+        const margin = (A.hp - B.hp) - (rival.a - rival.b);
+        secret('fight');
+        Lch.textContent = `you ${A.hp}–${B.hp} · them ${rival.a}–${rival.b} · ${margin > 0 ? 'you beat their fight' : margin < 0 ? 'their fight was better' : 'dead level'} · seals ${sealHex === rival.seal ? 'identical: you fought the same fight' : 'differ: two different fights'}`;
+      }
     } else {
       const same = sealHex === origSeal && res.h === orig.res.h;
       let div = -1; for (let i = 0; i < res.trace.length || i < orig.res.trace.length; i++) if (res.trace[i] !== orig.res.trace[i]) { div = i; break; }
@@ -385,6 +430,29 @@ export default function duel(node) {
   document.addEventListener('visibilitychange', () => { if (!document.hidden && mode !== 'idle') run(); });
   let rt = 0, lastW = 0;
   new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { const w = stage.clientWidth; if (w && w !== lastW) { lastW = w; size(); draw(); } }, 120); }).observe(stage);
+  send.addEventListener('click', async () => {
+    if (!orig) return;
+    const url = `${location.origin}${location.pathname}#duel=${packLog(orig.log)}`;
+    const text = `Flow Arena bench: ${Lrun.textContent.split(' · ').slice(2, 3).join('')}. Same bot, same seed. Beat it.`;
+    try {
+      if (navigator.share) { await navigator.share({ title: 'A fight from Uranus', text, url }); return; }
+      await navigator.clipboard.writeText(url); toast('Fight link copied. Whoever opens it replays this exact bout.');
+    } catch (e) {
+      if (e?.name === 'AbortError') return;
+      status.textContent = `Your fight, as a link: ${url}`;
+    }
+  });
+  async function fromLink() {
+    const m = location.hash.match(/^#duel=([A-Za-z0-9_-]{2,2000})$/); if (!m) return;
+    let L; try { L = unpackLog(m[1]); } catch (e) { status.textContent = `That fight link is damaged (${e.message}). Fight your own instead.`; return; }
+    const res = simulate(L), sealHex = await seal(res.trace);
+    rival = { log: L, res, seal: sealHex, a: res.S.p[0].hp, b: res.S.p[1].hp };
+    Lch.parentNode.hidden = false;
+    Lch.textContent = `incoming: ${res.trace.length} frames · seal ${sealHex ? sealHex.slice(0, 16) : hex8(res.h)} · replaying…`;
+    ghost = null; begin('rival', L, 'THEIR FIGHT · REPLAY');
+  }
+  addEventListener('hashchange', fromLink);
   size(); draw();
   status.textContent = 'Press Fight, a pad, or a key. Ten seconds, Water against an Earth bot.';
+  fromLink();
 }

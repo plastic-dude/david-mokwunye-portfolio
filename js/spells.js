@@ -1,6 +1,7 @@
 // Words the page knows, a keyboard sheet, and g-then-letter jumps. Loaded the first time one is used.
 // jollof → steam rises · uturu → the floor turns laterite · action → the slate snaps
 // cut → a whip pan that really cuts to the next chapter · ? → the keyboard sheet
+// action also rolls the trailer (trailer.js) · twos → the page animates on twos (wonder.js)
 import { $$, state, store, toast, vibrate, secret } from './core.js';
 
 const gsap = () => (state.reducedMotion ? null : window.gsap);
@@ -8,7 +9,7 @@ const layer = (cls, html = '') => { const d = document.createElement('div'); d.c
 
 export function cast(word) {
   secret('spell');
-  ({ jollof, uturu, action, cut })[word]?.();
+  ({ jollof, uturu, action, cut, twos })[word]?.();
 }
 
 function jollof() {
@@ -32,8 +33,9 @@ function action() {
   const take = store.get('visits', 1);
   const host = layer('spell-slate', `<svg viewBox="0 0 200 150" width="220" height="165"><g class="sl-arm"><rect x="10" y="20" width="180" height="24" rx="3" fill="#111"/><path d="M22 20l20 24M58 20l20 24M94 20l20 24M130 20l20 24M166 20l20 24" stroke="#f2f2f2" stroke-width="10"/></g><rect x="10" y="46" width="180" height="98" rx="4" fill="#141414" stroke="#f2f2f2" stroke-width="2"/><path d="M10 78h180M10 110h180M100 78v66" stroke="#f2f2f2" stroke-width="1.5"/><text x="20" y="68" fill="#f2f2f2" font-family="monospace" font-size="11">FIELD NOTES FROM URANUS</text><text x="20" y="100" fill="#f2f2f2" font-family="monospace" font-size="12">SCENE TX</text><text x="110" y="100" fill="#f2f2f2" font-family="monospace" font-size="12">TAKE ${String(take).padStart(2, '0')}</text><text x="20" y="134" fill="#c6ff3d" font-family="monospace" font-size="12">DIR · MOKDAVONY</text><text x="110" y="134" fill="#f2f2f2" font-family="monospace" font-size="12">24 FPS</text></svg>`);
   const g = gsap(), arm = host.querySelector('.sl-arm');
-  if (!g) { setTimeout(() => host.remove(), 1400); toast(`Action. Take ${take}.`); return; }
-  g.timeline({ onComplete: () => host.remove() })
+  const film = () => import('./trailer.js').then(m => m.roll());
+  if (!g) { setTimeout(() => host.remove(), 1400); toast(`Action. Take ${take}.`); setTimeout(film, 1500); return; }
+  g.timeline({ onComplete: () => { host.remove(); film(); } })
     .fromTo(host, { y: 40, opacity: 0, scale: .9 }, { y: 0, opacity: 1, scale: 1, duration: .35, ease: 'back.out(2)' })
     .fromTo(arm, { rotation: -24, svgOrigin: '14 44' }, { rotation: -24, duration: .25 })
     .to(arm, { rotation: 0, svgOrigin: '14 44', duration: .09, ease: 'power4.in', onComplete: () => vibrate(25) })
@@ -41,7 +43,14 @@ function action() {
     .to(host, { opacity: 0, y: -30, duration: .4, delay: .7 });
 }
 
-function cut() {
+function twos() {
+  if (state.tier < 2 || state.reducedMotion) { toast('On twos: every drawing held for two frames. This vessel already runs lean, so it stays as it is.'); return; }
+  import('./wonder.js').then(m => m.toggleTwos());
+}
+
+async function cut() {
+  // a cut during the trailer ends the take (any key already did; this makes sure)
+  if ((await import('./trailer.js')).stop('Cut.')) return;
   const chapters = $$('.chapter').filter(c => !c.hidden && c.offsetParent !== null);
   const next = chapters.find(c => c.getBoundingClientRect().top > 12) || chapters[0];
   const go = () => { next.scrollIntoView({ behavior: 'instant', block: 'start' }); };

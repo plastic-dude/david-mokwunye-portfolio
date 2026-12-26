@@ -10,7 +10,16 @@ Status: unconfirmed. Still wondering what they look like.
 GSAP 3.13 by GreenSock (core, ScrollTrigger, SplitText), bundled under the GSAP Standard License: https://gsap.com/standard-license
 Typefaces under the SIL Open Font License 1.1, self-hosted: Unbounded, JetBrains Mono, Space Mono, Inter, Instrument Sans, Instrument Serif, Fraunces, Cormorant Garamond, DM Serif Display, Atkinson Hyperlegible, Nunito, Anybody, Barlow Condensed, Big Shoulders Display, Caveat, Shrikhand
 
+/* IN MEMORY · 999 */
+Jarad Anthony Higgins · Juice WRLD
+December 2, 1998 — December 8, 2019
+
+He turned pain into melody and made a whole generation feel less alone. His songs kept me company through every late night building this place. Everything here is made the 999 way: take what's negative and turn it into something positive.
+
+Forever, Jarad. Long live Juice 🧃🌎
+
 /* SITE */
 Standards: HTML, CSS, vanilla JavaScript modules, one WebGL fragment shader, GPU particles
 Components: GSAP 3.13 (vendored). No build step. No third-party requests.
+Music: "Forever (Left You)" (instrumental, prod. TyMadeIt) and "Empty Out Your Pockets" (instrumental), Juice WRLD, served from this site
 Fonts: self-hosted WOFF2

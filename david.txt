@@ -1,0 +1,69 @@
+
+[38;5;80m            .-""""-.            [0m[38;5;245m        _.---._[0m
+[38;5;80m           /  .--.  \           [0m[38;5;245m     .-'  ___  '-.[0m
+[38;5;80m          |  ( [0m[1;38;5;154m0  0[0m[38;5;80m)|          [0m[38;5;245m   /   .'   '.   \[0m
+[38;5;80m           \  '--'  /           [0m[38;5;245m  |---(  [0m[38;5;116mURANUS[0m[38;5;245m )---|[0m
+[38;5;80m            '-.__.-'            [0m[38;5;245m   \   '.___.'   /[0m
+[38;5;80m              /  \              [0m[38;5;245m     '-._____.-'[0m
+
+[1;38;5;154mINCOMING TRANSMISSION · URANUS ▸ EARTH[0m
+[1mDavid Mokwunye[0m [38;5;245m· David the Alien · MOKDAVONY · plastic-dude[0m
+Student at Abia State University, Uturu, Nigeria. Claims residence on Uranus.
+Came to study humans, so he built the things they use.
+
+[38;5;116mARTEFACTS[0m
+  [1;38;5;154m▸[0m AutoWood Studio    a film studio an AI agent can run: Fountain script to Blender/Remotion render to QA, on a CPU
+  [1;38;5;154m▸[0m Old Brain          same brain, 40,000 years apart: a cave-painted Shorts engine
+  [1;38;5;154m▸[0m Coin Kit           faceless true-story Shorts: bean characters, PS2 look, seeded chunk renders
+  [1;38;5;154m▸[0m Shotcraft          deterministic camera, lens and character-motion engine
+  [1;38;5;154m▸[0m Flow Arena         elemental 1v1 browser fighter, three.js, integer frame data at 60 fps
+  [1;38;5;154m▸[0m Skyrush            free-to-play crash game with a provably fair round (SHA-256 commit, SHA-512 reveal)
+  [1;38;5;154m▸[0m Meridian Aces      cinematic jet combat in Godot 4: Mission 1, First Light
+  [1;38;5;154m▸[0m Monkey Post        Lagos 3v3 street football in three.js: paced posts, no crossbar, Ojoro calls
+  [1;38;5;154m▸[0m Stitch & Scale     knitwear grading XS to 5XL from one gauge, local-first
+  [1;38;5;154m▸[0m Terrafide          deforestation-free cocoa: walked plots, Farm Passports sealed with SHA-256
+  [1;38;5;154m▸[0m GOLIATH III        a personal student OS with a brain-like memory
+  [1;38;5;154m▸[0m Campus Market      a street, not a feed: numbered stalls, stamped order slips on WhatsApp
+  [1;38;5;154m▸[0m Ocha               a laundry OS for students: pack a virtual bag, get a real bag tag
+  [1;38;5;154m▸[0m Festive Greetings  interactive greeting cards sent on WhatsApp
+  [1;38;5;154m▸[0m The Archive        an ebook storefront as a living CSS 3D bookshelf
+  [1;38;5;154m▸[0m Dealer-seal        a private signing desk with a hash-chained audit trail
+  [1;38;5;154m▸[0m Ledger OS          an explainable credit ledger
+  [1;38;5;154m▸[0m MoneyWey           one search across Nigeria's dormant-account, unclaimed-dividend and pension lists
+  [1;38;5;154m▸[0m Unburden           closes nagging open loops: relief sprints, hidden costs, unblocker scripts
+  [1;38;5;154m▸[0m AiAware            MCP server that lets AI coding tools feel the machine they run on
+  [1;38;5;154m▸[0m EMLUX              protocols, lanes and quality gates for fleets of AI agents
+
+[38;5;116mPUBLIC REPOSITORIES[0m[38;5;245m  (private ones are described, never linked)[0m
+  https://github.com/plastic-dude/AiAware
+  https://github.com/plastic-dude/DAVID-skills-immortal
+  https://github.com/plastic-dude/DAVID-skills-v2
+  https://github.com/plastic-dude/kimi-skills-archive
+  https://github.com/plastic-dude/stitch-and-scale-vid
+  https://github.com/plastic-dude/stitch-and-scale-website-assets
+  https://github.com/plastic-dude/old-brain
+  https://github.com/plastic-dude/frame-farm
+  https://github.com/plastic-dude/moneywey
+  https://github.com/plastic-dude/david-mokwunye-portfolio
+
+[38;5;116mCHANNELS[0m
+  site     https://plastic-dude.github.io/david-mokwunye-portfolio/
+  lite     https://plastic-dude.github.io/david-mokwunye-portfolio/lite.html
+  github   https://github.com/plastic-dude
+  sealed   https://plastic-dude.github.io/david-mokwunye-portfolio/#contact  [38;5;245m(encrypted on your device, read in Uturu)[0m
+
+[38;5;116mSOUNDTRACK[0m
+  Jarad Anthony Higgins (Juice WRLD 🧃) · Forever (Left You), prod. TyMadeIt · Empty Out Your Pockets
+
+[38;5;116mIN MEMORY · 999[0m
+  [1mJarad Anthony Higgins · Juice WRLD[0m
+  [38;5;245mDecember 2, 1998 — December 8, 2019[0m
+
+  He turned pain into melody and made a whole generation feel less alone.
+  His songs kept me company through every late night building this place.
+  Everything here is made the 999 way: take what's negative and turn it
+  into something positive.
+
+  Forever, Jarad. Long live Juice 🧃🌎
+
+[38;5;245mTransmission ends. No trackers were harmed in the making of this file.[0m

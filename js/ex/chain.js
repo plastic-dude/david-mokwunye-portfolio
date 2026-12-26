@@ -2,7 +2,7 @@
 // SHA-256(previous seal | event | detail). Edit any line and every seal after it stops matching:
 // the chain snaps at the first forgery, exactly as Dealer-seal's /verify reports it.
 // Real WebCrypto hashing; the agreement and parties are synthetic.
-import { el, sha256, state, vibrate } from '../core.js';
+import { el, sha256, state, vibrate, emit } from '../core.js';
 
 const EVENTS = [
   ['created', 'Draft seal created · pilot agreement'],
@@ -45,15 +45,15 @@ export default async function chain(node) {
     rows.forEach((r, i) => { r.li.classList.remove('ok', 'bad', 'forged'); r.hash.textContent = short(now[i]); });
     const paint = i => { const r = rows[i]; const broken = bad >= 0 && i >= bad; r.li.classList.add(broken ? 'bad' : 'ok'); if (i === bad) r.li.classList.add('forged'); };
     const done = () => {
-      if (bad < 0) status.textContent = `Chain intact: ${rows.length} of ${rows.length} seals recompute to the stored values.`;
-      else { status.textContent = `Chain BROKEN at #${bad + 1} (${rows[bad].ev}). The forged line changes its seal, and every seal after it.`; vibrate([30, 40, 60]); }
+      if (bad < 0) { status.textContent = `Chain intact: ${rows.length} of ${rows.length} seals recompute to the stored values.`; emit('sfx', { k: 'ok' }); }
+      else { emit('sfx', { k: 'crack' }); status.textContent = `Chain BROKEN at #${bad + 1} (${rows[bad].ev}). The forged line changes its seal, and every seal after it.`; vibrate([30, 40, 60]); }
     };
     if (!anim) { rows.forEach((_, i) => paint(i)); done(); return; }
     // the verifier walks the chain: each block lights as its seal is recomputed, and the link
     // under a forged block snaps
     const tl = running = gsap.timeline({ onComplete: done });
     rows.forEach((r, i) => {
-      tl.call(() => paint(i), null, i * .16)
+      tl.call(() => { paint(i); emit('sfx', { k: 'tick', i, bad: bad >= 0 && i >= bad }); }, null, i * .16)
         .fromTo(r.li, { x: 0 }, bad >= 0 && i === bad ? { keyframes: [{ x: -6, duration: .05 }, { x: 5, duration: .05 }, { x: -3, duration: .05 }, { x: 0, duration: .05 }], ease: 'none', clearProps: 'transform' } : { x: 0, duration: .01 }, i * .16);
     });
   }

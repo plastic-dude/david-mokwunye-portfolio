@@ -1,0 +1,41 @@
+# Nightly rebake: refresh js/wave-data.js (mission log, language spectrum, commit pulse) and david.txt
+# from the GitHub API, so the page never fetches anything itself. Commits only when something changed.
+# Private repositories are counted only with a secret named REBAKE_TOKEN (a fine-grained PAT with
+# read-only Contents + Metadata on David's repositories). Without it, GITHUB_TOKEN reads public ones,
+# and private entries keep their last baked values.
+name: rebake
+on:
+  schedule:
+    - cron: '17 2 * * *' # 03:17 in Uturu (WAT), every night
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: rebake
+  cancel-in-progress: false
+jobs:
+  rebake:
+    # forks and the v3 preview mirror do not rebake; only the field station itself
+    if: github.repository == 'plastic-dude/david-mokwunye-portfolio'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Rebake from the GitHub API
+        env:
+          REBAKE_TOKEN: ${{ secrets.REBAKE_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          node tools/rebake.mjs
+          node tools/build-txt.mjs
+      - name: Commit if changed
+        run: |
+          if git diff --quiet; then echo "Nothing changed."; exit 0; fi
+          git config user.name "mokdavony-rebake[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add js/wave-data.js index.html david.txt
+          git commit -m "Rebake mission data ($(date -u +%Y-%m-%d))"
+          git push
