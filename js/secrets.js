@@ -10,6 +10,12 @@
 // 13 fight     – open a duel challenge link (#duel=…) and fight the same bot
 // 14 slate     – hold the sky 3 s for the director's slate (wonder.js)
 // 15 juice     – `999` (or `juice`) in the terminal: the dedication to Juice WRLD, in memory
+// v4 (js/discover.js, js/mind.js, js/ex/monkeypost.js):
+// 16 alienus   – ask the alien about Alienus: his real assistant answers instead
+// 17 challenge – tell the alien "fight me": it takes you to the duel
+// 18 nepa      – type "nepa" (or ask the alien): the lights go; type "up nepa" or tap to bring them back (Monkey Post)
+// 19 foxtwo    – type "fox two" (or ask the alien): a Kestrel streaks across the page and pops flares (Meridian Aces)
+// 20 ojoro     – call Ojoro! on the captain who shaved half a pace off the goal (Artefact 12, Monkey Post)
 // v3 surprises (wonder.js, tier 2+ without reduced motion): smear frames on a fast fling; "twos" makes the
 //   page animate on twos; the portrait's CMY plates slip with the pointer; luma-matte wipes and a film burn
 //   between chapters; the bean anticipates, squashes and dodges fast clicks; your drawn human joins the

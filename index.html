@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/exhibits.css">
+<link rel="stylesheet" href="css/v4.css">
 <script>
 /* Decide before first paint: tier hint + intro. Everything here is local. */
 (function(){var d=document.documentElement;d.className=d.className.replace('no-js','js');
@@ -65,6 +66,7 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
     <span class="mark-name" data-true="MOKDAVONY">DAVID</span>
   </a>
   <nav class="nav" aria-label="Chapters">
+    <a href="#ask" class="nav-ask"><i>??</i>Ask</a>
     <a href="#film"><i>01</i>Film</a>
     <a href="#arena"><i>02</i>Arena</a>
     <a href="#exact"><i>03</i>Tools</a>
@@ -76,6 +78,7 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
     <button class="icon-btn" id="lp-toggle" type="button" aria-pressed="false" title="Low-power mode"><span aria-hidden="true">◐</span><span class="sr">Low-power mode</span></button>
     <button class="icon-btn" id="dc-toggle" type="button" aria-pressed="false" title="Director's commentary: how each effect was built"><span aria-hidden="true">✎</span><span class="sr">Director's commentary</span></button>
     <button class="icon-btn" id="snd-toggle" type="button" aria-pressed="true" title="Soundtrack on: press to mute"><span aria-hidden="true">♪</span><span class="sr">Soundtrack</span></button>
+    <button class="icon-btn ask-open" id="ask-open" type="button" title="Ask the alien (/ key)"><span aria-hidden="true">?!</span><span class="sr">Ask the alien</span></button>
     <button class="icon-btn" id="term-open" type="button" title="Open terminal (backtick key)"><span aria-hidden="true">&gt;_</span><span class="sr">Open terminal</span></button>
   </div>
 </header>
@@ -93,7 +96,8 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
     <p class="hero-lede">I am <b class="truename">MOKDAVONY</b>. Humans call me <b>David Mokwunye</b>. I came to study you, so I built the things you use: a film studio that runs on code, an elemental fighting game, tools for knitters, cocoa farmers and students in Uturu, and the agents that help me build them.</p>
     <div class="hero-cta">
       <a class="btn primary magnet" href="#film"><span>Begin observation</span></a>
-      <button class="btn ghost magnet" type="button" id="rush-btn"><span>In a rush? 30 seconds</span></button>
+      <button class="btn ghost magnet" type="button" id="hero-ask"><span>Ask the alien ?!</span></button>
+      <button class="btn ghost magnet rush" type="button" id="rush-btn"><span>In a rush? 30 seconds</span></button>
     </div>
   </div>
   <div class="hero-scroll" aria-hidden="true"><span>scroll to descend</span><i></i></div>
@@ -136,6 +140,34 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
   </div>
 </section>
 
+<!-- ASK THE ALIEN (js/ask.js + js/mind.js): answers from an index of his READMEs, baked at build time, on your device -->
+<section class="ask" id="ask" aria-labelledby="ask-title">
+  <div class="ask-inner">
+    <div class="ask-copy">
+      <p class="kicker"><span class="dot"></span> Interrogation room · reversed</p>
+      <h2 id="ask-title" class="split-h">Your turn.<br>Ask the alien.</h2>
+      <p class="lede">Ask what I build, whether I can build yours, or paste a whole job description: I score the fit line by line and show the proof. I answer from my own READMEs, indexed into this page. Nothing you type leaves your device.</p>
+      <p class="ask-how">No model, no server: BM25 over <span id="ask-n">300+</span> passages, a skill lexicon and a composer that admits what it can't prove.</p>
+    </div>
+    <div class="ask-console" id="ask-console">
+      <div class="ask-bar"><span>MOKDAVONY · ANSWERING MACHINE</span><span class="ask-state" id="ask-state">listening</span></div>
+      <form class="ask-form" id="ask-form" autocomplete="off">
+        <label for="ask-q" class="sr">Ask the alien a question, or paste a job description</label>
+        <textarea id="ask-q" rows="1" maxlength="6000" spellcheck="true" enterkeyhint="send" placeholder="Can he build multiplayer?"></textarea>
+        <button type="submit" class="ask-send" aria-label="Transmit"><span aria-hidden="true">▸</span></button>
+      </form>
+      <div class="ask-chips" id="ask-chips" aria-label="Suggested questions"></div>
+      <div class="ask-out" id="ask-out" aria-live="polite">
+        <dl class="ask-faq bench-nojs">
+          <dt>Can he build multiplayer?</dt><dd>Yes. Flow Arena has online rooms with rollback netcode over WebRTC; Monkey Post turns phones into controllers for up to six players; Skyrush Live runs one shared round for every phone.</dd>
+          <dt>What is his best AI work?</dt><dd>AutoWood Studio (a film studio an AI agent can run end to end), GOLIATH III (an agent with a brain-like memory) and the EMLUX protocol his agent fleets work under.</dd>
+          <dt>How do I reach him?</dt><dd><a href="https://github.com/plastic-dude" rel="noopener">github.com/plastic-dude</a>, or a sealed transmission at TX-09.</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- TL;DR -->
 <section id="tldr" class="tldr" hidden aria-labelledby="tldr-title">
   <div class="tldr-card">
@@ -143,10 +175,10 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
     <h2 id="tldr-title" tabindex="-1">David in 30 seconds</h2>
     <ul>
       <li><b>Film from code:</b> AutoWood Studio, a studio an AI agent can run (Fountain script to Blender and Remotion render to QA, on a CPU). Old Brain and Coin Kit make Shorts; Shotcraft is a deterministic camera engine.</li>
-      <li><b>Games:</b> Flow Arena, an elemental 1v1 fighter in three.js with integer frame data. <a href="https://flow-arena-beta.vercel.app" rel="noopener">Play it</a>. Also Meridian Aces (jet combat in Godot 4) and Monkey Post (Lagos street football).</li>
+      <li><b>Games:</b> Flow Arena, an elemental 1v1 fighter in three.js with integer frame data. <a href="https://flow-arena-beta.vercel.app" rel="noopener">Play it</a>. Also Meridian Aces (jet combat in Godot 4) and Monkey Post (Lagos street football, phones as controllers).</li>
       <li><b>Exact tools:</b> Stitch &amp; Scale (knitwear grading XS to 5XL), Terrafide (deforestation-free cocoa, Farm Passports with SHA-256).</li>
-      <li><b>For Uturu:</b> GOLIATH III (his personal OS with a brain-like memory), Campus Market, Ocha laundry, Festive Greetings, The Archive.</li>
-      <li><b>Agents:</b> runs fleets of AI agents under written protocols, lanes and quality gates; AiAware MCP server.</li>
+      <li><b>For Uturu and Nigeria:</b> GOLIATH III (his personal OS with a brain-like memory), Campus Market, Ocha laundry, Festive Greetings, The Archive, MoneyWey (1.4 million names on forgotten-money lists, one search).</li>
+      <li><b>Agents:</b> runs fleets of AI agents under written protocols, lanes and quality gates; Alienus, his own assistant; AiAware MCP server.</li><li><b>Ask:</b> <a href="#ask">Ask the alien</a> anything, or paste a job description for a line-by-line fit with proof.</li>
       <li><b>Based in:</b> Uturu, Nigeria (student at Abia State University). Claims residence on Uranus.</li>
     </ul>
     <div class="hero-cta">
@@ -445,7 +477,7 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
     <aside class="ex-note">
       <p class="fn">Field note</p>
       <p class="fn-text">An elemental 1v1 fighter for the browser: three.js and nothing else. Fighters are frozen data files with whole-number frame data at 60 fps, a shared 22-clip animation contract, and a determinism trace that no refactor is allowed to change.</p>
-      <ul class="facts"><li>Roster: Pluta and Charon (Water), Ceres (Earth); Merulo (Fire) and Neptoise (Air) next</li><li>Mobile-first landscape PWA, plays offline</li><li>Screens above: captured from the live game</li></ul>
+      <ul class="facts"><li>Online rooms with rollback netcode: a deterministic sim on both peers, up to 7 rollback frames, 30 s rejoin</li><li>Twelve fighters across Water, Earth, Fire and Air; couch and teams with up to 4 gamepads</li><li>Mobile-first landscape PWA, plays offline</li><li>Screens above: captured from the live game</li></ul>
       <ul class="stack"><li>three.js</li><li>JavaScript</li><li>PWA</li><li>Playwright</li></ul>
       <p class="links"><a class="btn sm primary" href="https://flow-arena-beta.vercel.app" rel="noopener"><span>Play the real game</span></a></p>
     </aside>
@@ -476,6 +508,68 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
       </div>
     </div>
   </div>
+
+  <!-- MONKEY POST (v4) -->
+  <article class="ex" id="ex-monkeypost" data-ex="monkeypost" aria-labelledby="mp-title">
+    <header class="ex-bar"><span class="ex-no">Artefact 12</span><span class="ex-name">Monkey Post</span><span class="ex-led early">v0.1 · sealed source</span></header>
+    <div class="ex-stage skin-mp">
+      <div class="mp">
+        <div class="mp-top"><span class="mp-logo">MONKEY<b>POST</b></span><span class="mp-tag">Lagos street football · 1v1 to 6v6 · mobile web</span></div>
+        <figure class="mp-shot"><img src="media/mp-mushin.webp" alt="Monkey Post: kick-off on Mushin Street, a commentator kid says 'Shine your eye, this one na serious match'" width="844" height="390" loading="lazy" decoding="async" id="mp-shot"><figcaption id="mp-cap">Mushin Street · kick-off</figcaption></figure>
+        <div class="mp-thumbs" role="group" aria-label="Arenas">
+          <button type="button" class="on" data-src="media/mp-mushin.webp" data-cap="Mushin Street · kick-off" aria-pressed="true">Mushin</button>
+          <button type="button" data-src="media/mp-bridge.webp" data-cap="Under the Bridge" aria-pressed="false">Bridge</button>
+          <button type="button" data-src="media/mp-beach.webp" data-cap="Alpha Beach · golden hour" aria-pressed="false">Beach</button>
+          <button type="button" data-src="media/mp-harmattan.webp" data-cap="Mushin in harmattan haze" aria-pressed="false">Harmattan</button>
+          <button type="button" data-src="media/mp-pad.webp" data-cap="A phone as the controller" aria-pressed="false">Phone pad</button>
+        </div>
+        <div class="mp-pace" data-mod-part="pace">
+          <h3 id="mp-title" class="mp-h">No crossbar. No referee. <span>The posts are paced by feet.</span></h3>
+          <p class="mp-rule">Before kick-off a captain paces the goal out, heel to toe. A cheeky CPU captain may shave half a pace. You can call <b>Ojoro!</b> to re-pace it. A ball over a post marker is a <i>high ball</i>: no goal, and disputable.</p>
+          <div class="mp-pitch" id="mp-pitch" aria-hidden="true"><svg viewBox="0 0 360 120" id="mp-svg"><line x1="10" y1="96" x2="350" y2="96" class="mp-line"/><g id="mp-feet"></g><g id="mp-posts"></g></svg></div>
+          <div class="mp-ctl"><button type="button" class="tbtn" id="mp-paceb">Pace the goal</button><button type="button" class="tbtn mp-ojoro" id="mp-ojoro" disabled>Ojoro!</button><span class="mp-read" id="mp-read" aria-live="polite">Six paces, agreed by both captains.</span></div>
+        </div>
+      </div>
+    </div>
+    <aside class="ex-note">
+      <p class="fn">Field note</p>
+      <p class="fn-text">Street football played the Lagos way. Lagos is the opponent too: black gutters stop play while someone fishes the ball out, danfo crossings pause the match, and NEPA takes light on night games until someone shouts <i>Up NEPA!</i></p>
+      <ul class="facts"><li>Phones as controllers: a PeerJS room with a QR code, each phone streaming its stick over WebRTC at up to 60 Hz</li><li>Real ball physics: drag, Magnus curve, spin and slip, rolling resistance per surface</li><li>60 fps on a mid-range Android: 40–55 draw calls per arena, a one-draw-call crowd</li><li>Every rule, arena and binding in data/*.json with a JSON Schema</li></ul>
+      <ul class="stack"><li>three.js r160</li><li>WebRTC</li><li>PeerJS</li><li>JSON Schema</li></ul>
+      <p class="links"><span class="pill">private · screens from the repo</span></p>
+    </aside>
+  </article>
+
+  <!-- MERIDIAN ACES (v4) -->
+  <article class="ex" id="ex-meridian" data-ex="meridian" aria-labelledby="ma-title">
+    <header class="ex-bar"><span class="ex-no">Artefact 13</span><span class="ex-name">Meridian Aces</span><span class="ex-led early">v0.2 · Mission 1 · sealed source</span></header>
+    <div class="ex-stage skin-ma">
+      <div class="ma">
+        <div class="ma-brief">
+          <p class="ma-k">CAMPAIGN · MISSION 1</p>
+          <h3 id="ma-title" class="ma-h">First Light</h3>
+          <p class="ma-story">The Free Republic of Ambrel and the Vorund Hegemony kept an uneasy peace across the Meridian Sea, until the Hegemony's 3rd Carrier Group crossed the Meridian Line at dawn. You are WREN, a pilot with eleven hours in type, and Kestrel Squadron is all that made it into the air.</p>
+          <ol class="ma-obj"><li><b>01</b> Intercept two waves of Kr-29 "Rook" fighters</li><li><b>02</b> Sink the carrier CV Grauhammer</li><li><b>03</b> Bring JUNIPER home</li></ol>
+          <p class="ma-load">FA-37 KESTREL · GUN · RADAR MISSILES · FLARES</p>
+        </div>
+        <div class="ma-view">
+          <canvas id="ma-canvas" class="ma-canvas" width="640" height="360" aria-label="The Meridian Sea at dawn, drawn at the render scale of the chosen preset"></canvas>
+          <div class="ma-hud" aria-hidden="true"><span class="ma-spd">SPD <b id="ma-spd">412</b></span><span class="ma-alt">ALT <b id="ma-alt">1800</b></span><span class="ma-lock" id="ma-lock">LOCK</span></div>
+          <div class="ma-presets" role="group" aria-label="Graphics preset">
+            <button type="button" data-p="low" aria-pressed="false">Low</button><button type="button" data-p="medium" aria-pressed="false">Medium</button><button type="button" data-p="high" aria-pressed="true" class="on">High</button><button type="button" data-p="ultra" aria-pressed="false">Ultra</button>
+          </div>
+          <p class="ma-read" id="ma-read" aria-live="polite">High: full render scale, sharp shadows, full spray.</p>
+        </div>
+      </div>
+    </div>
+    <aside class="ex-note">
+      <p class="fn">Field note</p>
+      <p class="fn-text">Cinematic jet combat in Godot 4, playable end to end. Every preset renders the same models, sky and ocean; lower presets only render them more cheaply. Low is built for Intel UHD-class integrated graphics and keeps the full look at a lower render scale. The view above follows the same rule: one scene, four costs.</p>
+      <ul class="facts"><li>Pitch, roll, yaw, afterburner, G-effects and stall</li><li>Radar-guided missiles with lock-on, flares, a wingman who fights</li><li>An original score and every sound effect synthesized from scratch in Python</li><li>Full gamepad support with rumble; Windows build of Mission 1</li></ul>
+      <ul class="stack"><li>Godot 4</li><li>GDScript</li><li>GL Compatibility · Forward+</li><li>Python · numpy</li></ul>
+      <p class="links"><span class="pill">private · Windows build</span></p>
+    </aside>
+  </article>
 </section>
 
 <!-- ============ TX-03 EXACT ============ -->
@@ -820,6 +914,37 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
     </aside>
   </article>
 
+  <!-- MONEYWEY (v4) -->
+  <article class="ex" id="ex-moneywey" data-ex="moneywey" aria-labelledby="mw-title">
+    <header class="ex-bar"><span class="ex-no">Artefact 14</span><span class="ex-name">MoneyWey</span><span class="ex-led live">public repo</span></header>
+    <div class="ex-stage skin-mw">
+      <div class="mw">
+        <div class="mw-top"><span class="mw-logo">Money<b>Wey</b></span><span class="mw-k">₦ · dormant accounts · dividends · pensions</span></div>
+        <h3 id="mw-title" class="mw-h">Money wey dey wait you.</h3>
+        <p class="mw-sub">Every bank, company and pension fund posts its own list of forgotten money, as a PDF on its own site, so almost nobody checks. MoneyWey puts <b>1,409,983 names</b> in one search.</p>
+        <div class="mw-bars" aria-label="Records by kind, 25 December 2026">
+          <div style="--w:100%"><span>Bank dormant accounts</span><b>849,684</b><small>12 banks</small></div>
+          <div style="--w:38.8%"><span>Unclaimed dividends</span><b>329,849</b><small>14 companies</small></div>
+          <div style="--w:19.5%"><span>Uncredited pensions · workers</span><b>165,579</b><small>15 PFAs</small></div>
+          <div style="--w:7.6%"><span>Uncredited pensions · employers</span><b>64,871</b><small>17 PFAs</small></div>
+        </div>
+        <div class="mw-try" data-mod-part="search">
+          <label for="mw-q" class="mw-lab">How the search finds you <small>(a working miniature, on synthetic names)</small></label>
+          <input id="mw-q" type="text" value="Mr Emmanuel Omeje" autocomplete="off" spellcheck="false" maxlength="60">
+          <ol class="mw-steps" id="mw-steps"><li>Type a name above: titles go, order stops mattering, and only one small shard is fetched.</li></ol>
+          <ul class="mw-hits" id="mw-hits" aria-live="polite"></ul>
+        </div>
+      </div>
+    </div>
+    <aside class="ex-note">
+      <p class="fn">Field note</p>
+      <p class="fn-text">A fetch script downloads every published list, converts the PDFs, and a Python builder parses them into small JSON shards keyed by the first letters of each name word. The page loads only the shard a search needs, about 500 KB compressed at most. Names are never sent to a server.</p>
+      <ul class="facts"><li>Name-order tolerant: "Emmanuel Omeje" finds "OMEJE, EMMANUEL"</li><li>Estates of late holders tagged, so families see the next-of-kin route</li><li>Account numbers, amounts and balances dropped, even where a list printed them</li><li>Never asks for a PIN or OTP, never charges for access to your own money</li></ul>
+      <ul class="stack"><li>Python</li><li>pdftotext</li><li>Static JSON shards</li><li>Vercel</li></ul>
+      <p class="links"><a class="btn sm primary" href="https://github.com/plastic-dude/moneywey" rel="noopener"><span>Read the repo</span></a></p>
+    </aside>
+  </article>
+
   <!-- ALSO SHIPPED -->
   <div class="also" id="also">
     <h3 class="also-h">Also shipped from the field station</h3>
@@ -830,9 +955,6 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
       <li class="also-card prank"><figure><img src="media/usps-d-s.webp" alt="USPS-style tracking page replica" width="560" height="350" loading="lazy" decoding="async"><span class="prank-tag">PRANK BUILD</span></figure><h4>USPS-delivery</h4><p>A playful, high-fidelity parcel-tracking simulation for private pranks: real road routes, a wall-clock that moves the truck, and a delivery-exception banner on cue. Not affiliated with USPS.</p><span class="pill">private</span></li>
       <li class="also-card text"><h4>SearchPulse</h4><p>Keyword and question research from 14 platforms plus trends from 7 key-less sources, streamed as it lands. Its README benchmark: 1,493 unique phrases from 598 live requests in 12 s.</p><span class="pill">private</span></li>
       <li class="also-card text"><h4>ScopeSnap</h4><p>GHG Protocol-aligned supplier emissions reports for SB 253 and CSRD requests.</p><span class="pill">private</span></li>
-      <li class="also-card text"><h4>MoneyWey</h4><p>Money wey dey wait you: one search across 1,409,983 names on the forgotten-money lists published in Nigeria (dormant bank accounts, unclaimed dividends, uncredited pensions). The search runs in the browser, and account numbers and balances are dropped.</p><a href="https://github.com/plastic-dude/moneywey" rel="noopener">Repo ↗</a></li>
-      <li class="also-card text"><h4>Meridian Aces</h4><p>Cinematic jet combat in Godot 4. Mission 1, <i>First Light</i>: fly the FA-37 Kestrel through two waves of fighters and sink the carrier CV Grauhammer, with an original score synthesized from scratch and a Low preset built for integrated graphics.</p><span class="pill">private</span></li>
-      <li class="also-card text"><h4>Monkey Post</h4><p>Lagos street football, 1v1 to 6v6, in three.js for mobile web: posts paced out by feet, no crossbar, no referee, <i>Ojoro!</i> calls, black gutters, danfo crossings and NEPA taking light. Phones work as controllers.</p><span class="pill">private</span></li>
       <li class="also-card text"><h4>Unburden</h4><p>Closes the nagging open loops draining your time, money and headspace: calm relief sprints, hidden-cost tracking and ready-to-send unblocker scripts.</p><span class="pill">private</span></li>
     </ul>
   </div>
@@ -864,6 +986,7 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
       <article class="mini"><h3>EMLUX Protocol</h3><p>A boot and shutdown sequence for Claude, Kimi, Replit and Manus sessions, with 14 quality rules and a manifest of every repo's state. Sister repos give each agent a lane: docs integrity, asset provenance, quality gates, and <em>braincells</em>, a knowledge graph where every note carries its confidence, source and last-verified date.</p></article>
       <article class="mini"><h3>AiAware <span class="pill">public · parked</span></h3><p>An MCP server that lets AI coding tools feel the machine: CPU, memory, battery, disk, network, plus what you say ("my network feels slow"), verified against real readings with a confidence score. 11 tools. You met it at intake. <a href="https://github.com/plastic-dude/AiAware" rel="noopener">Repo</a></p></article>
       <article class="mini"><h3>The Tree of Knowledge <span class="pill">public</span></h3><p>An immortal skills library for agents whose sandboxes forget: 33,847 skills across 12 branches, with checkpoint and recover scripts. <a href="https://github.com/plastic-dude/DAVID-skills-immortal" rel="noopener">Repo</a></p></article>
+      <article class="mini"><h3>Alienus <span class="pill">private · built</span></h3><p>His personal AI assistant on Telegram. Quota-true model routing (real limits learned from each provider, Gemma 4 by default, a reply guaranteed), a permanent chat archive, and a memory he controls, mirrored to its own repository. 194 tests; every service a free tier, and no code path that can pay for anything.</p></article>
       <blockquote class="law-q"><p>"Claims are not verification. Don't write 'fixed' without reproducing it."</p><footer>one of the rules his agents work under</footer></blockquote>
     </div>
   </div>
@@ -946,7 +1069,8 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
         <dl>
           <div><dt>Written, designed and compiled by</dt><dd>David Mokwunye<small>known on Uranus as MOKDAVONY</small></dd></div>
           <div><dt>Filmed on location</dt><dd>Abia State University, Uturu</dd></div>
-          <div><dt>Starring</dt><dd><span class="rn">AutoWood Studio</span>&nbsp;· <span class="rn">Old Brain</span>&nbsp;· <span class="rn">Coin Kit</span>&nbsp;· <span class="rn">Shotcraft</span>&nbsp;· <span class="rn">Flow Arena</span>&nbsp;· <span class="rn">Stitch &amp; Scale</span>&nbsp;· <span class="rn">Terrafide</span>&nbsp;· <span class="rn">GOLIATH</span>&nbsp;· <span class="rn">Campus Market</span>&nbsp;· <span class="rn">Ocha</span>&nbsp;· <span class="rn">Festive Greetings</span>&nbsp;· <span class="rn">The Archive</span>&nbsp;· <span class="rn">Dealer-seal</span>&nbsp;· <span class="rn">Skyrush</span></dd></div>
+          <div><dt>Starring</dt><dd><span class="rn">AutoWood Studio</span>&nbsp;· <span class="rn">Old Brain</span>&nbsp;· <span class="rn">Coin Kit</span>&nbsp;· <span class="rn">Shotcraft</span>&nbsp;· <span class="rn">Flow Arena</span>&nbsp;· <span class="rn">Stitch &amp; Scale</span>&nbsp;· <span class="rn">Terrafide</span>&nbsp;· <span class="rn">GOLIATH</span>&nbsp;· <span class="rn">Campus Market</span>&nbsp;· <span class="rn">Ocha</span>&nbsp;· <span class="rn">Festive Greetings</span>&nbsp;· <span class="rn">The Archive</span>&nbsp;· <span class="rn">Dealer-seal</span>&nbsp;· <span class="rn">Skyrush</span>&nbsp;· <span class="rn">Monkey Post</span>&nbsp;· <span class="rn">Meridian Aces</span>&nbsp;· <span class="rn">MoneyWey</span></dd></div>
+          <div class="roll-you" id="roll-you" hidden><dt>And introducing</dt><dd id="roll-you-dd">You</dd></div>
           <div><dt>Supporting cast</dt><dd>The hive: Claude, Kimi, Replit and Manus sessions, working under EMLUX law</dd></div>
           <div><dt>Sky</dt><dd>One fragment shader, raw WebGL</dd></div>
           <div><dt>Motion</dt><dd>GSAP, served from this repository</dd></div>
@@ -972,9 +1096,17 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
     <div class="roll-ui"><button type="button" class="tbtn" id="roll-btn" hidden>Pause the credits</button></div>
   </div>
 
+  <div class="yourcut" id="yourcut" aria-labelledby="yc-title">
+    <p class="ch-no"><span>TX-10b</span><i></i><span>Your cut</span></p>
+    <h2 id="yc-title" class="yc-h">The film you actually watched.</h2>
+    <p class="bench-small">Composed from this visit, in this tab, and forgotten when it closes.</p>
+    <ol class="yc-list" id="yc-list"><li class="bench-nojs">With JavaScript on, this is the part of the credits written about you.</li></ol>
+  </div>
+
   <div class="ends" id="ends">
     <p class="ends-k">Uranus ▸ Earth · signal closing</p>
     <p class="ends-h">Transmission ends.</p>
+    <p class="ends-you" id="ends-you" hidden></p>
     <p class="ends-sub">Replies are read in Uturu: <a href="https://github.com/plastic-dude" rel="noopener">github.com/plastic-dude</a>, or a <a href="#contact">sealed transmission</a>.</p>
     <p class="ends-cta"><a class="btn sm" href="#top"><span>Rewind to the first frame</span></a></p>
   </div>
@@ -984,7 +1116,7 @@ setTimeout(function(){if(!window.__booted)d.classList.remove('intro','intro-shor
 
 <footer class="foot">
   <p>© David Mokwunye · Hand-built: no framework, no tracking, no third-party requests. Screens are captured from his live products and repositories, December 2026.</p>
-  <p class="secrets-line">Secrets found: <span id="secret-count">0</span>/<span class="secret-total">15</span> · <button type="button" class="linkish" id="print-btn">Print the dossier</button> · <a href="lite.html">Text-only version</a> · <a href="david.txt">david.txt</a></p>
+  <p class="secrets-line">Secrets found: <span id="secret-count">0</span>/<span class="secret-total">20</span> · <button type="button" class="linkish" id="print-btn">Print the dossier</button> · <a href="lite.html">Text-only version</a> · <a href="david.txt">david.txt</a></p>
 </footer>
 
 <!-- overlays -->

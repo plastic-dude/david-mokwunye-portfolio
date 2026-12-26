@@ -25,7 +25,7 @@ const FORTUNES = [
   'AI becomes aware of what it cannot see.  — AiAware',
 ];
 
-const EXHIBITS = { skyrush: 'bench-skyrush', autowood: 'ex-autowood', oldbrain: 'ex-oldbrain', coin: 'ex-oldbrain', shotcraft: 'ex-shotcraft', flow: 'ex-flow', stitch: 'ex-stitch', emlux: 'ex-stitch', terrafide: 'ex-terrafide', goliath: 'ex-goliath', campus: 'ex-campus', ocha: 'ex-ocha', festive: 'ex-festive', archive: 'ex-archive', also: 'also', hive: 'hive', galaxy: 'galaxy', law: 'law', human: 'human', contact: 'contact' };
+const EXHIBITS = { ask: 'ask', monkeypost: 'ex-monkeypost', meridian: 'ex-meridian', moneywey: 'ex-moneywey', skyrush: 'bench-skyrush', autowood: 'ex-autowood', oldbrain: 'ex-oldbrain', coin: 'ex-oldbrain', shotcraft: 'ex-shotcraft', flow: 'ex-flow', stitch: 'ex-stitch', emlux: 'ex-stitch', terrafide: 'ex-terrafide', goliath: 'ex-goliath', campus: 'ex-campus', ocha: 'ex-ocha', festive: 'ex-festive', archive: 'ex-archive', also: 'also', hive: 'hive', galaxy: 'galaxy', law: 'law', human: 'human', contact: 'contact' };
 
 const CMDS = {
   help: { d: 'list commands', f() {
@@ -83,6 +83,14 @@ const CMDS = {
   rush: { d: 'one-screen summary', f() { close(); rush(true); } },
   secrets: { d: 'secrets found', f() { const s = store.get('secrets', []); line(`${s.length}/${Object.keys(SECRETS).length} found${s.length ? ': ' + s.join(', ') : ''}`); } },
   github: { d: 'open a channel', f() { print('<a href="https://github.com/plastic-dude" rel="noopener">https://github.com/plastic-dude</a>  (the only verified frequency)'); } },
+  ask: { d: 'ask <question>  ask the alien (answers from his READMEs)', async f(a) {
+    if (!a.length) { close(); (await import('./ask.js')).open(); return; }
+    line((await (await import('./ask.js')).text(a.join(' '))));
+  } },
+  match: { d: 'match <job description>  mission match, line by line', async f(a) {
+    if (!a.length) { line('paste a job description after `match`, or open the Ask panel (press /) and paste it there.', 'm'); return; }
+    line(await (await import('./ask.js')).text(a.join(' ').split(/[,;]|\s-\s/).join('\n'), { job: true }));
+  } },
   hire: { d: 'how to reach David', f() { CMDS.github.f(); print('or seal an encrypted message: <a href="#contact">TX-09 · open a channel</a> (encrypted on your device; only David can read it)'); } },
   trailer: { d: 'the site films itself (one minute; any key cuts)', async f() { close(); (await import('./trailer.js')).roll(); } },
   curl: { d: 'curl david.txt  the alien as plain text', async f(a) {

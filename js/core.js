@@ -108,6 +108,9 @@ export const SECRETS = {
   uranus: 'Poked Uranus', truename: 'Learned the true name', sudo: 'Tried to become root', decode: 'Decoded the transmission', beans: 'Summoned the beans', spell: 'Spoke a word the page knows',
   trailer: 'Let the site film itself', curl: 'Curled the alien', fight: 'Answered a fight link', slate: 'Found the director\'s slate',
   juice: 'Remembered Juice WRLD · 999',
+  // v4: one per new exhibit or brain (js/discover.js, js/mind.js, js/ex/monkeypost.js)
+  alienus: 'Met Alienus, the real assistant', challenge: 'Challenged the alien to a duel', nepa: 'Survived NEPA taking light',
+  foxtwo: 'Called Fox Two', ojoro: 'Called Ojoro on a cheating captain',
 };
 export function secret(id) {
   const found = store.get('secrets', []);

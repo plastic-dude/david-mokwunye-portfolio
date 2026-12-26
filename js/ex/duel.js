@@ -350,6 +350,7 @@ export default function duel(node) {
     stage.classList.toggle('replaying', m === 'replay');
     [fight, demo, replay, nudge, send].forEach(b => { b.disabled = true; });
     if (m === 'live') stage.focus({ preventScroll: true });
+    emit('act', { k: 'duel', m }); // the director counts bouts and replays (js/director.js)
     run();
   }
   async function finish() {

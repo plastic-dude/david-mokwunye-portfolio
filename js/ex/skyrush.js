@@ -96,7 +96,7 @@ export default function skyrush(node) {
     const tCrash = Math.log(R.m) / K; // real seconds Skyrush would fly
     const speed = Math.max(4, Math.ceil(tCrash / 7)); // a long round still lands within ~7 s here
     sub.textContent = `flying · clock ×${speed}`;
-    emit('sfx', { k: 'takeoff' });
+    emit('sfx', { k: 'takeoff' }); emit('act', { k: 'skyrush', m: R.m });
     if (!anim) { finish(tCrash); return; }
     const t0 = performance.now(); let last = 0;
     const tick = now => {

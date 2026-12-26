@@ -103,6 +103,31 @@ async function intro() {
     await V.loadImage('alien', 'media/david-alien.webp');
     await document.fonts?.load?.('800 100px Unbounded').catch(() => {});
     V.place('burst'); V.P.alpha = 0; V.P.spread = 1.4;
+    // v4 arrival: the swarm prints the page (js/arrival.js). Needs every hero face loaded so the dots land
+    // exactly where the type will; if anything is missing it falls back to the v3 opening below.
+    let A = null;
+    if (full && state.tier >= 2 && V.swarm) {
+      await Promise.race([document.fonts?.ready, new Promise(r => setTimeout(r, 1200))]);
+      A = await import('./arrival.js').catch(() => null);
+      if (A && !A.prepare(V)) A = null;
+    }
+    if (A) {
+      tl.to('.boot-line', { scaleX: 1, duration: .9, ease: 'expo.out' }, 0)
+        .to(counter, { v: 100, duration: 3.0, ease: 'power1.inOut', onUpdate: () => { pct.textContent = String(Math.round(counter.v)).padStart(3, '0'); } }, 0)
+        .to(V.P, { alpha: 1, duration: 1.1, ease: 'power2.out' }, .1)
+        .call(() => { V.morph('img:alien', { dur: 1.4, spread: 1.1 }); }, null, .15).call(setStatus('receiving signal'), null, .15)
+        .call(() => { V.morph('txt:MOKDAVONY', { dur: 1.0, spread: .9 }); V.glitch(.6); }, null, 1.55).call(setStatus('decoding true name'), null, 1.55)
+        .call(() => { V.morph('txt:DAVID', { dur: .8, spread: .7 }); V.glitch(1); }, null, 2.35).call(setStatus('translating for humans'), null, 2.35)
+        .call(setStatus('printing the page'), null, 2.95)
+        .to('.boot-top,.boot-bottom,.boot-skip', { opacity: 0, duration: .4, ease: 'power2.in' }, 3.0)
+        .to('.boot-line', { scaleY: 400, opacity: 0, duration: .9, ease: 'expo.in' }, 2.95)
+        .call(() => { boot.style.pointerEvents = 'none'; V.morph('page', { dur: 1.45, spread: 1.3, alpha: .95 }); V.glitch(.35); }, null, 3.05)
+        .to(V.S, { intro: 1, duration: 2.0, ease: 'expo.inOut' }, 3.05)
+        .call(() => heroPrint(A), null, 4.45)
+        .call(done, null, 4.5)
+        .call(() => { V.morph('ring', { dur: 2.0, spread: 2.2, alpha: .55, tether: ringTether }); }, null, 4.95);
+      return tl;
+    }
     if (full) {
       tl.to('.boot-line', { scaleX: 1, duration: .9, ease: 'expo.out' }, 0)
         .to(counter, { v: 100, duration: 3.9, ease: 'power1.inOut', onUpdate: () => { pct.textContent = String(Math.round(counter.v)).padStart(3, '0'); } }, 0)
@@ -145,6 +170,17 @@ function halftoneFace(boot, wait) {
 }
 
 let heroScrollOn = false;
+// v4: the hero arrives already in place (the swarm printed it); the print head reveals it, then the same
+// scroll-away scene and weight morph as heroIn are built on top
+function heroPrint(A) {
+  const title = $('#hero-title');
+  A.print(gsap, () => {
+    if (state.tier > 0 && !heroScrollOn) { heroScrollOn = true; heroScroll(); }
+    let chars = null;
+    if (Split && state.tier >= 2 && !state.touch) { const sp = new Split(title.querySelectorAll('.ht-line'), { type: 'chars', charsClass: 'ch' }); chars = sp.chars; title._chars = chars; }
+    heroType(chars);
+  });
+}
 function heroIn(delay = 0) {
   root.classList.remove('intro', 'intro-short');
   const title = $('#hero-title');

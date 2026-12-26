@@ -99,7 +99,8 @@ void main(){vec2 c=gl_PointCoord-.5;float d=length(c);float a=smoothstep(.5,.24,
 // reads sharp while costing ~half the fragments of 1:1), 30 fps.
 // sky = resolution of the sky shader alone (CSS px), when lower than res: the nebula and stars are
 // soft, so they are shaded small and stretched, while the particles are drawn at full density.
-const PER_TIER = { 1: { n: 0, res: .75, size: 2.2, cap: 33, rest: 84 }, 2: { n: 5200, res: 2, sky: 1, size: 2.1, cap: 0 }, 3: { n: 9000, res: 2, sky: 1.5, size: 2, cap: 0 } };
+// tier 3 carries 12,000 particles since v4: enough for the swarm to print the hero's own type at arrival (js/arrival.js)
+const PER_TIER = { 1: { n: 0, res: .75, size: 2.2, cap: 33, rest: 84 }, 2: { n: 5200, res: 2, sky: 1, size: 2.1, cap: 0 }, 3: { n: 12000, res: 2, sky: 1.5, size: 2, cap: 0 } };
 const pxRes = r => Math.max(.5, Math.min(window.devicePixelRatio || 1, r));
 
 export function initVoid() {
@@ -310,6 +311,17 @@ export function initVoid() {
     if (s) cache[name] = s;
     return s;
   }
+  // v4: any drawing in screen space (CSS px, the viewport's own coordinates) becomes a shape, sampled at
+  // k canvas pixels per CSS pixel. arrival.js draws the hero's real type here, at the real positions.
+  function paint(name, draw, k = 1) {
+    const r = canvas.getBoundingClientRect(), cw = r.width || innerWidth, ch = r.height || innerHeight;
+    off.width = Math.max(1, Math.round(cw * k)); off.height = Math.max(1, Math.round(ch * k));
+    octx.setTransform(1, 0, 0, 1, 0, 0); octx.clearRect(0, 0, off.width, off.height);
+    octx.save(); octx.scale(k, k); draw(octx, cw, ch); octx.restore();
+    const s = sampleCanvas(off.width, off.height, 2 * aspect, 0, 0, (rr, g, b, a) => a > 80 ? .5 + .5 * a / 255 : 0);
+    if (s) cache[name] = s;
+    return !!s;
+  }
   function loadImage(name, src) { return new Promise(res => { const im = new Image(); im.decoding = 'async'; im.onload = () => res(im); im.onerror = () => res(null); im.src = src; images[name] = im; }); }
 
   function upload() {
@@ -420,7 +432,7 @@ export function initVoid() {
   kick();
 
   return {
-    ok: true, P, S, morph, shape, loadImage, kick,
+    ok: true, P, S, morph, shape, loadImage, kick, paint, get swarm() { return swarmOn; },
     // CSS px -> world units (y up, centre 0); the canvas is fixed at the top of the viewport
     worldY(vy) { return 1 - 2 * vy / cssH; }, worldLen(px) { return 2 * px / cssH; }, get aspect() { return aspect; },
     glitch(v = 1) { S.glitch = v; },

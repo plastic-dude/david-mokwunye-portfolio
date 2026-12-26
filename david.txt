@@ -19,7 +19,7 @@ Came to study humans, so he built the things they use.
   [1;38;5;154m▸[0m Flow Arena         elemental 1v1 browser fighter, three.js, integer frame data at 60 fps
   [1;38;5;154m▸[0m Skyrush            free-to-play crash game with a provably fair round (SHA-256 commit, SHA-512 reveal)
   [1;38;5;154m▸[0m Meridian Aces      cinematic jet combat in Godot 4: Mission 1, First Light
-  [1;38;5;154m▸[0m Monkey Post        Lagos 3v3 street football in three.js: paced posts, no crossbar, Ojoro calls
+  [1;38;5;154m▸[0m Monkey Post        Lagos street football in three.js: paced posts, no crossbar, phones as controllers
   [1;38;5;154m▸[0m Stitch & Scale     knitwear grading XS to 5XL from one gauge, local-first
   [1;38;5;154m▸[0m Terrafide          deforestation-free cocoa: walked plots, Farm Passports sealed with SHA-256
   [1;38;5;154m▸[0m GOLIATH III        a personal student OS with a brain-like memory
@@ -33,6 +33,7 @@ Came to study humans, so he built the things they use.
   [1;38;5;154m▸[0m Unburden           closes nagging open loops: relief sprints, hidden costs, unblocker scripts
   [1;38;5;154m▸[0m AiAware            MCP server that lets AI coding tools feel the machine they run on
   [1;38;5;154m▸[0m EMLUX              protocols, lanes and quality gates for fleets of AI agents
+  [1;38;5;154m▸[0m Alienus            his own AI assistant on Telegram: quota-true model routing, a memory he controls
 
 [38;5;116mPUBLIC REPOSITORIES[0m[38;5;245m  (private ones are described, never linked)[0m
   https://github.com/plastic-dude/AiAware

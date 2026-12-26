@@ -1,0 +1,1168 @@
+{
+ "_": "Curated knowledge for Ask the alien (js/ask.js + js/mind.js). Every fact here is lifted from the README of the repository it names (private repos are described, never linked) or from this site's own exhibits. tools/build-mind.mjs bakes it, plus the site's text and the public READMEs, into js/mind-data.js.",
+ "profile": {
+  "name": "David Mokwunye",
+  "aka": [
+   "David the Alien",
+   "MOKDAVONY",
+   "plastic-dude"
+  ],
+  "where": "Uturu, Abia State, Nigeria: a student at Abia State University (ABSU). Claims residence on Uranus.",
+  "github": "https://github.com/plastic-dude",
+  "since": "2026-07",
+  "summary": "I build AI agents, film and animation engines from code, browser games and tools for humans, mostly in TypeScript, JavaScript and Python, and I ship them: most of what you see here is live."
+ },
+ "skills": {
+  "multiplayer": {
+   "label": "multiplayer and netcode",
+   "words": [
+    "multiplayer",
+    "multi-player",
+    "online",
+    "netcode",
+    "rollback",
+    "peer-to-peer",
+    "p2p",
+    "peerjs",
+    "webrtc",
+    "realtime",
+    "real-time",
+    "websocket",
+    "websockets",
+    "sse",
+    "server-sent",
+    "co-op",
+    "coop",
+    "lobby",
+    "matchmaking",
+    "pvp",
+    "versus",
+    "shared round",
+    "local co-op",
+    "split-screen",
+    "controllers"
+   ]
+  },
+  "games": {
+   "label": "game development",
+   "words": [
+    "game",
+    "games",
+    "gamedev",
+    "game dev",
+    "gameplay",
+    "fighter",
+    "fighting",
+    "arcade",
+    "combat",
+    "player",
+    "players",
+    "level design",
+    "physics"
+   ]
+  },
+  "webgl": {
+   "label": "3D and real-time graphics",
+   "words": [
+    "3d",
+    "three.js",
+    "threejs",
+    "webgl",
+    "shader",
+    "shaders",
+    "glsl",
+    "gpu",
+    "graphics",
+    "rendering",
+    "real-time graphics",
+    "particles",
+    "canvas",
+    "webgpu"
+   ]
+  },
+  "godot": {
+   "label": "Godot and GDScript",
+   "words": [
+    "godot",
+    "gdscript",
+    "godot 4"
+   ]
+  },
+  "film": {
+   "label": "film, video and animation from code",
+   "words": [
+    "film",
+    "video",
+    "animation",
+    "animator",
+    "remotion",
+    "blender",
+    "ffmpeg",
+    "render",
+    "renders",
+    "camera",
+    "cinematic",
+    "shorts",
+    "youtube",
+    "motion graphics",
+    "storyboard",
+    "vfx",
+    "editing",
+    "moviepy"
+   ]
+  },
+  "ai": {
+   "label": "AI agents and LLM systems",
+   "words": [
+    "ai",
+    "artificial intelligence",
+    "agent",
+    "agents",
+    "agentic",
+    "llm",
+    "llms",
+    "gpt",
+    "openai",
+    "claude",
+    "kimi",
+    "gemini",
+    "gemma",
+    "mcp",
+    "model context protocol",
+    "prompt",
+    "prompting",
+    "rag",
+    "embedding",
+    "embeddings",
+    "pgvector",
+    "chatbot",
+    "assistant",
+    "autonomous",
+    "machine learning",
+    "ml",
+    "nlp",
+    "tts",
+    "whisper",
+    "genai",
+    "generative"
+   ]
+  },
+  "python": {
+   "label": "Python",
+   "words": [
+    "python",
+    "numpy",
+    "scipy",
+    "fastapi",
+    "pandas",
+    "pillow",
+    "django",
+    "flask",
+    "py"
+   ]
+  },
+  "typescript": {
+   "label": "TypeScript",
+   "words": [
+    "typescript",
+    "ts",
+    "tsx",
+    "type-safe"
+   ]
+  },
+  "javascript": {
+   "label": "JavaScript and Node",
+   "words": [
+    "javascript",
+    "js",
+    "node",
+    "nodejs",
+    "node.js",
+    "es modules",
+    "vanilla",
+    "deno",
+    "ecmascript"
+   ]
+  },
+  "react": {
+   "label": "React and modern front-ends",
+   "words": [
+    "react",
+    "react 19",
+    "vite",
+    "zustand",
+    "next.js",
+    "nextjs",
+    "astro",
+    "frontend",
+    "front-end",
+    "front end",
+    "spa",
+    "html",
+    "css",
+    "tailwind",
+    "web app",
+    "web apps",
+    "ui"
+   ]
+  },
+  "backend": {
+   "label": "back-ends, APIs and databases",
+   "words": [
+    "backend",
+    "back-end",
+    "back end",
+    "api",
+    "apis",
+    "rest",
+    "server",
+    "serverless",
+    "supabase",
+    "postgres",
+    "postgresql",
+    "postgis",
+    "redis",
+    "upstash",
+    "database",
+    "databases",
+    "sql",
+    "sqlite",
+    "turso",
+    "libsql",
+    "edge functions",
+    "full-stack",
+    "fullstack",
+    "full stack"
+   ]
+  },
+  "security": {
+   "label": "cryptography, integrity and security",
+   "words": [
+    "security",
+    "secure",
+    "cryptography",
+    "crypto",
+    "encryption",
+    "encrypt",
+    "sha-256",
+    "sha256",
+    "sha-512",
+    "hash",
+    "hashing",
+    "hmac",
+    "webcrypto",
+    "signature",
+    "signatures",
+    "audit",
+    "audit trail",
+    "passkeys",
+    "passkey",
+    "webauthn",
+    "ecdh",
+    "aes",
+    "privacy",
+    "tamper",
+    "integrity",
+    "provably fair"
+   ]
+  },
+  "fintech": {
+   "label": "money, payments and ledgers",
+   "words": [
+    "fintech",
+    "payments",
+    "payment",
+    "paystack",
+    "stripe",
+    "money",
+    "ledger",
+    "ledgers",
+    "finance",
+    "financial",
+    "credit",
+    "banking",
+    "bank",
+    "dividends",
+    "pensions",
+    "naira",
+    "stablecoins",
+    "checkout"
+   ]
+  },
+  "data": {
+   "label": "data pipelines, parsing and search",
+   "words": [
+    "data",
+    "pipeline",
+    "pipelines",
+    "etl",
+    "parsing",
+    "parser",
+    "pdf",
+    "scraping",
+    "scraper",
+    "ingestion",
+    "search",
+    "indexing",
+    "index",
+    "analytics",
+    "trends",
+    "dataset",
+    "spreadsheet",
+    "spreadsheets",
+    "csv",
+    "json"
+   ]
+  },
+  "geo": {
+   "label": "maps and geospatial",
+   "words": [
+    "map",
+    "maps",
+    "gis",
+    "geospatial",
+    "geo",
+    "maplibre",
+    "postgis",
+    "earth engine",
+    "satellite",
+    "leaflet",
+    "openstreetmap",
+    "polygon"
+   ]
+  },
+  "mobile": {
+   "label": "mobile web and PWAs",
+   "words": [
+    "mobile",
+    "pwa",
+    "pwas",
+    "offline",
+    "offline-first",
+    "phone",
+    "phones",
+    "android",
+    "ios",
+    "iphone",
+    "responsive",
+    "touch",
+    "installable",
+    "low-end"
+   ]
+  },
+  "testing": {
+   "label": "testing, QA and determinism",
+   "words": [
+    "testing",
+    "tests",
+    "test",
+    "unit tests",
+    "playwright",
+    "qa",
+    "quality",
+    "deterministic",
+    "determinism",
+    "verification",
+    "regression",
+    "tdd",
+    "e2e",
+    "end-to-end"
+   ]
+  },
+  "devops": {
+   "label": "CI/CD and deployment",
+   "words": [
+    "ci",
+    "cd",
+    "ci/cd",
+    "github actions",
+    "actions",
+    "deploy",
+    "deployment",
+    "devops",
+    "vercel",
+    "netlify",
+    "workflow",
+    "workflows",
+    "docker",
+    "cloud",
+    "hosting"
+   ]
+  },
+  "performance": {
+   "label": "performance on low-end devices",
+   "words": [
+    "performance",
+    "optimisation",
+    "optimization",
+    "fps",
+    "frame rate",
+    "60 fps",
+    "low-end",
+    "lightweight",
+    "fast",
+    "bundle size",
+    "profiling",
+    "smooth"
+   ]
+  },
+  "audio": {
+   "label": "audio and voice",
+   "words": [
+    "audio",
+    "sound",
+    "music",
+    "webaudio",
+    "web audio",
+    "voice",
+    "speech",
+    "tts",
+    "loudness",
+    "sfx",
+    "score",
+    "synth",
+    "synthesized"
+   ]
+  },
+  "product": {
+   "label": "shipping products end to end",
+   "words": [
+    "product",
+    "products",
+    "startup",
+    "startups",
+    "founder",
+    "launch",
+    "launched",
+    "ship",
+    "shipped",
+    "shipping",
+    "business",
+    "customers",
+    "users",
+    "market",
+    "storefront",
+    "e-commerce",
+    "ecommerce",
+    "commerce",
+    "saas",
+    "entrepreneur",
+    "ownership",
+    "end to end",
+    "end-to-end",
+    "mvp"
+   ]
+  },
+  "design": {
+   "label": "design, typography and interaction",
+   "words": [
+    "design",
+    "designer",
+    "ux",
+    "ui/ux",
+    "user experience",
+    "typography",
+    "interaction",
+    "accessibility",
+    "a11y",
+    "creative",
+    "brand",
+    "branding",
+    "figma",
+    "motion design",
+    "gsap"
+   ]
+  },
+  "climate": {
+   "label": "climate and compliance",
+   "words": [
+    "climate",
+    "emissions",
+    "ghg",
+    "carbon",
+    "esg",
+    "csrd",
+    "sb 253",
+    "eudr",
+    "deforestation",
+    "compliance",
+    "supply chain",
+    "sustainability",
+    "regulatory"
+   ]
+  },
+  "edtech": {
+   "label": "tools for students and campus life",
+   "words": [
+    "student",
+    "students",
+    "campus",
+    "university",
+    "education",
+    "edtech",
+    "school",
+    "learning",
+    "timetable",
+    "exam",
+    "exams"
+   ]
+  }
+ },
+ "projects": [
+  {
+   "id": "autowood",
+   "name": "AutoWood Studio",
+   "anchor": "ex-autowood",
+   "status": "private · public status pages",
+   "repo": null,
+   "url": "https://plastic-dude.github.io/autowood-pages/",
+   "theme": "film",
+   "weight": 1.0,
+   "skills": [
+    "film",
+    "ai",
+    "python",
+    "audio",
+    "testing",
+    "typescript",
+    "data"
+   ],
+   "one": "A film studio an AI agent can run: Fountain script to Blender and Remotion render to measured QA, on an ordinary CPU with no GPU.",
+   "facts": [
+    "Pipeline: treatment, Fountain script, storyboard, shot list, Kokoro voice, previz animatic, Blender Cycles and Remotion render, sound at -14 LUFS, edit, finish, QA, then a critic pass.",
+    "Audio is the clock: the voice is recorded first and every cut waits for it.",
+    "QA measures cut timing against the plan with PySceneDetect, re-transcribes the voice for word error rate, and checks loudness and black or frozen frames.",
+    "The critic pass is a 'you did not make this' review: fix the three worst moments and re-render only those frames.",
+    "Built so a coding agent such as Claude Code, Codex or Cursor can make work that looks made on purpose, with no GPU and no root.",
+    "AutoWood Radar is a scheduled trend collector that scores topics every 6 hours and writes a story brief."
+   ]
+  },
+  {
+   "id": "oldbrain",
+   "name": "Old Brain",
+   "anchor": "ex-oldbrain",
+   "status": "public repo",
+   "repo": "https://github.com/plastic-dude/old-brain",
+   "url": null,
+   "theme": "film",
+   "weight": 0.8,
+   "skills": [
+    "film",
+    "python",
+    "testing",
+    "design"
+   ],
+   "one": "Cave-painted Shorts: the same scenario in the Stone Age and in modern life, voiced by its creator, never by an AI.",
+   "facts": [
+    "Everything obeys spec/. When a tool fights the spec, we change the tool.",
+    "It lifts painted figures off limestone by pigment colour, validates a chalk outline, drives parametric faces and a multiplane camera.",
+    "It refuses any MP4 whose hook, safe zones or cut rhythm fail the spec. Built on numpy, scipy and PIL."
+   ]
+  },
+  {
+   "id": "coinkit",
+   "name": "Coin Kit",
+   "anchor": "bench-chunks",
+   "status": "private",
+   "repo": null,
+   "url": null,
+   "theme": "film",
+   "weight": 0.6,
+   "skills": [
+    "film",
+    "javascript",
+    "testing",
+    "devops",
+    "webgl"
+   ],
+   "one": "Faceless true-story Shorts narrated by a gold coin, with bean characters and a PS2 look.",
+   "facts": [
+    "Rendered losslessly in chunks on CI, with a hash for every frame (framemd5) and seeded randomness, so a re-render is provably identical.",
+    "Built with three.js, Remotion and MoviePy."
+   ]
+  },
+  {
+   "id": "shotcraft",
+   "name": "Shotcraft",
+   "anchor": "ex-shotcraft",
+   "status": "private · early",
+   "repo": null,
+   "url": null,
+   "theme": "film",
+   "weight": 0.8,
+   "skills": [
+    "film",
+    "typescript",
+    "webgl",
+    "testing",
+    "devops"
+   ],
+   "one": "A deterministic camera, lens and character-motion engine: shot size solved to camera distance for any lens and ratio.",
+   "facts": [
+    "Lenses 14 to 200 mm, ratios 9:16 to 2.39:1, solved on a 36 mm gate.",
+    "A frame critic fails what a good operator would never ship.",
+    "Renders in parallel on GitHub Actions with identical frames on a runner and locally.",
+    "Each Short hides 'gold dust': surprises nobody asked for, each with a reason."
+   ]
+  },
+  {
+   "id": "flow",
+   "name": "Flow Arena",
+   "anchor": "ex-flow",
+   "status": "live · sealed source",
+   "repo": null,
+   "url": "https://flow-arena-beta.vercel.app",
+   "theme": "games",
+   "weight": 1.0,
+   "skills": [
+    "games",
+    "multiplayer",
+    "webgl",
+    "javascript",
+    "mobile",
+    "testing",
+    "performance",
+    "film"
+   ],
+   "one": "An elemental 1v1 arena fighter in three.js: Water, Earth, Fire and Air, fair to the frame, live and installable as a PWA.",
+   "facts": [
+    "Online rooms with full rollback netcode: a deterministic fixed-step simulation on both peers, 2-frame input delay, up to 7 rollback frames, and a host checksum every 30 frames.",
+    "A dropped or reloaded peer rejoins within 30 seconds and the match resumes from the last confirmed simulation frame.",
+    "Couch and teams: up to 4 gamepads in any mix, split-screen touch on one phone, Partners and Team vs Team modes with AI filling the gaps.",
+    "Twelve original fighters across Water, Earth, Fire and Air, each with its own moveset streamed only when that fighter is in the match.",
+    "Fighters are frozen data files with whole-number frame data at 60 fps, and a determinism trace no refactor is allowed to change.",
+    "Signalling over PeerJS, play over WebRTC; free public STUN only, no paid services."
+   ]
+  },
+  {
+   "id": "skyrush",
+   "name": "Skyrush",
+   "anchor": "bench-skyrush",
+   "status": "private",
+   "repo": null,
+   "url": null,
+   "theme": "games",
+   "weight": 0.8,
+   "skills": [
+    "games",
+    "security",
+    "multiplayer",
+    "backend",
+    "javascript",
+    "audio"
+   ],
+   "one": "A free-to-play crash game with provably fair rounds, verified in the browser. Play money only.",
+   "facts": [
+    "The crash point is SHA-512 of a server seed plus three client seeds, run through floor(97 x 2^52 / (2^52 - h)) / 100, so P(reaching x) = 0.97 / x.",
+    "Simulated over 2,000,000 rounds: P(at least 2x) 0.4851, P(at least 10x) 0.0972.",
+    "Skyrush Live puts every phone in one shared round: the server owns the clock, rounds stream over server-sent events, and bets settle in atomic Redis scripts so nobody can cash out after the crash.",
+    "In Skyrush Live each day has a secret seed; round i's crash point is HMAC-SHA512(daySeed, i), and the seed is revealed the next day so yesterday's rounds can be verified."
+   ]
+  },
+  {
+   "id": "monkeypost",
+   "name": "Monkey Post",
+   "anchor": "ex-monkeypost",
+   "status": "private · v0.1",
+   "repo": null,
+   "url": null,
+   "theme": "games",
+   "weight": 0.9,
+   "skills": [
+    "games",
+    "multiplayer",
+    "webgl",
+    "javascript",
+    "mobile",
+    "performance",
+    "audio",
+    "design"
+   ],
+   "one": "Lagos street football in three.js for mobile web: 1v1 up to 6v6, posts paced out by feet, no crossbar, no referee.",
+   "facts": [
+    "Phones work as controllers: the game opens a PeerJS room with a QR code and a 4-letter code, and each phone streams stick and button bits peer-to-peer over WebRTC at up to 60 Hz.",
+    "Up to 6 players locally with gamepads, keyboard and phone pads in any mix.",
+    "Real physics: gravity, quadratic drag, Magnus curve, spin and slip at bounces, rolling resistance per surface (tar, concrete, sand, gutter water).",
+    "Lagos is the opponent too: black gutters, danfo crossings that pause play, NEPA blackouts on night matches and a real Lagos sun from latitude, date and hour.",
+    "Built for 60 fps on a mid-range Android: 40 to 55 draw calls per arena, a one-draw-call crowd, and Flow Arena's adaptive resolution and 30 fps governor.",
+    "No hardcodes: arenas, rules, physics, AI, input bindings, audio recipes and quality tiers live in data/*.json, each with a JSON Schema."
+   ]
+  },
+  {
+   "id": "meridian",
+   "name": "Meridian Aces",
+   "anchor": "ex-meridian",
+   "status": "private · v0.2",
+   "repo": null,
+   "url": null,
+   "theme": "games",
+   "weight": 0.9,
+   "skills": [
+    "games",
+    "godot",
+    "webgl",
+    "audio",
+    "performance",
+    "python"
+   ],
+   "one": "Cinematic jet combat in Godot 4. Mission 1, First Light, is playable end to end.",
+   "facts": [
+    "Fly the FA-37 Kestrel through two waves of Kr-29 'Rook' fighters, then sink the carrier CV Grauhammer.",
+    "Gun, radar-guided missiles with lock-on, flares, target switching and a wingman, JUNIPER.",
+    "An original score and every sound effect synthesized from scratch by a Python script (tools/gen_audio.py).",
+    "Graphics presets Low to Ultra with auto-detect: Low is built for Intel UHD-class integrated graphics and keeps the full look at a lower render scale.",
+    "Full gamepad support (DualShock 4 mapping) with rumble, plus keyboard and mouse. Windows build of Mission 1."
+   ]
+  },
+  {
+   "id": "stitch",
+   "name": "Stitch & Scale",
+   "anchor": "ex-stitch",
+   "status": "live · sealed source",
+   "repo": null,
+   "url": "https://stitch-and-scale-pro-api-server.vercel.app",
+   "theme": "exact",
+   "weight": 1.0,
+   "skills": [
+    "product",
+    "typescript",
+    "react",
+    "ai",
+    "security",
+    "backend",
+    "testing",
+    "design"
+   ],
+   "one": "Knitwear grading for designers: grade one size, get all nine from XS to 5XL, exact to the stitch.",
+   "facts": [
+    "Encodes the Craft Yarn Council body standards, the additive grading rule and stitch-repeat rounding.",
+    "A team of AI agents built the product under a written protocol (EMLUX).",
+    "Local-first with versioned JSON backups and share cards; fail-closed licensing; a read-only MCP grading server.",
+    "Privacy: IP stored only as an HMAC, personal data masked. React, TypeScript, Zustand, Astro, Vercel."
+   ]
+  },
+  {
+   "id": "terrafide",
+   "name": "Terrafide",
+   "anchor": "ex-terrafide",
+   "status": "private · building",
+   "repo": null,
+   "url": null,
+   "theme": "exact",
+   "weight": 0.9,
+   "skills": [
+    "climate",
+    "geo",
+    "security",
+    "typescript",
+    "react",
+    "backend",
+    "python",
+    "data"
+   ],
+   "one": "Verified origin for EU deforestation-free supply chains: smallholder cocoa turned into EU-ready lots.",
+   "facts": [
+    "Walked farm boundaries, a satellite deforestation screen against the EU 2020 forest baseline, a legality folder per farmer and lot-to-farm linking with mass-balance checks.",
+    "Each walked plot gets a Farm Passport with a SHA-256 hash and public verification at /verify.",
+    "Pre-fills the EUDR due-diligence statement; site in English, Dutch, German and French.",
+    "Next.js, PostGIS, MapLibre, Earth Engine, FastAPI."
+   ]
+  },
+  {
+   "id": "goliath",
+   "name": "GOLIATH III",
+   "anchor": "ex-goliath",
+   "status": "live · owner only",
+   "repo": null,
+   "url": "https://goliath-chi.vercel.app",
+   "theme": "uturu",
+   "weight": 1.0,
+   "skills": [
+    "ai",
+    "react",
+    "typescript",
+    "mobile",
+    "backend",
+    "edtech",
+    "product",
+    "design"
+   ],
+   "one": "My own operating system: a student OS with an agent whose memory works like a brain.",
+   "facts": [
+    "A sensory buffer, a working memory of seven chunks by weight and recency, a nightly sleep at 03:00 that consolidates, and long-term memories that fade by salience but are never deleted.",
+    "Ask Goliath is a chat agent that reads and writes every module through tools: money, meals, reminders, plans, recall.",
+    "One capture bar for everything: 'paid 3500 for transport and 1200 for jollof' becomes two entries you confirm before they save.",
+    "Offline-first, about 99 KB of gzipped JS to start, passkeys. React 19, Vite, Supabase with pgvector, Upstash Redis."
+   ]
+  },
+  {
+   "id": "campus",
+   "name": "Campus Market",
+   "anchor": "ex-campus",
+   "status": "live · ABSU",
+   "repo": null,
+   "url": "https://campus-market-amber.vercel.app",
+   "theme": "uturu",
+   "weight": 0.8,
+   "skills": [
+    "product",
+    "react",
+    "backend",
+    "fintech",
+    "mobile",
+    "edtech"
+   ],
+   "one": "A street, not a feed: numbered stalls rented by ABSU sellers, WhatsApp-first.",
+   "facts": [
+    "Every seller pays rent for a numbered stall, so nobody is a ghost account.",
+    "Shutters stay up for 12 hours; buyers tick items and send a stamped order slip to the seller on WhatsApp; the landlord keeps a rent roll.",
+    "Vite and React, Turso (libSQL), Upstash, Paystack."
+   ]
+  },
+  {
+   "id": "ocha",
+   "name": "Ocha",
+   "anchor": "ex-ocha",
+   "status": "live",
+   "repo": null,
+   "url": "https://ocha-eta.vercel.app",
+   "theme": "uturu",
+   "weight": 0.6,
+   "skills": [
+    "product",
+    "typescript",
+    "edtech",
+    "design"
+   ],
+   "one": "A laundry OS for ABSU students, launched with The Ocha Line.",
+   "facts": [
+    "Pack a virtual bag of up to 12 wears, hang your wear on a live washing line, and get a code that becomes your real bag tag.",
+    "Founding price: 12 clothes for 3,500 naira. Collected in about 72 hours. Referral codes."
+   ]
+  },
+  {
+   "id": "festive",
+   "name": "Festive Greetings",
+   "anchor": "ex-festive",
+   "status": "live · sealed source",
+   "repo": null,
+   "url": "https://festive-greetings.vercel.app",
+   "theme": "uturu",
+   "weight": 0.6,
+   "skills": [
+    "product",
+    "typescript",
+    "security",
+    "fintech",
+    "design"
+   ],
+   "one": "Interactive greeting cards with the recipient's name baked in, opened from a WhatsApp link.",
+   "facts": [
+    "Links are HMAC-signed, so there is no database of who sent what.",
+    "Paid in dollars, naira or stablecoins. Each card is a little game that ends on your note."
+   ]
+  },
+  {
+   "id": "archive",
+   "name": "The Archive",
+   "anchor": "ex-archive",
+   "status": "live · sealed source",
+   "repo": null,
+   "url": "https://the-archive-morning-walk.vercel.app",
+   "theme": "uturu",
+   "weight": 0.5,
+   "skills": [
+    "design",
+    "react",
+    "product"
+   ],
+   "one": "An ebook storefront as a living bookshelf.",
+   "facts": [
+    "CSS 3D books on an oak shelf, a 'Where are you today?' filter, no WebGL, and every tap target at least 48 px.",
+    "Free guides, printable PDFs, no email needed. Built with Astro."
+   ]
+  },
+  {
+   "id": "moneywey",
+   "name": "MoneyWey",
+   "anchor": "ex-moneywey",
+   "status": "public repo",
+   "repo": "https://github.com/plastic-dude/moneywey",
+   "url": null,
+   "theme": "uturu",
+   "weight": 0.9,
+   "skills": [
+    "data",
+    "python",
+    "fintech",
+    "security",
+    "product",
+    "javascript"
+   ],
+   "one": "Money wey dey wait you: one search across 1,409,983 names on Nigeria's forgotten-money lists.",
+   "facts": [
+    "Dormant bank accounts from 12 banks, unclaimed dividends from 14 companies and uncredited pensions from 15 fund administrators, in one search.",
+    "Each list is a PDF or spreadsheet on its own site; a fetch script converts them and a Python builder parses them into small JSON shards keyed by the first letters of each name word.",
+    "The search runs in the browser and loads only the one shard it needs, about 500 KB compressed at most. Names are never sent to a server.",
+    "Name-order tolerant: 'Emmanuel Omeje' finds 'OMEJE, EMMANUEL'; titles like MR, MRS and DR are stripped and estates of late holders are tagged.",
+    "Privacy by design: account numbers, amounts and balances are dropped, even where a list published them."
+   ]
+  },
+  {
+   "id": "dealer",
+   "name": "Dealer-seal",
+   "anchor": "bench-chain",
+   "status": "live",
+   "repo": null,
+   "url": "https://dealer-seal.vercel.app",
+   "theme": "uturu",
+   "weight": 0.7,
+   "skills": [
+    "security",
+    "typescript",
+    "backend",
+    "product"
+   ],
+   "one": "A private signing desk for remote agreements, sealed with SHA-256 and an append-only, hash-chained audit trail.",
+   "facts": [
+    "Typed e-signatures, SHA-256 seals and an append-only audit trail where each seal covers the one before it.",
+    "Its public /verify page walks the chain and reports the first forgery."
+   ]
+  },
+  {
+   "id": "ledger",
+   "name": "Ledger OS",
+   "anchor": "also",
+   "status": "live",
+   "repo": null,
+   "url": "https://ledger-os-alpha.vercel.app",
+   "theme": "uturu",
+   "weight": 0.5,
+   "skills": [
+    "fintech",
+    "react",
+    "typescript"
+   ],
+   "one": "An explainable credit ledger: every balance is recomputed from the items under it.",
+   "facts": [
+    "Discrepancy detection and WhatsApp share cards. React and Vite."
+   ]
+  },
+  {
+   "id": "area51",
+   "name": "Area 51",
+   "anchor": "also",
+   "status": "live",
+   "repo": null,
+   "url": "https://area-51-tau.vercel.app",
+   "theme": "uturu",
+   "weight": 0.4,
+   "skills": [
+    "data",
+    "python",
+    "product"
+   ],
+   "one": "Local business lead intelligence: multi-source public records plus digital-gap scoring.",
+   "facts": []
+  },
+  {
+   "id": "searchpulse",
+   "name": "SearchPulse",
+   "anchor": "also",
+   "status": "private",
+   "repo": null,
+   "url": null,
+   "theme": "agents",
+   "weight": 0.6,
+   "skills": [
+    "data",
+    "typescript",
+    "backend",
+    "testing"
+   ],
+   "one": "Keyword, question and trend intelligence from 14 platforms, streamed as it lands.",
+   "facts": [
+    "Trends merge seven free, key-less sources (Google Trends, Wikipedia pageviews, YouTube, Google News, Hacker News, autocomplete) into a 0 to 100 heat score; scoring is pure and unit-tested.",
+    "Its README benchmark: 1,493 unique phrases from 598 live requests in 12 s."
+   ]
+  },
+  {
+   "id": "scopesnap",
+   "name": "ScopeSnap",
+   "anchor": "also",
+   "status": "private",
+   "repo": null,
+   "url": null,
+   "theme": "exact",
+   "weight": 0.4,
+   "skills": [
+    "climate",
+    "typescript"
+   ],
+   "one": "GHG Protocol-aligned supplier emissions reports for SB 253 and CSRD requests.",
+   "facts": []
+  },
+  {
+   "id": "unburden",
+   "name": "Unburden",
+   "anchor": "also",
+   "status": "private",
+   "repo": null,
+   "url": null,
+   "theme": "uturu",
+   "weight": 0.3,
+   "skills": [
+    "product",
+    "typescript"
+   ],
+   "one": "Closes the nagging open loops draining your time, money and headspace: relief sprints, hidden-cost tracking and unblocker scripts.",
+   "facts": []
+  },
+  {
+   "id": "usps",
+   "name": "USPS-delivery",
+   "anchor": "also",
+   "status": "private · prank build",
+   "repo": null,
+   "url": null,
+   "theme": "uturu",
+   "weight": 0.2,
+   "skills": [
+    "geo",
+    "react"
+   ],
+   "one": "A playful parcel-tracking simulation for private pranks: real road routes and a wall-clock that moves the truck. Not affiliated with USPS.",
+   "facts": []
+  },
+  {
+   "id": "emlux",
+   "name": "EMLUX Protocol",
+   "anchor": "hive",
+   "status": "private",
+   "repo": null,
+   "url": null,
+   "theme": "agents",
+   "weight": 0.9,
+   "skills": [
+    "ai",
+    "devops",
+    "testing"
+   ],
+   "one": "How I run a hive of AI agents: boot and shutdown sequences, lanes, handoffs and quality law.",
+   "facts": [
+    "A boot and shutdown sequence for Claude, Kimi, Replit and Manus sessions, with 14 quality rules and a manifest of every repo's state.",
+    "Sister repos give each agent a lane: docs integrity, asset provenance, quality gates, and braincells, a knowledge graph where every note carries its confidence, source and last-verified date.",
+    "Claims are not verification. Don't write 'fixed' without reproducing it."
+   ]
+  },
+  {
+   "id": "alienus",
+   "name": "Alienus",
+   "anchor": "hive",
+   "status": "private · built, not deployed",
+   "repo": null,
+   "url": null,
+   "theme": "agents",
+   "weight": 0.9,
+   "skills": [
+    "ai",
+    "backend",
+    "typescript",
+    "testing",
+    "security"
+   ],
+   "one": "My personal AI assistant on Telegram, with a memory I control.",
+   "facts": [
+    "Quota-true model routing: real limits learned from providers, Gemma 4 by default, and a guaranteed reply.",
+    "A permanent chat archive with export, user-controlled memory mirrored to its own repository, and an open-loops ledger.",
+    "A Supabase Edge Function in Deno and TypeScript, with 194 tests. Every service is a free tier; the code contains no way to pay for anything."
+   ]
+  },
+  {
+   "id": "aiaware",
+   "name": "AiAware",
+   "anchor": "hive",
+   "status": "public · parked",
+   "repo": "https://github.com/plastic-dude/AiAware",
+   "url": null,
+   "theme": "agents",
+   "weight": 0.7,
+   "skills": [
+    "ai",
+    "typescript",
+    "backend"
+   ],
+   "one": "An MCP server that lets AI coding tools feel the machine they run on.",
+   "facts": [
+    "Reads real CPU, memory, battery, disk and network data, plus what you say ('my network feels slow'), verified against real readings with a confidence score.",
+    "11 tools. Parked as a prototype in November 2026; the verification and learning layers are early."
+   ]
+  },
+  {
+   "id": "tree",
+   "name": "The Tree of Knowledge",
+   "anchor": "hive",
+   "status": "public",
+   "repo": "https://github.com/plastic-dude/DAVID-skills-immortal",
+   "url": null,
+   "theme": "agents",
+   "weight": 0.5,
+   "skills": [
+    "ai",
+    "python"
+   ],
+   "one": "An immortal skills library for agents whose sandboxes forget: 33,847 skills across 12 branches.",
+   "facts": [
+    "Checkpoint and recover scripts so an agent's skills survive a wiped sandbox."
+   ]
+  },
+  {
+   "id": "portfolio",
+   "name": "This site",
+   "anchor": "top",
+   "status": "public repo",
+   "repo": "https://github.com/plastic-dude/david-mokwunye-portfolio",
+   "url": null,
+   "theme": "agents",
+   "weight": 0.8,
+   "skills": [
+    "webgl",
+    "javascript",
+    "performance",
+    "design",
+    "security",
+    "audio",
+    "ai",
+    "mobile",
+    "testing",
+    "devops"
+   ],
+   "one": "This field station: static files, no framework, no third-party requests, a hand-written WebGL sky and an alien that answers from an index of my READMEs.",
+   "facts": [
+    "A render tier per device (still, lean, standard, full) and a frame governor that steps down if real frames come in slow; low-end Android phones get a lean tier at 30 fps.",
+    "Uranus is lit by the real sub-solar latitude for the day you read, from J2000 orbital elements and the IAU pole.",
+    "The sealed channel encrypts a visitor's message in the browser to my public key (ECDH P-256, HKDF, AES-256-GCM).",
+    "A nightly GitHub Actions workflow rebakes the mission log from the GitHub API.",
+    "Ask the alien runs on your device: BM25 over an index baked from my READMEs at build time, intent rules and a composer. Nothing is sent anywhere."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Who is David Mokwunye?",
+   "a": "A builder from Uturu, Nigeria, a student at Abia State University. Also MOKDAVONY, David the Alien, plastic-dude on GitHub. He builds AI agents, film engines from code, browser games and tools for real people, and ships most of them."
+  },
+  {
+   "q": "Can he build multiplayer?",
+   "a": "Yes. Flow Arena has online rooms with rollback netcode over WebRTC, Monkey Post turns phones into controllers for up to six players, and Skyrush Live runs one shared round for every phone with a server-owned clock."
+  },
+  {
+   "q": "What is his best AI work?",
+   "a": "AutoWood Studio (a film studio an AI agent can run end to end), GOLIATH III (an agent with a brain-like memory) and the EMLUX protocol his agent fleets work under."
+  },
+  {
+   "q": "How do I reach him?",
+   "a": "GitHub: github.com/plastic-dude. Or seal an encrypted message at TX-09."
+  }
+ ]
+}
