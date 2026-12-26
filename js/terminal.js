@@ -48,7 +48,7 @@ const CMDS = {
   repos: { d: 'list repositories (status · theme)', f(a) {
     const f = (a[0] || '').toLowerCase();
     const rows = REPOS.filter(r => !f || r.t === f || r.n.toLowerCase().includes(f)).map(r => `${r.p ? '🔒' : '🌐'} ${r.n.padEnd(32)} ${THEMES[r.t].name}${r.u ? `  <a href="${esc(r.u)}" rel="noopener">open</a>` : ''}`);
-    print(rows.join('\n') || 'nothing matches'); print(`${REPOS.length} shown of 69 (some are private copies or jobs and stay off this page). filter: repos film|games|emlux|climate|campus|agents`, 'm');
+    print(rows.join('\n') || 'nothing matches'); print(`${REPOS.length} shown of 81 (some are private copies or jobs and stay off this page). filter: repos film|games|emlux|climate|campus|agents`, 'm');
   } },
   stats: { d: 'languages across his code', f() {
     const tot = Object.values(LANGS).reduce((a, b) => a + b, 0);

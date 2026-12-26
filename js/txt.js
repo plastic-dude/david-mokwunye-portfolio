@@ -11,6 +11,8 @@ const PROJECTS = [
   ['Shotcraft', 'deterministic camera, lens and character-motion engine'],
   ['Flow Arena', 'elemental 1v1 browser fighter, three.js, integer frame data at 60 fps'],
   ['Skyrush', 'free-to-play crash game with a provably fair round (SHA-256 commit, SHA-512 reveal)'],
+  ['Meridian Aces', 'cinematic jet combat in Godot 4: Mission 1, First Light'],
+  ['Monkey Post', 'Lagos 3v3 street football in three.js: paced posts, no crossbar, Ojoro calls'],
   ['Stitch & Scale', 'knitwear grading XS to 5XL from one gauge, local-first'],
   ['Terrafide', 'deforestation-free cocoa: walked plots, Farm Passports sealed with SHA-256'],
   ['GOLIATH III', 'a personal student OS with a brain-like memory'],
@@ -20,6 +22,8 @@ const PROJECTS = [
   ['The Archive', 'an ebook storefront as a living CSS 3D bookshelf'],
   ['Dealer-seal', 'a private signing desk with a hash-chained audit trail'],
   ['Ledger OS', 'an explainable credit ledger'],
+  ['MoneyWey', 'one search across Nigeria\'s dormant-account, unclaimed-dividend and pension lists'],
+  ['Unburden', 'closes nagging open loops: relief sprints, hidden costs, unblocker scripts'],
   ['AiAware', 'MCP server that lets AI coding tools feel the machine they run on'],
   ['EMLUX', 'protocols, lanes and quality gates for fleets of AI agents'],
 ];

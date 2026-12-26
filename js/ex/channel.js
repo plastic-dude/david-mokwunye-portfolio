@@ -5,9 +5,9 @@
 import { el, emit, toast } from '../core.js';
 import { uranusNow, fmtLight } from '../ephem.js';
 
-// David's inbox for the mailto link. Left empty on purpose until he chooses one: with no address the
-// mail app opens with the block filled in and the recipient blank.
-export const CONTACT_EMAIL = '';
+// David's inbox for the mailto link. (With no address the mail app would open with the block filled
+// in and the recipient blank.)
+export const CONTACT_EMAIL = 'davidthealien8@gmail.com';
 const MAX = 700; // keeps the armoured block inside what mail and WhatsApp links carry everywhere
 
 export default function channel(node) {
