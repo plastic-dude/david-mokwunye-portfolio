@@ -1,4 +1,4 @@
-// Shared helpers. Everything is relative and local: no network, no globals beyond window.mokdavony.
+// Shared helpers. Everything is relative and local: no network, no globals beyond window.alien (and its old alias window.mokdavony).
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 export const root = document.documentElement;

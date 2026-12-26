@@ -134,7 +134,7 @@ export default function draw(node) {
     g.fillStyle = '#8fe0d6'; g.beginPath(); g.arc(0, 0, 62, 0, Math.PI * 2); g.fill();
     g.fillStyle = 'rgba(5,6,11,.25)'; g.fillRect(-62, -12, 124, 10); g.fillRect(-62, 14, 124, 6);
     g.restore();
-    g.fillStyle = '#56616c'; g.font = `400 18px ${mono}`; g.fillText('MOKDAVONY · github.com/plastic-dude · kept on your device only', 96, 1262);
+    g.fillStyle = '#56616c'; g.font = `400 18px ${mono}`; g.fillText('ALIEN · github.com/plastic-dude · kept on your device only', 96, 1262);
     c.toBlob(b => {
       btn.disabled = false; btn.textContent = 'Issue it again';
       if (!b) { toast('This browser would not print the certificate.'); return; }

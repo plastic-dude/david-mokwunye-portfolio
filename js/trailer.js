@@ -40,7 +40,7 @@ export function roll() {
     const at = i * per;
     // slate in, cut under it, slate out
     tl.call(() => {
-      slate.innerHTML = `<div class="sl"><span>SCENE</span>${tx}<b>${name}</b><span>TAKE</span>${String(take).padStart(2, '0')}<br><span>SHOT</span>${size} · ${Math.round(24 + i * 4)} mm<br><span>DIR</span>MOKDAVONY</div>`;
+      slate.innerHTML = `<div class="sl"><span>SCENE</span>${tx}<b>${name}</b><span>TAKE</span>${String(take).padStart(2, '0')}<br><span>SHOT</span>${size} · ${Math.round(24 + i * 4)} mm<br><span>DIR</span>ALIEN</div>`;
       emit('sfx', { k: 'slate' });
     }, null, at)
       .fromTo(slate, { opacity: 0 }, { opacity: 1, duration: .12, ease: 'none' }, at)

@@ -524,3 +524,13 @@
 .tfp-verify .tf-actions{display:flex;flex-wrap:wrap;gap:8px}
 .tf-btn:disabled{opacity:.45}
 @media (max-width:420px){.tfp-verify{grid-template-columns:1fr}.tfp-glyph{width:120px;height:120px}}
+
+/* v4.1: plates are current captures (v3.2.8) with the game's own UI baked in: the HTML recreation is hidden,
+   PLAY stays as a transparent link over the painted pill, and on phones the title plate keeps its left edge */
+.fa-v3 .fa-logo,.fa-v3 .fa-tag,.fa-v3 .fa-credits,.fa-v3 .fa-ui-2,.fa-v3 .fa-ui-3{visibility:hidden}
+.fa-v3 .fa-play{left:1.2%;top:42.6%;width:13.8%;height:9.3%;min-width:0;background:transparent;color:transparent;box-shadow:none;border-radius:999px;font-size:0}
+.fa-v3 .fa-play:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.fa-v3 .fa-play:hover{transform:none}
+@media (max-width:700px){.fa-v3 .fa-shot.s1{object-position:0 50%;transform-origin:0 45%}.fa-v3 .fa-shot.s2,.fa-v3 .fa-shot.s3{object-position:50% 50%}.fa-v3 .fa-play{left:1.6%;width:18.4%}}
+.skin-fa .fa-roster{background:#140a0e}
+@media (max-width:700px){.fa-roster figcaption{font-size:14px;left:8px;bottom:8px;padding:1px 7px}}

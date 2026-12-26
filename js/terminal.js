@@ -33,7 +33,7 @@ const CMDS = {
     print(rows.join('\n')); print('Some commands are not listed. Aliens keep secrets.', 'm');
   } },
   whoami: { d: 'who are you', f() { line(`specimen #${String(vessel.specimen).padStart(4, '0')} · ${vessel.visits} visit(s) · human (unconfirmed)`); } },
-  about: { d: 'who is David', f() { line('David Mokwunye. Also: David the Alien, MOKDAVONY, plastic-dude.\nStudent at Abia State University, Uturu, Nigeria. Claims residence on Uranus.\nBuilds AI agents, film and animation engines from code, browser games and tools for humans.'); } },
+  about: { d: 'who is David', f() { line('David Mokwunye. I'm Alien; also David the Alien, plastic-dude.\nStudent at Abia State University, Uturu, Nigeria. Claims residence on Uranus.\nBuilds AI agents, film and animation engines from code, browser games and tools for humans.'); } },
   ls: { d: 'list exhibits', f() { line(Object.keys(EXHIBITS).filter((k, i, a) => a.indexOf(k) === i).join('  ')); } },
   open: { d: 'open <exhibit>  (e.g. open shotcraft)', f(a) {
     const id = EXHIBITS[(a[0] || '').toLowerCase()];
@@ -57,7 +57,7 @@ const CMDS = {
   } },
   neofetch: { d: 'ship info', f() {
     const art = ['      .-""""-.     ', '     /  .--.  \\    ', '    |  ( 0  0)|    ', '     \\  \'--\'  /    ', "      '-.__.-'     "];
-    const info = [`<span class="c">mokdavony</span>@<span class="c">uranus</span>`, 'os: Field Notes 1.0 (no build step)', `host: ${location.host || 'local'}`, 'shell: alien-sh', 'kernel: vanilla JS + one fragment shader', `uplink: Uturu, Abia State (${lagosNow().text} WAT)`, 'deps: 0 · third-party requests: 0'];
+    const info = [`<span class="c">alien</span>@<span class="c">uranus</span>`, 'os: Field Notes 1.0 (no build step)', `host: ${location.host || 'local'}`, 'shell: alien-sh', 'kernel: vanilla JS + one fragment shader', `uplink: Uturu, Abia State (${lagosNow().text} WAT)`, 'deps: 0 · third-party requests: 0'];
     print(art.map((r, i) => esc(r) + (info[i] || '')).concat(info.slice(art.length).map(x => ' '.repeat(19) + x)).join('\n'));
   } },
   specimen: { d: 'what I know about your vessel', f() {
@@ -166,7 +166,7 @@ export function open(cmd) {
   box.hidden = false; secret('terminal');
   if (!booted) {
     booted = true;
-    print('<span class="c">uplink established.</span> MOKDAVONY field terminal. type <span class="c">help</span>.', '');
+    print('<span class="c">uplink established.</span> Alien's field terminal. type <span class="c">help</span>.', '');
     print(`specimen #${String(vessel.specimen).padStart(4, '0')} connected from ${esc(Intl.DateTimeFormat().resolvedOptions().timeZone)}.`, 'm');
   }
   setTimeout(() => input.focus(), 30);

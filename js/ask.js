@@ -4,7 +4,7 @@
 // key), and the terminal's `ask` and `match` print the same answers as text.
 import { $, $$, state, emit, secret, toast } from './core.js';
 
-const CHIPS = ['Can he build multiplayer?', "What's his best AI work?", 'Does he know Python?', 'What is Monkey Post?', 'Can he ship a product end to end?'];
+const CHIPS = ['Who is David?', 'Can he build multiplayer?', "What's his best AI work?", 'Does he know Python?', 'What is Monkey Post?', 'Can he ship a product end to end?'];
 const JD_SAMPLE = `Frontend / Creative Developer
 Requirements:
 - Strong JavaScript and TypeScript
@@ -25,7 +25,9 @@ export function init() {
   out.querySelectorAll('.bench-nojs').forEach(n => n.remove());
   setChips(CHIPS, true);
   const warm = () => brain();
-  q.addEventListener('focus', warm, { once: true }); q.addEventListener('pointerenter', warm, { once: true });
+  q.addEventListener('focus', warm, { once: true });
+  // phones scroll the focused field into view and can leave the console's header under the fixed bar: put it back
+  q.addEventListener('focus', () => setTimeout(clearBar, 380)); q.addEventListener('pointerenter', warm, { once: true });
   q.addEventListener('input', () => { q.style.height = 'auto'; q.style.height = Math.min(q.scrollHeight, innerHeight * .4) + 'px'; });
   q.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && q.value.length < 400) { e.preventDefault(); form.requestSubmit(); } });
   q.addEventListener('paste', () => setTimeout(() => { if (q.value.length > 400) { q.style.height = 'auto'; q.style.height = Math.min(q.scrollHeight, innerHeight * .4) + 'px'; stateEl.textContent = 'brief received · press ▸'; } }, 0));
@@ -41,11 +43,18 @@ export function init() {
   });
 }
 
+/** keep the console's header line below the fixed top bar (in the page, not in the dock) */
+function clearBar() {
+  if (!consoleEl || consoleEl.closest('.ask-dock')) return;
+  const bar = $('header.bar')?.getBoundingClientRect().bottom || 0, r = consoleEl.getBoundingClientRect();
+  if (r.top < bar + 4 && r.bottom > bar + 60) scrollBy({ top: r.top - bar - 10, behavior: fast() ? 'auto' : 'smooth' });
+}
 function setChips(list, jd) {
+  chipsEl.scrollLeft = 0;
   chipsEl.innerHTML = list.map(c => `<button type="button" class="ask-chip">${esc(c)}</button>`).join('') + (jd ? '<button type="button" class="ask-chip jd" data-jd="1">Paste a job description ▸ try a sample</button>' : '');
 }
 /** the director swaps the suggestions to fit what this visitor cares about */
-export function suggest(list) { if (chipsEl && list?.length) setChips(list.slice(0, 5), true); }
+export function suggest(list) { if (chipsEl && list?.length) setChips(['Who is David?', ...list.filter(x => !/^who is david\??$/i.test(x))].slice(0, 5), true); }
 
 export function open(text) {
   if (!consoleEl) return;
@@ -78,6 +87,7 @@ async function submit(text) {
   stateEl.classList.remove('busy'); stateEl.textContent = a.kind === 'match' ? `mission match ${a.match.pct}%` : 'answered';
   asked++;
   render(text, a);
+  clearBar();
   if (a.secret) setTimeout(() => secret(a.secret), 600);
   emit('asked', { q: text, kind: a.kind, topics: a.topics || [], pct: a.match?.pct, lead: a.lead, n: asked });
   if (a.kind === 'fight') setTimeout(() => jump('bench-duel'), fast() ? 300 : 1400);
@@ -134,6 +144,9 @@ export function jump(id) {
   const t = document.getElementById(id); if (!t) return;
   emit('jump', id);
   if (location.hash !== '#' + id) location.hash = '#' + id; else t.scrollIntoView({ block: 'start' });
+  // a pin or a late image above the target can shift it after the jump: if it ended up under the fixed bar, settle it below
+  const settle = () => { const b = $('header.bar')?.getBoundingClientRect().bottom || 0, r = t.getBoundingClientRect().top; if (r < b + 4 && r > -innerHeight) scrollBy(0, r - b - 12); };
+  setTimeout(settle, 420); setTimeout(settle, 1100);
   setTimeout(() => { t.classList.remove('jumped'); void t.offsetWidth; t.classList.add('jumped'); setTimeout(() => t.classList.remove('jumped'), 2400); }, 450);
 }
 

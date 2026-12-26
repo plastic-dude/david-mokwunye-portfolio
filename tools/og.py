@@ -139,7 +139,7 @@ def card(label, title, desc, image, out):
     y += 18; df = font('instrument-sans-normal-400_700', 25, 400)
     for ln in wrap(d, desc, df, maxw)[:5]: d.text((x0, y), ln, font=df, fill=DIM); y += 34
     d.text((x0, H - 74), 'David Mokwunye', font=font('unbounded-normal-200_900', 22, 700), fill=INK)
-    d.text((x0, H - 44), 'MOKDAVONY · plastic-dude', font=font('jetbrains-mono-normal-400', 17), fill=CYAN)
+    d.text((x0, H - 44), 'ALIEN · plastic-dude', font=font('jetbrains-mono-normal-400', 17), fill=CYAN)
     save(img, out)
 
 def site_card(out):
@@ -157,7 +157,7 @@ def site_card(out):
     for ln in wrap(d, 'An alien came to study humans, so he built things they use: film engines, a fighting game, tools for Uturu and fleets of AI agents.', df, 640):
         d.text((64, y), ln, font=df, fill=DIM); y += 37
     d.text((64, H - 70), 'David Mokwunye', font=font('unbounded-normal-200_900', 24, 700), fill=INK)
-    d.text((340, H - 66), 'MOKDAVONY · plastic-dude', font=font('jetbrains-mono-normal-400', 18), fill=CYAN)
+    d.text((340, H - 66), 'ALIEN · plastic-dude', font=font('jetbrains-mono-normal-400', 18), fill=CYAN)
     save(img, out)
 
 STUB = '''<!doctype html>

@@ -46,7 +46,7 @@ export function transmission(ansi = false) {
   return [
     '', ...art, '',
     lime('INCOMING TRANSMISSION · URANUS ▸ EARTH'),
-    `${c(1, 'David Mokwunye')} ${dim('· David the Alien · MOKDAVONY · plastic-dude')}`,
+    `${c(1, 'David Mokwunye')} ${dim('· David the Alien · Alien · plastic-dude')}`,
     'Student at Abia State University, Uturu, Nigeria. Claims residence on Uranus.',
     'Came to study humans, so he built the things they use.', '',
     cyan('ARTEFACTS'),

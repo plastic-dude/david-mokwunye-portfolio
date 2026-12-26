@@ -203,3 +203,21 @@
 @media (max-width:600px){.ask-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:30px}.ask-chips::-webkit-scrollbar{display:none}.ask-chip{flex:none;white-space:nowrap}}
 .mp-pitch svg{width:100%;height:clamp(84px,13vw,128px)}
 .ma-view{justify-content:center}
+/* v4.1: the console's header fits a phone, clears the dock's close button, and the chips scroll cleanly with fades at both edges */
+.ask-console{scroll-margin-top:calc(var(--bar) + env(safe-area-inset-top) + 10px)}
+.ask-bar{align-items:center;min-width:0}
+.ask-bar>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ask-bar>.ask-state{flex:none;max-width:55%}
+.ask-dock .ask-bar{padding-right:52px}
+@media (max-width:480px){.ask-bar-long{display:none}.ask-bar{letter-spacing:.1em;padding:12px 14px}}
+@media (max-width:600px){
+  .ask-chips{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:14px;padding:10px 14px 8px;gap:8px;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 34px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 34px),transparent 100%)}
+  .ask-chips::after{content:"";flex:0 0 20px}
+  .ask-chip{flex:none;white-space:nowrap;scroll-snap-align:start}
+}
+/* v4.1: the fixed bar gets a real backdrop so headings never show through the logo and buttons.
+   Lean tiers (0/1): a solid dark gradient, no compositing cost. Tiers 2/3: translucent + backdrop blur. */
+.bar{background:linear-gradient(180deg,#04050a,#070912);border-bottom:1px solid rgba(159,227,220,.08)}
+.tier-2 .bar,.tier-3 .bar{background:rgba(4,5,10,.74);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.tier-2 .bar,.tier-3 .bar{background:linear-gradient(180deg,#04050a,#070912)}}

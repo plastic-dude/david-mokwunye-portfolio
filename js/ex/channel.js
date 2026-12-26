@@ -47,7 +47,7 @@ export default function channel(node) {
       const a = arrive();
       block = await seal(msg);
       pre.textContent = block; pre.hidden = false;
-      const intro = `Transmission for MOKDAVONY. Sealed on Earth, readable only on Uranus (arrives about ${a.hm} sender's time).\n\n`;
+      const intro = `Transmission for Alien. Sealed on Earth, readable only on Uranus (arrives about ${a.hm} sender's time).\n\n`;
       mail.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('UTURU TRANSMISSION')}&body=${encodeURIComponent(intro + block)}`;
       wa.href = `https://wa.me/?text=${encodeURIComponent(intro + block)}`;
       mail.hidden = wa.hidden = copy.hidden = false;

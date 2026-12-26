@@ -1,6 +1,6 @@
 # David Mokwunye · Field notes from Uranus
 
-The portfolio of David Mokwunye (David the Alien / MOKDAVONY): AI agents, film and animation engines, browser games and tools for humans, built from Uturu.
+The portfolio of David Mokwunye (David the Alien / Alien): AI agents, film and animation engines, browser games and tools for humans, built from Uturu.
 
 Live: https://plastic-dude.github.io/david-mokwunye-portfolio/
 

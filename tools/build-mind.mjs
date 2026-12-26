@@ -74,7 +74,7 @@ const CODEY = /(\.py\b|\.sh\b|\.mjs\b|\bnpx?\b|\bpip\b|--\w|\$ |\bcd |\.json\b|\
 for (const p of src.projects.filter(p => p.repo && p.repo.includes('github.com/plastic-dude/') && p.id !== 'portfolio')) {
   const name = p.repo.split('/').pop(); const md = readme(name); if (!md) continue; fetched++;
   const text = md.replace(/```[\s\S]*?```/g, ' ').replace(/<[^>]+>/g, ' ').replace(/!\[[^\]]*\]\([^)]*\)/g, ' ').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-    .replace(/^\s*\|?\s*-{3,}.*$/gm, ' ').replace(/^#+\s*(.*)$/gm, '$1.').replace(/[*_`>|]/g, ' ');
+    .replace(/^\s*\|?\s*-{3,}.*$/gm, ' ').replace(/^#+.*$/gm, ' ').replace(/[*_`>|]/g, ' ');
   text.split(/\n\s*\n|\n\s*[-•]\s+/).forEach(par => passages(par).forEach(t => { if (t.length < 600 && !CODEY.test(t) && (t.match(/\//g) || []).length < 3) add(t, { p: p.id, a: p.anchor, k: 'readme' }); }));
 }
 // ---- 4. one line per repository

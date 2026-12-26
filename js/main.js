@@ -215,5 +215,5 @@ document.addEventListener('click', e => {
   }
 });
 
-console.log('%c👽 MOKDAVONY', 'font:700 22px monospace;color:#c6ff3d;background:#04050a;padding:6px 10px');
-console.log('%cHuman detected in the console. You are clearly the curious kind.\nTry: mokdavony.help()', 'font:12px monospace;color:#9fe3dc');
+console.log('%c👽 ALIEN', 'font:700 22px monospace;color:#c6ff3d;background:#04050a;padding:6px 10px');
+console.log('%cHuman detected in the console. You are clearly the curious kind.\nTry: alien.help()', 'font:12px monospace;color:#9fe3dc');

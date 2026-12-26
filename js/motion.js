@@ -89,7 +89,7 @@ async function intro() {
     boot.classList.add('nogl', 'lean');
     V.S.intro = 0; pct.textContent = full ? '000' : '100';
     tl.to('.boot-line', { scaleX: 1, duration: .7, ease: 'expo.out' }, 0)
-      .call(() => { word.textContent = 'MOKDAVONY'; status.textContent = 'decoding true name'; }, null, F)
+      .call(() => { word.textContent = 'ALIEN'; status.textContent = 'decoding true name'; }, null, F)
       .call(() => { word.textContent = 'DAVID'; pct.textContent = '100'; status.textContent = 'translating for humans'; }, null, F + (full ? 1.1 : .3))
       .to('.boot-top,.boot-bottom,.boot-skip,.boot-word', { opacity: 0, duration: .45, ease: 'power2.in' }, F + (full ? 1.9 : .7))
       .to('.boot-line', { opacity: 0, duration: .4 }, F + (full ? 1.9 : .7))
@@ -116,7 +116,7 @@ async function intro() {
         .to(counter, { v: 100, duration: 3.0, ease: 'power1.inOut', onUpdate: () => { pct.textContent = String(Math.round(counter.v)).padStart(3, '0'); } }, 0)
         .to(V.P, { alpha: 1, duration: 1.1, ease: 'power2.out' }, .1)
         .call(() => { V.morph('img:alien', { dur: 1.4, spread: 1.1 }); }, null, .15).call(setStatus('receiving signal'), null, .15)
-        .call(() => { V.morph('txt:MOKDAVONY', { dur: 1.0, spread: .9 }); V.glitch(.6); }, null, 1.55).call(setStatus('decoding true name'), null, 1.55)
+        .call(() => { V.morph('txt:ALIEN', { dur: 1.0, spread: .9 }); V.glitch(.6); }, null, 1.55).call(setStatus('decoding true name'), null, 1.55)
         .call(() => { V.morph('txt:DAVID', { dur: .8, spread: .7 }); V.glitch(1); }, null, 2.35).call(setStatus('translating for humans'), null, 2.35)
         .call(setStatus('printing the page'), null, 2.95)
         .to('.boot-top,.boot-bottom,.boot-skip', { opacity: 0, duration: .4, ease: 'power2.in' }, 3.0)
@@ -133,7 +133,7 @@ async function intro() {
         .to(counter, { v: 100, duration: 3.9, ease: 'power1.inOut', onUpdate: () => { pct.textContent = String(Math.round(counter.v)).padStart(3, '0'); } }, 0)
         .to(V.P, { alpha: 1, duration: 1.2, ease: 'power2.out' }, .1)
         .call(() => { V.morph('img:alien', { dur: 1.7, spread: 1.1 }); }, null, .15).call(setStatus('receiving signal'), null, .15)
-        .call(() => { V.morph('txt:MOKDAVONY', { dur: 1.3, spread: .9 }); V.glitch(.6); }, null, 1.95).call(setStatus('decoding true name'), null, 1.95)
+        .call(() => { V.morph('txt:ALIEN', { dur: 1.3, spread: .9 }); V.glitch(.6); }, null, 1.95).call(setStatus('decoding true name'), null, 1.95)
         .call(() => { V.morph('txt:DAVID', { dur: 1.0, spread: .7 }); V.glitch(1); }, null, 3.05).call(setStatus('translating for humans'), null, 3.05)
         .to('.boot-top,.boot-bottom,.boot-skip', { opacity: 0, duration: .5, ease: 'power2.in' }, 3.95)
         .to('.boot-line', { scaleY: 400, opacity: 0, duration: 1, ease: 'expo.in' }, 3.9)
@@ -154,7 +154,7 @@ async function intro() {
     boot.classList.add('nogl');
     tl.to('.boot-line', { scaleX: 1, duration: .7, ease: 'expo.out' }, 0)
       .to(counter, { v: 100, duration: full ? 1.8 : .6, ease: 'power1.inOut', onUpdate: () => { pct.textContent = String(Math.round(counter.v)).padStart(3, '0'); } }, 0)
-      .call(() => { scramble(word, 'MOKDAVONY', { dur: .6 }); }, null, F + .1)
+      .call(() => { scramble(word, 'ALIEN', { dur: .6 }); }, null, F + .1)
       .call(() => { scramble(word, 'DAVID', { dur: .5 }); }, null, F + (full ? 1.1 : .4))
       .to(boot, { clipPath: 'circle(0% at 50% 50%)', duration: 1, ease: 'expo.inOut' }, F + (full ? 1.8 : .8))
       .call(() => heroIn(0), null, F + (full ? 2.0 : 1)).call(done, null, F + (full ? 2.8 : 1.8));

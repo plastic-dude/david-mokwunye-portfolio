@@ -35,7 +35,7 @@
     const base = '/' + parts.slice(0, i).join('/') + (i ? '/' : '');
     try {
       const r = await fetch(base + 'site.webmanifest', { cache: 'no-store' });
-      if (r.ok && (await r.json()).short_name === 'MOKDAVONY') { home.href = base; where.textContent = 'Home located.'; return; }
+      if (r.ok && (await r.json()).short_name === 'ALIEN') { home.href = base; where.textContent = 'Home located.'; return; }
     } catch (e) { /* keep walking */ }
   }
   home.href = '/'; where.textContent = 'Coordinates unclear. Trying the root.';

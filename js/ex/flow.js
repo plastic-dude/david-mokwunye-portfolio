@@ -1,6 +1,8 @@
 // Flow Arena trailer. Three real captures of the live game (title → element select → a round),
 // cut together as a scroll-driven trailer: Ken Burns on each plate, the game's own UI layered in
 // HTML (logo, element cards, HUD), the round timer and health bars running with the scroll.
+// v4.1: the plates are v3.2.8 captures that carry the game's own UI, so .fa-v3 hides the HTML layers
+// (the PLAY pill stays as an invisible link over the painted one).
 // Lean tier: the same cut plays on its own as a loop, no pinning.
 import { $, $$, state } from '../core.js';
 
@@ -20,14 +22,14 @@ export default function flow(ex, { gsap, ST }) {
   const caption = (n, t) => () => { cap.innerHTML = `<span>${n}</span> ${t}`; };
   const clock = { t: 90, a: 1, b: 1 };
   const tl = gsap.timeline({ defaults: { ease: 'none' } });
-  tl.call(caption('01', 'Sunset Dojo, title screen'))
+  tl.call(caption('01', 'Title screen · v3.2.8'))
     .fromTo(s1, { scale: 1.14 }, { scale: 1, duration: 3 }, 0)
     .from($$('.fa-logo span', ex), { xPercent: -60, opacity: 0, stagger: .2, duration: .8, ease: 'expo.out' }, 0)
     .from($('.fa-tag', ex), { opacity: 0, letterSpacing: '1em', duration: .9, ease: 'expo.out' }, .3)
     .from($('.fa-play', ex), { scale: 0, opacity: 0, duration: .7, ease: 'back.out(2.5)' }, .6)
     // cut 2
     .to(ui1, { opacity: 0, x: -40, duration: .4 }, 2.6)
-    .call(caption('02', 'Choose your element'), null, 2.8)
+    .call(caption('02', 'Choose your rival: twelve fighters'), null, 2.8)
     .fromTo(s2, { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 3, ease: 'power2.out' }, 2.6)
     .to(ui2, { opacity: 1, duration: .3 }, 2.9)
     .from($('.fa-choose', ex), { y: -20, opacity: 0, duration: .6, ease: 'expo.out' }, 3)
@@ -35,7 +37,7 @@ export default function flow(ex, { gsap, ST }) {
     .from(els[1], { xPercent: 120, opacity: 0, duration: .8, ease: 'expo.out' }, 3.25)
     // cut 3: flash to the round
     .to(ui2, { opacity: 0, duration: .3 }, 5.4)
-    .call(caption('03', 'Round 1 · Water vs an Earth bot'), null, 5.6)
+    .call(caption('03', 'Round 1 · Goro vs Homura'), null, 5.6)
     .fromTo(fa, { '--flash': 0 }, { '--flash': 1, duration: .1, yoyo: true, repeat: 1 }, 5.5)
     .fromTo(s3, { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1.04, duration: 3.4, ease: 'power2.out' }, 5.5)
     .to(ui3, { opacity: 1, duration: .2 }, 5.7)

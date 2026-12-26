@@ -21,7 +21,7 @@
 //   between chapters; the bean anticipates, squashes and dodges fast clicks; your drawn human joins the
 //   swarm; after midnight WAT the night shift; snow on Dec 24–26; a card on Sep 10; hold the sky 3 s for
 //   the director's slate (every GSAP timeline on one scrubber).
-// Also: #mothership (blueprint mode), "god", the console API window.mokdavony, the 404 page, decode.html.
+// Also: #mothership (blueprint mode), "god", the console API window.alien (window.mokdavony kept as an alias), the 404 page, decode.html.
 import { $, $$, state, secret, toast, vibrate, root, el } from './core.js';
 
 const MESSAGE = 'I still wonder what humans look like';
@@ -72,7 +72,7 @@ export function initSecrets(c) {
   // logo long-press → true name
   const logo = $('#logo'), name = logo?.querySelector('.mark-name');
   let lp = 0;
-  const startLP = () => { lp = setTimeout(() => { lp = -1; name.textContent = name.dataset.true; vibrate(40); secret('truename'); toast('My true name is MOKDAVONY. Humans may keep calling me David.'); }, 700); };
+  const startLP = () => { lp = setTimeout(() => { lp = -1; name.textContent = name.dataset.true; vibrate(40); secret('truename'); toast('I\'m Alien. Humans may keep calling me David.'); }, 700); };
   const endLP = e => { if (lp === -1) { e?.preventDefault?.(); } clearTimeout(lp); };
   logo?.addEventListener('pointerdown', startLP);
   logo?.addEventListener('pointerup', endLP); logo?.addEventListener('pointerleave', () => clearTimeout(lp));
@@ -91,8 +91,8 @@ export function initSecrets(c) {
   $('#hm-exit')?.addEventListener('click', () => humanMode(false));
 
   // console API
-  window.mokdavony = {
-    help() { console.log('mokdavony.abduct()  mokdavony.human()  mokdavony.beans()  mokdavony.terminal()  mokdavony.secrets()'); return '👽'; },
+  window.alien = window.mokdavony = {
+    help() { console.log('alien.abduct()  alien.human()  alien.beans()  alien.terminal()  alien.secrets()'); return '👽'; },
     abduct, human: () => humanMode(true), beans: beanParade, terminal: () => ctx.openTerminal(),
     secrets() { return JSON.parse(localStorage.getItem('mok:secrets') || '[]'); },
   };
