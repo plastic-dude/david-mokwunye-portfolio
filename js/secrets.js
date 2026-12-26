@@ -72,7 +72,7 @@ export function initSecrets(c) {
   // logo long-press → true name
   const logo = $('#logo'), name = logo?.querySelector('.mark-name');
   let lp = 0;
-  const startLP = () => { lp = setTimeout(() => { lp = -1; name.textContent = name.dataset.true; vibrate(40); secret('truename'); toast('I\'m Alien. Humans may keep calling me David.'); }, 700); };
+  const startLP = () => { lp = setTimeout(() => { lp = -1; name.textContent = name.dataset.true; vibrate(40); secret('truename'); toast('I\'m ALIEN. Humans may keep calling me David.'); }, 700); };
   const endLP = e => { if (lp === -1) { e?.preventDefault?.(); } clearTimeout(lp); };
   logo?.addEventListener('pointerdown', startLP);
   logo?.addEventListener('pointerup', endLP); logo?.addEventListener('pointerleave', () => clearTimeout(lp));

@@ -193,9 +193,8 @@ const starCards = () => [card('flow', 'Online rooms with full rollback netcode: 
 const liveN = () => D.projects.filter(p => /^live/.test(p.status)).length;
 const REACH = 'Reach me at github.com/plastic-dude, or seal an encrypted message at TX-09.';
 function intro(q) {
-  const you = /\b(you|yourself|u)\b/i.test(q) && !/\b(he|him|his|david)\b/i.test(q);
-  return { kind: 'intro', lead: you || !/^\s*(who|tell)\b/i.test(q) ? 'I\'m Alien. Humans call me David Mokwunye: a builder from Nigeria who ships.' : 'That\'s me. I\'m Alien; humans call me David Mokwunye, a builder from Nigeria who ships.',
-    body: ['I study at Abia State University in Uturu and build three kinds of things: real-time browser games like Flow Arena, an elemental 1v1 fighter in three.js with rollback netcode; AI agents, like AutoWood Studio, a film studio an agent can run end to end; and products people use, like Stitch & Scale, knitwear grading exact to the stitch.',
+    return { kind: 'intro', lead: 'I\'m ALIEN.',
+    body: ['Humans call me David Mokwunye, a builder from Nigeria who ships.', 'I study at Abia State University in Uturu and build three kinds of things: real-time browser games like Flow Arena, an elemental 1v1 fighter in three.js with rollback netcode; AI agents, like AutoWood Studio, a film studio an agent can run end to end; and products people use, like Stitch & Scale, knitwear grading exact to the stitch.',
       `${liveN()} of my builds are live today. ${REACH}`],
     cardsLead: starCards()[0], cards: starCards().slice(1), go: 'ex-flow', topics: ['intro', ...STAR], follow: ["What's his best AI work?", 'Can he build multiplayer?', 'Paste a job description to check the fit'] };
 }

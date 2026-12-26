@@ -116,7 +116,8 @@ function render(text, a) {
   art.innerHTML = `<p class="ans-q">${esc(text.length > 220 ? text.slice(0, 220) + '…' : text)}</p><p class="ans-lead"></p>${a.body.map(p => `<p class="ans-p">${esc(p)}</p>`).join('')}${a.match ? matchHTML(a.match) : ''}${cards ? `<div class="ans-cards">${cards}</div>` : ''}${a.follow?.length ? `<div class="ans-follow">${a.follow.map(f => `<button type="button" class="ask-chip"${/job description/i.test(f) ? ' data-jd="1"' : ''}>${esc(f)}</button>`).join('')}</div>` : ''}`;
   out.prepend(art); out.dataset.count = String(asked);
   const lead = art.querySelector('.ans-lead');
-  if (fast()) { lead.textContent = a.lead; return; }
+  const mark = () => { lead.innerHTML = esc(a.lead).replace(/\bALIEN\b/, '<b class="truename">ALIEN</b>'); };
+  if (fast()) { mark(); return; }
   // the lead is typed out; the rest develops in after it
   const rest = [...art.children].filter(n => n !== lead && !n.classList.contains('ans-q'));
   rest.forEach(n => { n.style.opacity = '0'; });
@@ -124,6 +125,7 @@ function render(text, a) {
   const tick = () => {
     i = Math.min(a.lead.length, i + step); lead.textContent = a.lead.slice(0, i) + (i < a.lead.length ? '▍' : '');
     if (i < a.lead.length) return setTimeout(tick, 18);
+    mark();
     const g = window.gsap;
     if (g) g.fromTo(rest, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .6, stagger: .08, ease: 'expo.out', clearProps: 'transform' });
     else rest.forEach(n => { n.style.opacity = ''; });
