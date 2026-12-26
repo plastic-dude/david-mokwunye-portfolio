@@ -148,7 +148,7 @@ function annotate(el) {
   M.notes.add('q:' + el.id); delete M.pendingQ[el.id];
   const where = el.querySelector(':scope > .ex-note') || el.querySelector('.bench-copy');
   const k = (M.qn.get(q) || 0) + 1; M.qn.set(q, k);
-  addNote(where, k === 1 ? `You asked me ${quoted(q)} This is part of the answer.` : k === 2 ? `More proof for ${quoted(q, true)}` : `And one more, for the same question.`);
+  addNote(where, k === 1 ? `You asked me ${quoted(q)} This is part of the answer.` : k === 2 ? `More proof for ${quoted(q)}` : `And one more, for the same question.`);
 }
 
 // ---------- the ending ----------
@@ -187,7 +187,7 @@ function writeEnding() {
   if (skipped.length && seen.length > 2) L.push(`You skipped ${skipped.slice(0, 3).map(el => esc(nameOf(el))).join(', ')}. ${skipped.length > 1 ? 'They' : 'It'} will still be here.`);
   const found = store.get('secrets', []).length, total = Object.keys(SECRETS).length;
   L.push(found ? `You found <b>${found} of ${total}</b> secrets.${found < total ? ' The rest are still hidden; one of them is a question.' : ' All of them. Nobody does that.'}` : `You found none of the ${total} secrets. One of them is a question you could ask me.`);
-  list.innerHTML = L.map(l => `<li>${l}</li>`).join('');
+  list.innerHTML = L.map(l => `<li><span>${l}</span></li>`).join('');
   // the credits and the last card
   const ry = $('#roll-you'), rd = $('#roll-you-dd');
   if (ry && rd) { ry.hidden = false; rd.innerHTML = `You, specimen #${String(vessel.specimen || 0).padStart(4, '0')}<small>${asks.length ? 'who asked the alien ' + asks.length + ' question' + (asks.length > 1 ? 's' : '') : a.duel ? 'who fought the duel' : 'who watched quietly'}</small>`; }
